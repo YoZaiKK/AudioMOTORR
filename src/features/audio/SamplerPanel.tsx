@@ -156,6 +156,7 @@ export function SamplerPanel({ session }: { session: DawSession }) {
           disabled ||
           !session.pattern ||
           session.launcherSettings?.mode === "launcher" ||
+          session.launcherSettings?.mode === "arrangement" ||
           !session.mixerSettings ||
           session.snapshot?.state !== "uninitialized" ||
           prepared?.state !== "ready"
@@ -174,7 +175,12 @@ export function SamplerPanel({ session }: { session: DawSession }) {
         onClick={() => void session.initializeProjectSampler(device || null)}
       >
         Inicializar proyecto (
-        {session.launcherSettings?.mode === "launcher" ? "clips" : "patrón"})
+        {session.launcherSettings?.mode === "arrangement"
+          ? "arreglo"
+          : session.launcherSettings?.mode === "launcher"
+            ? "clips"
+            : "patrón"}
+        )
       </button>
       <p className="muted">
         Inicializar abre la salida con el formato exacto del banco y lo consume,

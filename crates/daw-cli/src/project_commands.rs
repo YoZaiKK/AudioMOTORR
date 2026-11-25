@@ -63,14 +63,21 @@ pub fn run(command: &str, args: &[String]) -> ProjectResult<()> {
         block_size: block,
         tail,
     };
+    let (document, project_path, _) = read_project_with_version(&project)?;
+    let effective_bars =
+        if scene.is_none() && document.playback_mode() == daw_app::PlaybackMode::Arrangement {
+            document.arrangement().duration_bars() as u64
+        } else {
+            bars
+        };
     let render = if let Some(scene) = scene {
-        BeatRender::open_scene(&project, scene, options)?
+        BeatRender::from_scene(&document, Some(&project_path), scene, options)?
     } else {
-        BeatRender::open(&project, options)?
+        BeatRender::from_project(&document, Some(&project_path), options)?
     };
     let report = render.write_wav(&output)?;
     println!(
-        "export-beat OK: sample_rate={rate}, channels={channels}, bars={bars}, tail={tail:?}, musical_frames={}, tail_frames={}, frames={}, notes={:?}, output={}",
+        "export-beat OK: sample_rate={rate}, channels={channels}, bars={effective_bars}, tail={tail:?}, musical_frames={}, tail_frames={}, frames={}, notes={:?}, output={}",
         report.musical_frames,
         report.tail_frames,
         report.total_frames,

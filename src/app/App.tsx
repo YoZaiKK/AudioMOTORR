@@ -7,6 +7,7 @@ import { MixerPanel } from "../features/audio/MixerPanel";
 import { SequencerPanel } from "../features/audio/SequencerPanel";
 import { ProjectPanel } from "../features/project/ProjectPanel";
 import { LauncherPanel } from "../features/audio/LauncherPanel";
+import { ArrangementPanel } from "../features/audio/ArrangementPanel";
 
 export function App() {
   const session = useDawSession();
@@ -53,6 +54,10 @@ export function App() {
         session={session}
       />
       <SequencerPanel session={session} />
+      <ArrangementPanel
+        key={`arrangement-${session.documentVersion}`}
+        session={session}
+      />
       <ProjectPanel key={session.documentVersion} session={session} />
       <TransportBar session={session} />
       <AudioPanel session={session} />

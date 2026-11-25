@@ -3,8 +3,9 @@
 Stage 14 adds a deterministic song timeline using the existing one-bar clips.
 The standalone domain model and its reference queries are implemented in 14.1;
 opt-in engine playback is implemented in 14.2. Explicit sessions and application
-coordination are implemented in [14.3.a](arrangement-service.md). Project
-persistence, export and desktop editing remain later increments in the
+coordination are implemented in [14.3.a](arrangement-service.md). Project v3,
+export and desktop editing are implemented in [14.3.b–d](arrangement-desktop.md);
+[14.4 diagnostics](arrangement-diagnostics.md) have their own evidence. See the
 [execution plan](../progress/plan-etapa-14.md).
 
 ## Document bounds and identities — implemented
@@ -130,31 +131,26 @@ does not modify Project, imply saving, enqueue Play or retry an ambiguous reply.
 The [session/application contract](arrangement-service.md) specifies FIFO,
 ownership, loss, errors, preparation and close/reopen semantics.
 
-## Persistence and desktop requirements — not yet implemented
+## Persistence and desktop — implemented in 14.3.b–d
 
 Playback is driven by the engine independently of UI timers and live launcher
 quantization. Service/application integration must retain this ownership and
 separate editable/installed/observed values; never feed quantized UI launch
 requests to drive the arrangement.
 
-Use a new explicit arrangement playback mode when integration arrives. Existing
+The explicit Arrangement project mode selects the installed timeline. Existing
 Pattern and Launcher modes retain their behavior. Validate/prepare a complete
 owned snapshot outside the callback, with no files, JSON, heap allocation or
 destruction in audio processing. Reuse sampler/mixer and exact event scheduling;
 do not drive arrangement playback by feeding quantized UI launch commands.
 
-Through 14.3.a, `Project`, JSON v2, generated DTOs and desktop controls remain
-unchanged so save/open cannot silently discard an editable arrangement. Add the
-project field and a new versioned schema together in 14.3, with explicit v1/v2
-migration to an empty arrangement and preserved original playback mode. Readers
-must validate the complete graph before replacing the selected project. Persist
-regions and source clips, never resolved/live snapshots or playhead state.
-
-Offline arrangement export must use the same engine as playback, preserve silence
-in gaps, derive musical duration from the final region, and apply the documented
-cut/finish-tail policy. Empty arrangement export must fail clearly. Existing
-pattern/initial-scene export remains supported. Desktop will expose a bounded
-four-row editor and engine-observed position after service/application integration.
+Project now owns the arrangement and mode, with JSON v3 and explicit v1/v2
+migration to an empty arrangement. Selected source deletion validates both
+scene and arrangement graphs. No runtime snapshot, command/session identity or
+playhead is persisted. Export reuses the arranged engine, derives duration from
+the final region and rejects an empty arrangement. Pattern/scene export remains
+available. The [desktop contract](arrangement-desktop.md) specifies cut/finish
+end-frame rounding, bounded editing and exact observed position.
 
 ## Acceptance
 
@@ -172,7 +168,9 @@ pool, start/end/overflow, Pause/Stop/resume and tempo changes. Instrument proces
 allocation/deallocation and ownership teardown. The
 [engine report](../progress/etapa-14-arreglo-motor.md) records local verification.
 14.3.a adds queue/lifecycle, application and native-adapter checks without opening
-hardware. 14.3.b–d must add file/migration/relocation/export and desktop receipt
-tests. 14.4 must collect
-integration, native measurements/listening and exact-delivery CI evidence for
-the new path; historical launcher evidence does not establish these results.
+hardware. 14.3.b–d add strict file/migration/relocation/export, real WAV/IPC and
+desktop acceptance tests, plus an actual WebView2 portable-project/export flow.
+14.4 records 72 offline cases and 12 physical Realtek/WASAPI sessions, and a
+verified local preview ZIP. Listening confirmation and exact-delivery hosted CI
+remain pending. See the [four-delivery report](../progress/etapas-14-proyecto-editor-diagnosticos.md);
+historical launcher evidence does not establish results for the new path.

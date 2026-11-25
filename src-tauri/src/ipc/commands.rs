@@ -3,6 +3,14 @@ use std::sync::Arc;
 use tauri::State;
 
 #[tauri::command]
+pub async fn arrangement_edit(
+    state: State<'_, Arc<DesktopState>>,
+    request: ArrangementEditDto,
+) -> Result<ProjectDocumentDto, ApiError> {
+    with_app(state, move |app| request.apply(app).map(Into::into)).await
+}
+
+#[tauri::command]
 pub async fn get_launcher_settings(
     state: State<'_, Arc<DesktopState>>,
 ) -> Result<LauncherSettingsDto, ApiError> {

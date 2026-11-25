@@ -391,7 +391,7 @@ fn portable_launcher_roundtrip_exports_without_replay_and_failure_preserves_curr
         let saved=invoke("save_project",json!({"path":portable.join("song.json"),"overwrite":false,"title":"Escenas portátiles"})).unwrap();
         let disk: Value =
             serde_json::from_slice(&std::fs::read(portable.join("song.json")).unwrap()).unwrap();
-        assert_eq!(disk["version"], 2);
+        assert_eq!(disk["version"], 3);
         assert_eq!(disk["initial_scene"], 7);
         assert_eq!(disk["launcher"].as_object().unwrap().len(), 2);
         assert!(disk.get("last_launch").is_none());

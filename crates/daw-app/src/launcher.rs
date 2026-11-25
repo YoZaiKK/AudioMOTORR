@@ -186,7 +186,7 @@ impl Application {
         let mut next = *self.project.launcher();
         edit(&mut next).map_err(invalid)?;
         live_launcher(&self.get_engine_snapshot()?)?;
-        *self.project.launcher_mut() = next;
+        self.project.set_launcher(next).map_err(invalid)?;
         Ok(self.get_launcher_settings())
     }
     pub fn launcher_set_clip(

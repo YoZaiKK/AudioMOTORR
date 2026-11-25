@@ -1,6 +1,6 @@
 # Estado verificado, objetivos y siguiente etapa
 
-**Estado vigente (2026-11-17 México):** [etapa 11 cerrada](cierre-etapa-11.md)
+**Estado vigente (2026-11-18 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
 [corrección de precisión JSON](correccion-12-precision-json.md) verificada en
 check completo, release (9 casos), build y WebView2 real. Corrección de precisión publicada en `4f126dc`. CI Linux/Windows del SHA exacto correcta en [run 43362943622](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/43362943622); etapa 12 cerrada dentro de su alcance.
@@ -20,8 +20,8 @@ check completo, release (9 casos), build y WebView2 real. Corrección de precisi
 [Entrega conjunta de 14.1–14.2](entrega-arreglo-14.1-14.2.md): código, pruebas,
 documentación y evidencia incluidos en el commit local solicitado.
 **14.3.a implementada localmente:** [sesiones y aplicación de arreglos](etapa-14-sesiones-aplicacion.md).
-Siguiente trabajo: **14.3.b, proyecto versionado y exportación de arreglo**, según el
-[plan de etapa 14](plan-etapa-14.md). La escucha de 13.4.b y el cierre formal
+**14.3.b–d y diagnósticos 14.4 implementados:** [proyecto, editor, aceptación y diagnósticos](etapas-14-proyecto-editor-diagnosticos.md).
+Check/build y aceptación WebView2 correctos; 72 casos offline, seis casos nativos y seis reaperturas medidos. Paquete local extraído/verificado; escucha y CI del SHA pendientes, según el [plan](plan-etapa-14.md). La escucha de 13.4.b y el cierre formal
 de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 
 Revisión: 2026-11-12. **11.1 implementado localmente:**
@@ -46,7 +46,7 @@ con escucha confirmada; [cierre de 11](cierre-etapa-11.md). **Etapa 12 implement
 Entrega `6c8c52e` y CI Linux/Windows correctas: 11.4.c completada y
 [etapa 12 cerrada dentro de su alcance](cierre-etapa-12.md).
 En esa revisión, tras confirmar la escucha de 11, el siguiente producto era 13.1.
-El avance vigente hasta 14.3.a se registra al inicio de este documento.
+El avance vigente hasta las cuatro entregas 14.3.b–14.4 se registra al inicio de este documento.
 La [continuidad de esta ejecución](ejecucion-11.4b-12.md) registra tareas y resultados.
 
 **Núcleo de mezcla 10.2 implementado localmente**, con
@@ -80,19 +80,19 @@ los hitos se conserva en el [documento inicial](rust-daw-bootstrap-prompt.md).
 
 ## Objetivos y estado real
 
-| Objetivo                               | Qué está hecho                                                                                                      | Qué falta                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Fundamento de escritorio/audio         | Etapas 1–6: workspace, motor separado, backend manual/CPAL, aplicación, IPC/DTO, UI, cierre, documentación y CI.    | Validaciones físicas/plataformas adicionales, registradas como límites.                                      |
-| Generar una señal verificable          | Etapas 7–8: senoide offline/WAV, salida nativa explícita, volumen y rampas.                                         | Loopback acústico, unplug físico, estrés prolongado y otras configuraciones físicas.                         |
-| Reproducir samples en motor            | PCM/banco/preparación, AudioEngine, sesiones manual/CPAL, aplicación/IPC/UI y diagnósticos.                         | Etapa 9 cerrada: mediciones, auditoría, CI de 4dc2c6c y audibilidad confirmada; límites físicos conservados. |
-| Groovebox de cuatro canales y 16 pasos | Secuenciador 4 × 16 y mezclador integrados con UI.                                                                  | Etapas 10–11 cerradas dentro de su alcance; clips/escenas siguen en 13.                                      |
-| Guardar, reabrir y exportar un beat    | JSON v1 portable y exportación del beat desde CLI/desktop.                                                          | Corrección JSON publicada y CI Linux/Windows correcta; cierre de 12 registrado.                              |
-| Clips y escenas                        | Modelo, motor, sesiones, proyectos v2, UI, exportación de escena y mediciones nativas implementados.                | Escucha de 13.4.b pendiente; entrega/CI verificadas para ca37f74.                                            |
-| Arreglo en línea de tiempo             | 14.1–14.3.a: modelo, motor, sesiones manual/nativa y coordinación de aplicación; referencias y memoria verificadas. | 14.3.b proyecto/exportación; después editor y aceptación. Piano roll/automatización siguen después.          |
+| Objetivo                               | Qué está hecho                                                                                                     | Qué falta                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Fundamento de escritorio/audio         | Etapas 1–6: workspace, motor separado, backend manual/CPAL, aplicación, IPC/DTO, UI, cierre, documentación y CI.   | Validaciones físicas/plataformas adicionales, registradas como límites.                                        |
+| Generar una señal verificable          | Etapas 7–8: senoide offline/WAV, salida nativa explícita, volumen y rampas.                                        | Loopback acústico, unplug físico, estrés prolongado y otras configuraciones físicas.                           |
+| Reproducir samples en motor            | PCM/banco/preparación, AudioEngine, sesiones manual/CPAL, aplicación/IPC/UI y diagnósticos.                        | Etapa 9 cerrada: mediciones, auditoría, CI de 4dc2c6c y audibilidad confirmada; límites físicos conservados.   |
+| Groovebox de cuatro canales y 16 pasos | Secuenciador 4 × 16 y mezclador integrados con UI.                                                                 | Etapas 10–11 cerradas dentro de su alcance; clips/escenas siguen en 13.                                        |
+| Guardar, reabrir y exportar un beat    | JSON v1 portable y exportación del beat desde CLI/desktop.                                                         | Corrección JSON publicada y CI Linux/Windows correcta; cierre de 12 registrado.                                |
+| Clips y escenas                        | Modelo, motor, sesiones, proyectos v2, UI, exportación de escena y mediciones nativas implementados.               | Escucha de 13.4.b pendiente; entrega/CI verificadas para ca37f74.                                              |
+| Arreglo en línea de tiempo             | Modelo, motor, sesiones, JSON v3, editor y exportación implementados; aceptación integrada y diagnósticos propios. | Medición y paquete local verificados; faltan escucha y CI de 14.4. Piano roll y automatización siguen después. |
 
 El objetivo de groovebox capaz de ejecutar un patrón se alcanza al cerrar 11; guardar,
 reabrir y exportar ese beat corresponde a 12. Ambos flujos y el launcher de 13
-ya están implementados, junto con el motor y sesiones/aplicación de arreglos 14.3.a. Sigue proyecto/exportación 14.3.b.
+ya están implementados, junto con arreglo, sesiones, proyecto v3, editor y exportación. La aceptación, medición y entrega local de 14.4 están verificadas; su cierre formal conserva escucha/CI pendientes.
 
 Las 16 voces son capacidad de reproducción simultánea. No equivalen a cuatro
 canales musicales de mezcla ni a 16 pasos de un patrón; esas funciones se
@@ -105,7 +105,7 @@ implementaron en 10 y 11. Mono/estéreo describe los canales PCM de entrada/sali
 | PCM y voces          | [sample.rs](../crates/daw-engine/src/sample.rs), [sampler.rs](../crates/daw-engine/src/sampler.rs), suites de recursos/kernel/memoria. | Kernel completado: muestras desde memoria, sumas deterministas y recursos retenidos.                                                                       |
 | AudioEngine/servicio | [audio](../crates/daw-audio/src/service.rs) y [reporte 9.4.b](etapa-9-sesiones-sampler.md).                                            | Sesiones manual/CPAL y FIFO/outcomes implementados con pruebas de adaptador sin hardware. UI/DTOs exponen sampler desde 9.4.c, con pruebas mock.           |
 | IPC/UI               | [comandos](../src-tauri/src/ipc/command_names.rs) y [panel](../src/features/audio/AudioPanel.tsx).                                     | Sampler, mezcla, secuenciador, proyectos y launcher explícitos; selección/recibo/estado aplicado diferenciados. El arreglo aún no tiene UI.                |
-| Documento            | [daw-domain](../crates/daw-domain/src/lib.rs).                                                                                         | Project contiene patrón, mezcla, assets y clips/escenas persistidos en v2; Arrangement 14.1 permanece independiente hasta integrar su esquema.             |
+| Documento            | [daw-domain](../crates/daw-domain/src/lib.rs).                                                                                         | Project contiene patrón, mezcla, assets, clips/escenas y arreglo en JSON v3; lectura/migración explícita v1/v2.                                            |
 | WAV                  | [export.rs](../crates/daw-cli/src/export.rs) y OfflineRender.                                                                          | Exporta senoide, patrón o escena inicial; aún no exporta un arreglo temporal.                                                                              |
 | Carga WAV y banco    | [sample_loading.rs](../crates/daw-app/src/sample_loading.rs) y [cierre 9.3](cierre-preparacion-9.3.md).                                | Preparación cerrada localmente, con evidencia/manifiesto. Entrega a holder; Application 9.4.c mueve luego el banco a la sesión, sin I/O en controlador/RT. |
 | Verificación previa  | [Reporte 9.2](etapa-9-voces.md), código 7acc1db y jobs enlazados.                                                                      | 59 tests headless, 64 workspace, 15 audio instrumentados, 13 frontend y nueve escenarios CLI; suites solapadas. Build y focales release registrados.       |
@@ -169,7 +169,7 @@ mediciones físicas no realizadas siguen como limitaciones explícitas.
 | 11      | Secuenciador de 16 pasos.                            | Cerrada dentro de su alcance; eventos dentro del bloque, BPM fraccional, transporte y control de deriva.                                                                                                                                                                         |
 | 12      | Guardar/abrir y exportar el beat.                    | Cerrada dentro de su alcance; versionado, assets relativos, round-trip y WAV consistente.                                                                                                                                                                                        |
 | 13      | Clips y escenas.                                     | Implementada, con mediciones nativas y entrega/CI verificadas; escucha pendiente para cierre formal.                                                                                                                                                                             |
-| 14      | Arreglo en línea de tiempo.                          | 14.1–14.3.a implementadas localmente; siguen proyecto/exportación 14.3.b, editor y aceptación propias.                                                                                                                                                                           |
+| 14      | Arreglo en línea de tiempo.                          | Implementado y medido hasta editor/exportación, aceptación, diagnósticos y paquete local. Cierre 14.4 conserva escucha y CI pendientes.                                                                                                                                          |
 
 No se empieza mezclador/secuenciador antes de cerrar sampler. Las mediciones
 de senoide y las pruebas con mock no sustituyen las pruebas nativas del sampler.

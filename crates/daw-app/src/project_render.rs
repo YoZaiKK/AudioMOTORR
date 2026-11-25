@@ -123,6 +123,7 @@ impl BeatRender {
         let scene = match project.playback_mode() {
             PlaybackMode::Pattern => None,
             PlaybackMode::Launcher => Some(project.initial_scene()),
+            PlaybackMode::Arrangement => None,
         };
         Self::prepare(project, path, options, scene)
     }
@@ -146,17 +147,42 @@ impl BeatRender {
         {
             return Err("Beat output requires mono/stereo and block 1..4096".into());
         }
-        let musical_frames = musical_frames(
-            options.config.sample_rate(),
-            project.tempo().bpm(),
-            options.bars,
-        )?;
-        let selected_pattern = if let Some(scene) = scene {
+        let arrangement = if scene.is_none() && project.playback_mode() == PlaybackMode::Arrangement
+        {
+            if options.bars != 1 {
+                return Err("Arrangement export uses document length; bars must be 1".into());
+            }
+            Some(project.arrangement().resolve(project.launcher())?)
+        } else {
+            None
+        };
+        let bars = if arrangement.is_some() {
+            project.arrangement().duration_bars() as u64
+        } else {
+            options.bars
+        };
+        let musical_frames =
+            musical_frames(options.config.sample_rate(), project.tempo().bpm(), bars)?;
+        let selected_pattern = if arrangement.is_some() {
+            Pattern::default()
+        } else if let Some(scene) = scene {
             ClipLauncher::pattern_from_clips(project.launcher().resolve_scene(scene, [None; 4])?)
         } else {
             *project.pattern()
         };
         for row in 0..4 {
+            if let Some(arrangement) = &arrangement {
+                for identity in 0..32 {
+                    if let Some(region) = arrangement.region(row, identity)? {
+                        let clip = region.clip();
+                        if (0..16).any(|step| clip.step(step).unwrap())
+                            && project.assets()[clip.sample_slot()].is_none()
+                        {
+                            return Err(format!("Arrangement row {row} region {identity} references empty sample slot {}", clip.sample_slot()).into());
+                        }
+                    }
+                }
+            }
             if (0..16).any(|step| selected_pattern.step(row, step).unwrap()) {
                 let slot = selected_pattern.row_slot(row)?;
                 if project.assets()[slot].is_none() {
@@ -189,7 +215,14 @@ impl BeatRender {
             .unwrap_or(0);
         let mut bank = None;
         prepared.install(&mut bank);
-        let engine = if let Some(scene) = scene {
+        let engine = if let Some(arrangement) = arrangement {
+            AudioEngine::with_arranged_sampler(
+                bank.unwrap(),
+                project.tempo(),
+                *project.mixer(),
+                arrangement,
+            )
+        } else if let Some(scene) = scene {
             let mut engine =
                 AudioEngine::with_clip_launcher(bank.unwrap(), project.tempo(), *project.mixer());
             engine.request_clip_launch(ClipLaunchRequest::from_scene(
@@ -263,17 +296,35 @@ impl BeatRender {
     ) -> ProjectResult<BeatRenderReport> {
         self.engine.apply_command(EngineCommand::Play);
         self.emit(self.musical_frames, &mut sink)?;
-        let counters = if let Some(sequencer) = self.engine.sequencer_snapshot() {
+        let mut counters = if let Some(arrangement) = self.engine.arrangement_snapshot() {
+            arrangement.counters
+        } else if let Some(sequencer) = self.engine.sequencer_snapshot() {
             sequencer.counters
         } else {
             self.engine.launcher_snapshot().unwrap().counters
         };
-        let tail_frames = if self.tail == TailPolicy::Finish {
+        let arrangement = self.engine.arrangement_snapshot().is_some();
+        let mut tail_frames = if self.tail == TailPolicy::Finish {
             self.remaining_voices()
         } else {
             0
         };
-        if tail_frames > 0 {
+        if arrangement && self.tail == TailPolicy::Finish {
+            let channels = usize::from(self.config().channels());
+            // Drain earlier steps coincident with the exclusive end frame, then
+            // complete without scheduling any future regions. Emit only real tails.
+            self.engine
+                .render_interleaved(&mut self.scratch[..channels])?;
+            let after = self.engine.arrangement_snapshot().unwrap();
+            if tail_frames > 0 || after.counters.started > counters.started {
+                sink(&self.scratch[..channels])?;
+                tail_frames = 1 + self.remaining_voices();
+                self.emit(tail_frames - 1, &mut sink)?;
+            } else {
+                tail_frames = 0;
+            }
+            counters = after.counters;
+        } else if tail_frames > 0 {
             if self.engine.launcher_snapshot().is_some() {
                 self.engine.request_clip_launch(ClipLaunchRequest::new(
                     [ClipLaunchAction::Stop; 4],

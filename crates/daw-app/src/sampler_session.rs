@@ -414,6 +414,9 @@ impl Application {
             crate::PlaybackMode::Launcher => {
                 self.initialize_clip_launcher(preparation_id, device_id)
             }
+            crate::PlaybackMode::Arrangement => {
+                self.initialize_arrangement(preparation_id, *self.project.arrangement(), device_id)
+            }
         }
     }
     pub fn initialize_manual_project_sampler(
@@ -425,6 +428,9 @@ impl Application {
                 self.initialize_manual_sequenced_sampler(preparation_id)
             }
             crate::PlaybackMode::Launcher => self.initialize_manual_clip_launcher(preparation_id),
+            crate::PlaybackMode::Arrangement => {
+                self.initialize_manual_arrangement(preparation_id, *self.project.arrangement())
+            }
         }
     }
 

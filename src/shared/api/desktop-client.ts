@@ -16,6 +16,7 @@ import type {
   ProjectDocumentDto,
   BeatExportRequestDto,
   BeatExportDto,
+  ArrangementEditDto,
   LauncherSettingsDto,
   LauncherStatusDto,
   LauncherEditDto,
@@ -61,6 +62,8 @@ export const desktopClient = {
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),
   document: () => call<ProjectDocumentDto>("get_project_document"),
+  arrangementEdit: (request: ArrangementEditDto) =>
+    call<ProjectDocumentDto>("arrangement_edit", { request }),
   launcherSettings: () => call<LauncherSettingsDto>("get_launcher_settings"),
   launcherStatus: () => call<LauncherStatusDto>("get_launcher_status"),
   launcherEdit: (request: LauncherEditDto) =>

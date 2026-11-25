@@ -6,6 +6,8 @@ use std::{
     hint::black_box,
     time::{Duration, Instant},
 };
+mod arrangement_bench;
+mod arrangement_native;
 mod launcher_bench;
 mod launcher_native;
 mod mixer_bench;
@@ -23,6 +25,12 @@ pub fn run(command: &str, args: &[String]) -> Result<(), Box<dyn Error>> {
     }
     if command == "sampler-bench" {
         return sampler::run(args);
+    }
+    if command == "arrangement-bench" {
+        return arrangement_bench::run(args);
+    }
+    if command == "arrangement-native-check" {
+        return arrangement_native::run(args);
     }
     if command == "launcher-bench" {
         return launcher_bench::run(args);

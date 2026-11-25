@@ -86,6 +86,25 @@ pub struct ArrangementStatus {
 }
 
 impl Application {
+    pub fn get_arrangement(&self) -> Arrangement {
+        *self.project.arrangement()
+    }
+    pub fn set_arrangement(&mut self, document: Arrangement) -> Result<Arrangement> {
+        let state = self.get_engine_snapshot()?;
+        if let Some(error) = state.error {
+            return Err(error);
+        }
+        if state.state != crate::AudioServiceState::Uninitialized {
+            return Err(AudioError::new(
+                crate::ErrorCode::Busy,
+                "Close audio before editing the arrangement",
+            ));
+        }
+        self.project.set_arrangement(document).map_err(|error| {
+            AudioError::new(crate::ErrorCode::InvalidArgument, error.to_string())
+        })?;
+        Ok(document)
+    }
     pub fn get_arrangement_status(&self) -> Result<ArrangementStatus> {
         let observed = self.get_engine_snapshot()?;
         Ok(ArrangementStatus {

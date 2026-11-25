@@ -1,3 +1,65 @@
+.arrangement-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #354352;
+  border-radius: 8px;
+  margin-block: 1rem;
+}
+.arrangement-timeline {
+  position: relative;
+  min-width: 100%;
+  padding-top: 26px;
+}
+.arrangement-ruler {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  color: #afbecb;
+}
+.arrangement-ruler span {
+  position: absolute;
+  padding-left: 4px;
+  font-size: 0.75rem;
+}
+.arrangement-track {
+  position: relative;
+  height: 48px;
+  border-top: 1px solid #354352;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 43px,
+    #263442 43px,
+    #263442 44px
+  );
+}
+.arrangement-track .region {
+  position: absolute;
+  top: 5px;
+  height: 36px;
+  padding: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #16444e;
+  border: 1px solid #48b9bc;
+  text-align: left;
+}
+.arrangement-track .region[aria-pressed="true"] {
+  outline: 2px solid #f1d895;
+  outline-offset: -3px;
+}
+.arrangement-track .region-active {
+  background: #416c32;
+  border-color: #b4ec78;
+}
+.arrangement-playhead {
+  position: absolute;
+  top: 25px;
+  bottom: 0;
+  width: 2px;
+  background: #ffd57a;
+  pointer-events: none;
+}
 .launcher-grid-scroll {
   overflow-x: auto;
   max-width: 100%;

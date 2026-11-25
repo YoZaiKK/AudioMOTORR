@@ -24,8 +24,12 @@ export function ProjectPanel({ session }: { session: DawSession }) {
     Number.isInteger(Number(rate)) &&
     Number(rate) >= 100 &&
     Number(rate) <= 192000;
+  const arrangementMode = session.launcherSettings?.mode === "arrangement";
   const validBars =
-    Number.isInteger(Number(bars)) && Number(bars) >= 1 && Number(bars) <= 4096;
+    arrangementMode ||
+    (Number.isInteger(Number(bars)) &&
+      Number(bars) >= 1 &&
+      Number(bars) <= 4096);
   const assets =
     doc?.assets.flatMap((asset, slot) => (asset ? [{ slot, asset }] : [])) ??
     [];
@@ -34,9 +38,11 @@ export function ProjectPanel({ session }: { session: DawSession }) {
       <h2 id="project-heading">Proyecto y exportación</h2>
       <p>
         Exportación:{" "}
-        {session.launcherSettings?.mode === "launcher"
-          ? `escena inicial ${session.launcherSettings.initialScene} de clips`
-          : "patrón de 16 pasos"}
+        {arrangementMode
+          ? "arreglo completo de la línea de tiempo"
+          : session.launcherSettings?.mode === "launcher"
+            ? `escena inicial ${session.launcherSettings.initialScene} de clips`
+            : "patrón de 16 pasos"}
         . Los lanzamientos en vivo no cambian esta selección.
       </p>
       <p className="muted">
@@ -179,8 +185,8 @@ export function ProjectPanel({ session }: { session: DawSession }) {
             type="number"
             min="1"
             max="4096"
-            value={bars}
-            disabled={disabled}
+            value={arrangementMode ? "1" : bars}
+            disabled={disabled || arrangementMode}
             onChange={(event) => setBars(event.target.value)}
           />
         </label>
@@ -206,7 +212,7 @@ export function ProjectPanel({ session }: { session: DawSession }) {
               outputPath: output,
               sampleRate: Number(rate),
               channels: Number(channels),
-              bars: Number(bars),
+              bars: arrangementMode ? 1 : Number(bars),
               blockSize: 256,
               tail,
             })

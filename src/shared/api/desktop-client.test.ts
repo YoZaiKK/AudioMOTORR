@@ -15,6 +15,18 @@ beforeEach(() => {
   transport.isTauri.mockReturnValue(true);
   transport.invoke.mockResolvedValue(undefined);
 });
+it("sends bounded arrangement edits through the scoped command", async () => {
+  const request = {
+    edit: "set" as const,
+    row: 3,
+    slot: 31,
+    region: { clipSlot: 15, startBar: 4095, lengthBars: 1 },
+  };
+  await desktopClient.arrangementEdit(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("arrangement_edit", {
+    request,
+  });
+});
 it("uses typed launcher commands and preserves decimal preparation IDs", async () => {
   await desktopClient.launcherSettings();
   expect(transport.invoke).toHaveBeenLastCalledWith(

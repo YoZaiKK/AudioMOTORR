@@ -23,6 +23,7 @@ import type {
   ProjectDocumentDto,
   BeatExportDto,
   BeatExportRequestDto,
+  ArrangementEditDto,
   LauncherSettingsDto,
   LauncherEditDto,
   LauncherTargetDto,
@@ -390,6 +391,14 @@ export function useDawSession() {
     }
   };
   return {
+    editArrangement: (request: ArrangementEditDto) =>
+      run(
+        () => {
+          documentGeneration.current += 1;
+          return desktopClient.arrangementEdit(request);
+        },
+        (next) => applyDocument(next, false),
+      ),
     launcherSettings,
     launcherLaunch,
     editLauncher: (request: LauncherEditDto) =>

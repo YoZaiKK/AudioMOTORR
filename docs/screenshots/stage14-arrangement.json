@@ -1,0 +1,1406 @@
+{
+  "recorded_utc": "2026-11-18T23:44:54.716Z",
+  "runtime": "Real Windows Tauri/WebView2 bundled debug application",
+  "executable_sha256": "471b3c84d88c448a65ceb5cd173b0c3716dbec1387164b98022bf19d362d2610",
+  "scope": "Actual UI region creation/move/resize, portable v3 save/relocation/open, WAV preparation/export and byte-identical 256/4096 render. Audio remained uninitialized; no native playback/listening claim.",
+  "case_root": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092",
+  "saved": {
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\portable\\song.json",
+    "dirty": false,
+    "summary": {
+      "id": "1",
+      "title": "Arreglo portátil",
+      "tempo": 127.25
+    },
+    "pattern": {
+      "steps": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "slots": [0, 1, 2, 3]
+    },
+    "mixer": {
+      "channels": [
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        }
+      ],
+      "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "assets": [
+      "audiomotorr-assets-26264-0/slot-0.wav",
+      "audiomotorr-assets-26264-0/slot-1.wav",
+      "audiomotorr-assets-26264-0/slot-2.wav",
+      "audiomotorr-assets-26264-0/slot-3.wav",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "launcher": {
+      "mode": "arrangement",
+      "quantization": "bar",
+      "initialScene": 0,
+      "clips": [
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 0
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 2
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 3
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "scenes": [
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ]
+      ]
+    },
+    "arrangement": [
+      [
+        {
+          "clipSlot": 0,
+          "startBar": 0,
+          "lengthBars": 2
+        },
+        {
+          "clipSlot": 0,
+          "startBar": 4,
+          "lengthBars": 2
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "clipSlot": 0,
+          "startBar": 0,
+          "lengthBars": 4
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "clipSlot": 0,
+          "startBar": 1,
+          "lengthBars": 1
+        }
+      ],
+      [
+        {
+          "clipSlot": 0,
+          "startBar": 3,
+          "lengthBars": 1
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "reopened": {
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\moved\\song.json",
+    "dirty": false,
+    "summary": {
+      "id": "1",
+      "title": "Arreglo portátil",
+      "tempo": 127.25
+    },
+    "pattern": {
+      "steps": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "slots": [0, 1, 2, 3]
+    },
+    "mixer": {
+      "channels": [
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        }
+      ],
+      "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "assets": [
+      "audiomotorr-assets-26264-0/slot-0.wav",
+      "audiomotorr-assets-26264-0/slot-1.wav",
+      "audiomotorr-assets-26264-0/slot-2.wav",
+      "audiomotorr-assets-26264-0/slot-3.wav",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "launcher": {
+      "mode": "arrangement",
+      "quantization": "bar",
+      "initialScene": 0,
+      "clips": [
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 0
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 2
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "steps": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ],
+            "sampleSlot": 3
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "scenes": [
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ]
+      ]
+    },
+    "arrangement": [
+      [
+        {
+          "clipSlot": 0,
+          "startBar": 0,
+          "lengthBars": 2
+        },
+        {
+          "clipSlot": 0,
+          "startBar": 4,
+          "lengthBars": 2
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "clipSlot": 0,
+          "startBar": 0,
+          "lengthBars": 4
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "clipSlot": 0,
+          "startBar": 1,
+          "lengthBars": 1
+        }
+      ],
+      [
+        {
+          "clipSlot": 0,
+          "startBar": 3,
+          "lengthBars": 1
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "prepared": {
+    "sequence": "2",
+    "preparationId": "1",
+    "state": "ready",
+    "sampleRate": 48000,
+    "channels": 2,
+    "occupiedSlots": 15,
+    "retainedPcmBytes": "230400",
+    "error": null
+  },
+  "output": {
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\song-ui.wav",
+    "sha256": "d18c20aa91492169dcaf7924adc56681daaba7f7f0f0856552b559a5772bebbe",
+    "code": 65534,
+    "channels": 2,
+    "rate": 48000,
+    "bits": 32,
+    "frames": 543285,
+    "peak": 0.013540523126721382,
+    "report": {
+      "musicalFrames": "543183",
+      "tailFrames": "102",
+      "totalFrames": "543285",
+      "counters": {
+        "boundaries": "97",
+        "attempted": "50",
+        "started": "50",
+        "missingAsset": "0",
+        "poolFull": "0"
+      }
+    }
+  },
+  "captures": [
+    {
+      "path": "docs/screenshots/stage14-arrangement-1000.png",
+      "sha256": "207b55a96d64547dd9c12247d97d303581880066f753c56aacf559c1b2f2b39b",
+      "layout": {
+        "width": 1000,
+        "pageWidth": 985,
+        "top": 2529,
+        "height": 912
+      }
+    },
+    {
+      "path": "docs/screenshots/stage14-arrangement-360.png",
+      "sha256": "98e66a2502f097bf16d4fe7a60438e4c555c347b39e1dae2d708810a38f679e8",
+      "layout": {
+        "width": 360,
+        "pageWidth": 345,
+        "top": 3681,
+        "height": 1287
+      }
+    }
+  ],
+  "errors": []
+}

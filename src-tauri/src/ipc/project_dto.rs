@@ -14,6 +14,7 @@ pub struct ProjectDocumentDto {
     pub mixer: MixerSettingsDto,
     pub assets: [Option<String>; 16],
     pub launcher: LauncherSettingsDto,
+    pub arrangement: [[Option<super::dto::RegionDto>; 32]; 4],
 }
 impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
     fn from(value: daw_app::project_file::ProjectStatus) -> Self {
@@ -57,6 +58,15 @@ impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
             },
             assets: doc.assets,
             launcher,
+            arrangement: doc.arrangement.rows.map(|row| {
+                row.map(|r| {
+                    r.map(|r| super::dto::RegionDto {
+                        clip_slot: r.clip_slot,
+                        start_bar: r.start_bar,
+                        length_bars: r.length_bars,
+                    })
+                })
+            }),
         }
     }
 }

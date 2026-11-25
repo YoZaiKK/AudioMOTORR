@@ -57,7 +57,7 @@ fn cli_reads_v1_v2_and_exports_default_or_explicit_scene_after_relocation() {
     let path = moved.join("project.json");
     let checked = run(&["project-check", "--project", path.to_str().unwrap()]);
     assert!(checked.status.success());
-    assert!(String::from_utf8_lossy(&checked.stdout).contains("version=2"));
+    assert!(String::from_utf8_lossy(&checked.stdout).contains("version=3"));
     let baseline = export(&path, &moved.join("default.wav"), &["--block-size", "4096"]);
     assert!(baseline.iter().any(|v| *v != 0.0));
     for block in ["1", "127", "256"] {
@@ -92,7 +92,13 @@ fn cli_reads_v1_v2_and_exports_default_or_explicit_scene_after_relocation() {
         baseline
     );
     let mut legacy: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
-    for field in ["launcher", "playback_mode", "quantization", "initial_scene"] {
+    for field in [
+        "launcher",
+        "playback_mode",
+        "quantization",
+        "initial_scene",
+        "arrangement",
+    ] {
         legacy.as_object_mut().unwrap().remove(field);
     }
     legacy["version"] = 1.into();

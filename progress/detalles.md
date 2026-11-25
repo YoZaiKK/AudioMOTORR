@@ -1,5 +1,27 @@
 # Detalles de implementación
 
+## Commit y próximos pasos del arreglo — 2026-11-25 (México)
+
+Entrega local solicitada de 14.3.b–14.4: código, pruebas, documentación,
+capturas y evidencia. Las 206 fuentes/configuraciones/pruebas y los artefactos
+coinciden con sus hashes; se conservan los checks anteriores, sin cambios de
+código. Se verifican formato/enlaces/diff tras actualizar el plan. El manifiesto
+permanece como captura histórica. Publicación/CI y escucha siguen pendientes.
+[Entrega](etapas-14-proyecto-editor-diagnosticos.md#entrega-local-solicitada--2026-11-25)
+y [desglose de siguientes pasos](plan-etapa-14.md#siguientes-pasos--actualización-2026-11-25).
+
+## Proyecto, editor, aceptación y diagnósticos de arreglo — 2026-11-18 (México)
+
+Sobre `f9158b1`: Project/JSON v3 con migraciones v1/v2, exportación completa
+cut/finish, editor de cuatro pistas y posición observada mediante IPC/ACL tipados.
+Aceptación WAV/IPC, 77 frontend, check completo, release y WebView2 real correctos.
+72 casos offline y seis casos físicos con seis reaperturas en Realtek/WASAPI;
+cero asignaciones/liberaciones, no finitos y plazos excedidos durante procesamiento.
+Paquete preview local extraído en una ruta con espacios: hashes, proyecto portable
+y exportación idéntica verificados. [Reporte y evidencia](etapas-14-proyecto-editor-diagnosticos.md).
+Se conservan escucha humana y CI de esta revisión pendientes; sin commit/push
+automático en esta implementación.
+
 ## Sesiones y aplicación de arreglos 14.3.a — 2026-11-17 (México)
 
 Sobre `081f91b`: inicializadores manual/nativo con banco y copia resuelta,

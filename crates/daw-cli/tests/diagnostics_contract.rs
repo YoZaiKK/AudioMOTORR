@@ -19,6 +19,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             && text.contains("sequencer-native-check")
             && text.contains("launcher-bench")
             && text.contains("launcher-native-check")
+            && text.contains("arrangement-bench")
+            && text.contains("arrangement-native-check")
     );
     #[cfg(not(any(feature = "offline-diagnostics", feature = "rt-diagnostics")))]
     for name in [
@@ -30,6 +32,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
         "sequencer-native-check",
         "launcher-bench",
         "launcher-native-check",
+        "arrangement-bench",
+        "arrangement-native-check",
     ] {
         let output = run(&[name]);
         assert!(!output.status.success());
@@ -48,6 +52,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             "sequencer-native-check",
             "launcher-bench",
             "launcher-native-check",
+            "arrangement-bench",
+            "arrangement-native-check",
         ] {
             let output = run(&[name]);
             assert!(!output.status.success());

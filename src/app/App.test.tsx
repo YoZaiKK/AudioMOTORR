@@ -19,6 +19,7 @@ import type {
 } from "../shared/api/generated/api";
 
 const client = vi.hoisted(() => ({
+  arrangementEdit: vi.fn(),
   available: vi.fn(),
   appInfo: vi.fn(),
   project: vi.fn(),
@@ -77,6 +78,7 @@ const empty: ServiceSnapshotDto = {
   mixer: null,
   sequencer: null,
   launcher: null,
+  arrangement: null,
 };
 const ready: ServiceSnapshotDto = {
   ...empty,
@@ -242,6 +244,9 @@ afterEach(cleanup);
 
 function documentFixture(): ProjectDocumentDto {
   return {
+    arrangement: Array.from({ length: 4 }, () =>
+      Array(32).fill(null),
+    ) as ProjectDocumentDto["arrangement"],
     launcher: launcherFixture(),
     path: null,
     dirty: true,
@@ -294,6 +299,149 @@ function launcherReady(sequence = "1"): ServiceSnapshotDto {
     },
   };
 }
+
+describe("arrangement timeline", () => {
+  it("loads the selected region values on open and when changing tracks", async () => {
+    const doc = documentFixture();
+    doc.arrangement[0][0] = { clipSlot: 15, startBar: 2, lengthBars: 3 };
+    doc.arrangement[1][0] = { clipSlot: 7, startBar: 1, lengthBars: 2 };
+    client.document.mockResolvedValue(doc);
+    render(<App />);
+    await connected();
+    expect(
+      (screen.getByLabelText("Compás inicial") as HTMLInputElement).value,
+    ).toBe("3");
+    expect(
+      (screen.getByLabelText("Longitud en compases") as HTMLInputElement).value,
+    ).toBe("3");
+    fireEvent.change(screen.getByLabelText("Fila del arreglo"), {
+      target: { value: "1" },
+    });
+    expect(
+      (screen.getByLabelText("Compás inicial") as HTMLInputElement).value,
+    ).toBe("2");
+    expect(
+      (screen.getByLabelText("Longitud en compases") as HTMLInputElement).value,
+    ).toBe("2");
+    expect(client.arrangementEdit).not.toHaveBeenCalled();
+  });
+  it("edits regions offline, validates overlaps and keeps timeline export length fixed", async () => {
+    const doc = documentFixture();
+    doc.launcher.mode = "arrangement";
+    doc.launcher.clips[0][0] = {
+      sampleSlot: 0,
+      steps: emptyPattern().steps[0],
+    };
+    client.document.mockResolvedValue(doc);
+    client.arrangementEdit.mockImplementation(async (request) => {
+      const next = structuredClone(doc);
+      if (request.edit === "set")
+        next.arrangement[request.row][request.slot] = request.region;
+      else next.arrangement[request.row][request.slot] = null;
+      return next;
+    });
+    render(<App />);
+    await connected();
+    fireEvent.change(screen.getByLabelText("Longitud en compases"), {
+      target: { value: "2" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Guardar región" }));
+    await waitFor(() =>
+      expect(client.arrangementEdit).toHaveBeenCalledWith({
+        edit: "set",
+        row: 0,
+        slot: 0,
+        region: { clipSlot: 0, startBar: 0, lengthBars: 2 },
+      }),
+    );
+    await screen.findByRole("button", {
+      name: "Fila 0, región 0, clip 0, compases 1 a 2",
+    });
+    fireEvent.change(screen.getByLabelText("Identidad de región"), {
+      target: { value: "1" },
+    });
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar región",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(
+      screen.getByText("La región se superpone con otra de la misma fila."),
+    ).toBeTruthy();
+    expect(
+      (screen.getByLabelText("Compases a exportar") as HTMLInputElement)
+        .disabled,
+    ).toBe(true);
+    expect(
+      screen.getByText(/arreglo completo de la línea de tiempo/),
+    ).toBeTruthy();
+  });
+  it("shows only observed arrangement progress and disables live document edits", async () => {
+    const doc = documentFixture();
+    doc.launcher.mode = "arrangement";
+    client.document.mockResolvedValue(doc);
+    const observed: ServiceSnapshotDto = {
+      ...ready,
+      arrangement: {
+        durationSteps: "64",
+        completed: false,
+        active: [null, null, null, null],
+        musicalFrames: "9007199254740993",
+        wholeSteps: "16",
+        phaseNumerator: "0",
+        phaseDenominator: "340282366920938463463374607431768211455",
+        lastBoundary: null,
+        lastEvent: null,
+        counters: {
+          boundaries: "17",
+          attempted: "4",
+          started: "4",
+          missingAsset: "0",
+          poolFull: "0",
+        },
+      },
+    };
+    client.snapshot.mockResolvedValue(observed);
+    render(<App />);
+    await connected();
+    expect(screen.getByTestId("arrangement-status").textContent).toContain(
+      "compás 2",
+    );
+    expect(
+      (screen.getByLabelText("Compás inicial") as HTMLInputElement).disabled,
+    ).toBe(true);
+    act(() => {
+      for (const listener of listeners)
+        listener({
+          ...observed,
+          sequence: "2",
+          arrangement: {
+            ...observed.arrangement!,
+            wholeSteps: "64",
+            completed: true,
+          },
+        });
+    });
+    expect(screen.getByTestId("arrangement-status").textContent).toContain(
+      "Arreglo finalizado",
+    );
+    expect(client.arrangementEdit).not.toHaveBeenCalled();
+  });
+  it("keeps arrangement editing disabled in browser previews", () => {
+    client.available.mockReturnValue(false);
+    render(<App />);
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar región",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(client.arrangementEdit).not.toHaveBeenCalled();
+  });
+});
 
 describe("clips and scenes", () => {
   it("edits offline without launching and keeps initial scene distinct from selected scene", async () => {

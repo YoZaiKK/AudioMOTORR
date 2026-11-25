@@ -14,12 +14,14 @@ fn invalid(error: impl std::fmt::Display) -> daw_app::AudioError {
 pub enum PlaybackModeDto {
     Pattern,
     Launcher,
+    Arrangement,
 }
 impl From<daw_app::PlaybackMode> for PlaybackModeDto {
     fn from(v: daw_app::PlaybackMode) -> Self {
         match v {
             daw_app::PlaybackMode::Pattern => Self::Pattern,
             daw_app::PlaybackMode::Launcher => Self::Launcher,
+            daw_app::PlaybackMode::Arrangement => Self::Arrangement,
         }
     }
 }
@@ -28,6 +30,7 @@ impl From<PlaybackModeDto> for daw_app::PlaybackMode {
         match v {
             PlaybackModeDto::Pattern => Self::Pattern,
             PlaybackModeDto::Launcher => Self::Launcher,
+            PlaybackModeDto::Arrangement => Self::Arrangement,
         }
     }
 }

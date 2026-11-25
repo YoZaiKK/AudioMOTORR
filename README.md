@@ -2,36 +2,44 @@
 
 A desktop music application built with Rust, Tauri 2, React, TypeScript, and Vite.
 The project is building a foundation for a four-channel, 16-step groovebox that
-now includes a clip and scene launcher alongside its original step sequencer.
+now includes clip/scene launching and a four-track arrangement timeline alongside
+its original step sequencer.
 
 ## Current capabilities
 
-| Area             | Available now                                                                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop          | Windows Tauri application; browser mode previews the interface and disables native operations.                                                                                          |
-| Samples          | 16 WAV slots and 16 simultaneous one-shot voices. PCM16/float32, mono/stereo; sources must match the session sample rate.                                                               |
-| Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                                                            |
-| Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                                              |
-| Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                                       |
-| Projects         | Portable JSON v2 with copied relative WAV assets, title, dirty state and explicit v1 migration. Opening does not start playback.                                                        |
-| Export           | Float32 WAV of the selected pattern or initial scene, cut/finish tails, exclusive destinations; CLI `--scene` override.                                                                 |
-| Diagnostics      | Release-only engine/sampler/mixer/sequencer/launcher benchmarks and explicit-device native verifiers; launcher measured locally on Realtek/WASAPI, with listening confirmation pending. |
+| Area             | Available now                                                                                                                                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop          | Windows Tauri application; browser mode previews the interface and disables native operations.                                                                                                             |
+| Samples          | 16 WAV slots and 16 simultaneous one-shot voices. PCM16/float32, mono/stereo; sources must match the session sample rate.                                                                                  |
+| Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                                                                               |
+| Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                                                                 |
+| Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                                                          |
+| Projects         | Portable JSON v3 with arrangement/clip/scene graphs and relative WAV assets, title/dirty state and explicit v1/v2 migration. Opening does not start playback.                                              |
+| Export           | Float32 WAV of pattern, initial scene or full arrangement, cut/finish tails and exclusive destinations; CLI scene override remains available.                                                              |
+| Diagnostics      | Release-only engine/sampler/mixer/sequencer/launcher/arrangement benchmarks and explicit-device native verifiers; arrangement measured in 12 Realtek/WASAPI sessions, with listening confirmation pending. |
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
 This is a groovebox/launcher foundation: recording, external MIDI, plugins,
-resampling/time stretching, timeline desktop editing/export, piano roll and
-automation remain future work. Stages 14.1–14.3.a supply the arrangement model,
-engine playback and explicit manual/native sessions through the Rust API; see the
-[contract](docs/arrangement-contract.md).
+resampling/time stretching, piano roll and automation remain future work. The
+arrangement now has a four-track editor, saved regions, observed playback and
+full-song WAV export; see the [contract](docs/arrangement-contract.md) and
+[walkthrough](howToRunThis/13-arreglos.md).
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
 
-Actual Windows Tauri/WebView2 captures of the clip editor and a relocated project
-with verified WAV export. These captures were recorded in stages 13.3.d/e; this
-arrangement-engine increment does not change their desktop controls. Their audio remained
-uninitialized, so the images do not establish native playback or listening.
+Actual Windows Tauri/WebView2 arrangement editor after creating, moving and resizing
+regions, saving and relocating the portable v3 project, reopening and exporting
+the six-bar song. Blocks 256/4096 produced byte-identical WAVs. Audio remained
+uninitialized during capture; physical playback was measured separately.
+
+![Four-track arrangement editor with a six-bar song](docs/screenshots/stage14-arrangement-1000.png)
+
+[Narrow viewport detail](docs/screenshots/stage14-arrangement-360.png) ·
+[Arrangement capture evidence](docs/screenshots/stage14-arrangement.json)
+
+Historical stage 13 clip/scene and portable-project captures:
 
 ![Clip and scene editor with independent initial-scene selection](docs/screenshots/stage13-launcher-1000.png)
 
@@ -48,7 +56,7 @@ Remote main was verified at `ca37f74`, with [both exact-revision CI jobs passing
 Earlier stage evidence retains its capture-time Git/CI status. See the
 [delivery report](progress/etapa-13-entrega-ci.md) and [local preview guide](howToRunThis/12-entrega-preview.md).
 
-Updated 2026-11-17 (Mexico). **Stages 1–11 are complete within their recorded scope.**
+Updated 2026-11-18 (Mexico). **Stages 1–11 are complete within their recorded scope.**
 The sampler, four-channel mixer and 16-step sequencer are integrated with the
 Rust engine, audio service and desktop UI. Stage 11 records six successful
 native matrix cases and six reopens on Realtek/WASAPI; the user confirmed
@@ -112,9 +120,16 @@ and processing-memory checks cover the new path. See the
 sessions, shared controls and applied observations, preparation/ownership and
 transient application installation context. See the
 [session/application contract](docs/arrangement-service.md) and
-[stage report](progress/etapa-14-sesiones-aplicacion.md). Project files, timeline
-export and desktop controls remain future work. Next is **14.3.b: versioned
-projects and arrangement export**.
+[stage report](progress/etapa-14-sesiones-aplicacion.md).
+
+**Stages 14.3.b–d and 14.4 diagnostics are implemented locally:** strict JSON v3,
+v1/v2 migration, four-track timeline editing, observed region/end state, complete
+arrangement export and integrated IPC/WAV acceptance. Dedicated offline/native
+diagnostics include independent PCM/event/voice references and processing-memory
+checks. All 72 offline cases and 12 physical Realtek/WASAPI sessions passed; the
+local preview ZIP was extracted and verified with portable project/WAV checks.
+Listening confirmation and exact-revision hosted CI remain pending. See the
+[four-delivery report](progress/etapas-14-proyecto-editor-diagnosticos.md).
 
 Commit `081f91b` groups stages 14.1–14.2 in the [local source delivery](progress/entrega-arreglo-14.1-14.2.md),
 including code, tests and documentation. Earlier manifests retain their capture-time
@@ -159,7 +174,10 @@ README/technical documents are in English; progress and practical guides are in 
 
 ## Next steps
 
-The active product increment is **14.3.b, versioned projects and arrangement export**.
+The four deliveries **14.3.b–14.4** are implemented and verified locally, from
+saved arrangements to desktop editing, integrated acceptance and diagnostics.
+Formal closure retains listening confirmation and CI of the published revision;
+piano roll and automation follow after this arrangement milestone.
 [Stage 14 plan](progress/plan-etapa-14.md) tracks the new work; the table below
 retains the delivery history through stage 13.
 

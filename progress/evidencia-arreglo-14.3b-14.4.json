@@ -1,0 +1,5200 @@
+{
+  "recorded_utc": "2026-11-18T23:48:23.355Z",
+  "scope": "Stages 14.3.b, 14.3.c, 14.3.d and 14.4: implementation, integrated local acceptance, own diagnostics, physical measurement and verified local preview. Formal listening/hosted-CI closure pending.",
+  "git": {
+    "base_revision": "f9158b18452b62249f7ce65f8e77377c74560890",
+    "branch": "main",
+    "initial_tree": "clean",
+    "current_tree": "uncommitted implementation plus documentation",
+    "commit_created": false,
+    "pushed": false,
+    "hosted_ci_for_current_sources": "not published or inspected; pending"
+  },
+  "source_snapshot": {
+    "scope": "All tracked/untracked source, configuration and test inputs in listed repository paths; unchanged files are also fingerprinted. Documentation/images are identified separately.",
+    "files": [
+      {
+        "path": ".prettierignore",
+        "sha256": "3ac9d97959754bf4b450f231e7f94395d8340e674c36481768405f10023e171a",
+        "bytes": 179
+      },
+      {
+        "path": "Cargo.lock",
+        "sha256": "5fc08c9c488170e2fc28791ddf759113abbbf50e64cf494b407ff026d1951cad",
+        "bytes": 110300
+      },
+      {
+        "path": "Cargo.toml",
+        "sha256": "e9a6cf01bca5fb39a4db573b8a90372aafb225a7fa724492a01d0a86f52157b5",
+        "bytes": 946
+      },
+      {
+        "path": "crates/daw-app/Cargo.toml",
+        "sha256": "0399c89d832c2bf7729d72cfd63893f6818b31e0d827c54078d5abc33cbe3ef1",
+        "bytes": 476
+      },
+      {
+        "path": "crates/daw-app/src/arrangement.rs",
+        "sha256": "25303867107a990e150ed30283d1bfbad10263817d165d36c57db1065c8a7740",
+        "bytes": 6621
+      },
+      {
+        "path": "crates/daw-app/src/arrangement_preparation_tests.rs",
+        "sha256": "3da77cb29c24c7b63ee79ce6ff4a11dc308a0ffb6eebf20cd4553b7e641c3015",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-app/src/launcher.rs",
+        "sha256": "c81c38de9cccbcd73b152ef4fe252ffb24a5631444612daf9beb3460827db520",
+        "bytes": 12962
+      },
+      {
+        "path": "crates/daw-app/src/launcher_preparation_tests.rs",
+        "sha256": "a82e3ab13f614230436acbd58b66988dc1f72beff212df5bb3fffc85845496ba",
+        "bytes": 3054
+      },
+      {
+        "path": "crates/daw-app/src/launcher_tests.rs",
+        "sha256": "4a709362caf71fefc06b8b7479e90239df118d8c8e17bf363625cc8d14b5e9b4",
+        "bytes": 6416
+      },
+      {
+        "path": "crates/daw-app/src/lib.rs",
+        "sha256": "403daaf5b3b07d9d20625bc066b10bcaecab149846ae927c9f3deba080e54f29",
+        "bytes": 5877
+      },
+      {
+        "path": "crates/daw-app/src/mixer.rs",
+        "sha256": "b399870ca5d44ad1bb345f8b490948eb15644086e9acab9b286182d71c18a4ee",
+        "bytes": 4506
+      },
+      {
+        "path": "crates/daw-app/src/offline.rs",
+        "sha256": "b2e8b8463f739dd82ce607b93501948383e36b99555e6b0103bd7b2adf818f44",
+        "bytes": 3762
+      },
+      {
+        "path": "crates/daw-app/src/project_arrangement_document.rs",
+        "sha256": "0eb1b63507507930e10bd591caf652ac20dc3e948b47221bc446cbdd581ff2a0",
+        "bytes": 1795
+      },
+      {
+        "path": "crates/daw-app/src/project_file.rs",
+        "sha256": "6a060207c7e0784ff687b8cf19faf52d8e9dbf1995b210c076a53e4b20265978",
+        "bytes": 19748
+      },
+      {
+        "path": "crates/daw-app/src/project_launcher_document.rs",
+        "sha256": "cf56925b01c9f1680d20520c4c0c98cae95ccfc201e5b60523375802ab315e1b",
+        "bytes": 4873
+      },
+      {
+        "path": "crates/daw-app/src/project_render.rs",
+        "sha256": "14de682d52c5ba4430985f3f8341222cc2025f86c579c21a82f4f54376b85947",
+        "bytes": 12759
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading.rs",
+        "sha256": "375439fa9e2813f3ee41a9e69e306b4864e5955e8f14ec6606221ab1c2f14c76",
+        "bytes": 18167
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank.rs",
+        "sha256": "e391e0c14dafe12149e25630b7c04df7fff45c9f40ab3c337b67ceb7ad7db941",
+        "bytes": 13628
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank/failure_tests.rs",
+        "sha256": "9a9a4dd6620c8ab53a427b14c2df4b94e7c9f9c05f6ab25f0ce5d211fdd9bdc8",
+        "bytes": 19770
+      },
+      {
+        "path": "crates/daw-app/src/sampler_session.rs",
+        "sha256": "8523c7b3f21128aaad5b934dcc9e5f0ab856426a7288dbe4801142010f45b3f7",
+        "bytes": 18541
+      },
+      {
+        "path": "crates/daw-app/src/sequencer.rs",
+        "sha256": "d12eca9fe4afb503ac87d5ce9664a335ebe6c02b7af9da7734342135d5425924",
+        "bytes": 6793
+      },
+      {
+        "path": "crates/daw-app/src/sequencer_preparation_tests.rs",
+        "sha256": "9cecd6e135454e52d896688c00b9a6ab86d5f65aedc95da8b0c40972017f0f3d",
+        "bytes": 3367
+      },
+      {
+        "path": "crates/daw-app/tests/application_contract.rs",
+        "sha256": "3c7d52d72dfc376cb18da7325e0ef82e550751b292f4ee083c152d4e63d6ceae",
+        "bytes": 2679
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_application_contract.rs",
+        "sha256": "bf4f7fb632cacb59070953f5d5f6fa7b1a7d4b16222ec7d66e8c3a017d2c85a4",
+        "bytes": 7555
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_project_contract.rs",
+        "sha256": "17bb57dc873330920d124b6b9eada8fb44382a0b4ded89cb7cf01b4b21acf263",
+        "bytes": 9097
+      },
+      {
+        "path": "crates/daw-app/tests/bank_preparation_contract.rs",
+        "sha256": "a0614bf81887ac3b5800ab9ab64d1e16165deed90b57081256a39f8e083fbd0e",
+        "bytes": 9217
+      },
+      {
+        "path": "crates/daw-app/tests/launcher_application_contract.rs",
+        "sha256": "cbf5bcf8bc5f3d8a19e049b4e24716c50ad30c9da75926723a60f0a93f6800db",
+        "bytes": 19778
+      },
+      {
+        "path": "crates/daw-app/tests/loaded_sampler_contract.rs",
+        "sha256": "26c1a96ba3dad02bcc74bd1dbbc977bd093856a0fb8351438e67ccaadb5ce130",
+        "bytes": 18117
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_acceptance_contract.rs",
+        "sha256": "8f98abf4dc230fec80a1d537eb1d45cd18115119d92bd6f4a2cd2645719c5d81",
+        "bytes": 13168
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_application_contract.rs",
+        "sha256": "0b787dec605e64c84a77f81af6bc5c98c2f707b1a331dedf489b9222198e86cc",
+        "bytes": 15479
+      },
+      {
+        "path": "crates/daw-app/tests/offline_contract.rs",
+        "sha256": "f909c10520fa999034e942cdd1a956d7c4e83a2f48a6ed2ddf0b8fb6dc57b12d",
+        "bytes": 4303
+      },
+      {
+        "path": "crates/daw-app/tests/project_persistence_contract.rs",
+        "sha256": "15d4801b4260a303945fd38adca5422db9dec7cf61647572baf9c91cb2664c37",
+        "bytes": 15092
+      },
+      {
+        "path": "crates/daw-app/tests/project_v2_contract.rs",
+        "sha256": "cd6b76106a1ea2882de979754fabb3e8ac54f736c6fdf00bcd01f01fc386e4f2",
+        "bytes": 10214
+      },
+      {
+        "path": "crates/daw-app/tests/sample_loading_contract.rs",
+        "sha256": "daea66f330a8cae5cfbc6defa3462dae4007f2627375abcd2657fdb3939e92a7",
+        "bytes": 16160
+      },
+      {
+        "path": "crates/daw-app/tests/sampler_application_contract.rs",
+        "sha256": "28008a5e167051980a4da407a44f99f82b671d17985664e5874548a87c8b0738",
+        "bytes": 7335
+      },
+      {
+        "path": "crates/daw-app/tests/scene_export_contract.rs",
+        "sha256": "0fc19abf4c50fb3860bc6f5619dc77a0ef3241361b6a43f3f20cd93608396b4b",
+        "bytes": 12447
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_acceptance_contract.rs",
+        "sha256": "1e613e69bac071991f61c5af9f81a6c6039ebf0c9b3f4b7ddf3f29be7b5b56f3",
+        "bytes": 14278
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_application_contract.rs",
+        "sha256": "ecb1554382a212b6436c63cf9e1a7319d85d2474b7080bc4b02e1af558288cc1",
+        "bytes": 21416
+      },
+      {
+        "path": "crates/daw-app/tests/support/launcher_projects.rs",
+        "sha256": "86579683fc55a46c8ac93f1449376d008d42ccad149df673ffae1d71edd5cc81",
+        "bytes": 2702
+      },
+      {
+        "path": "crates/daw-app/tests/support/sample_files.rs",
+        "sha256": "d9d80251e3cf326fd397077c4d421740dd2271d2c1685e3fd76c51819ec18e4d",
+        "bytes": 981
+      },
+      {
+        "path": "crates/daw-app/tests/support/wav_fixtures.rs",
+        "sha256": "2dff6a038bdbe48978ea985e190e4845aa4c33cf4f97294c365c969528bd13dc",
+        "bytes": 1544
+      },
+      {
+        "path": "crates/daw-audio/Cargo.toml",
+        "sha256": "f043888200744edb2b52195a434b1df9bd4dd2d53420dd6ecbca7d6f5fdbb391",
+        "bytes": 475
+      },
+      {
+        "path": "crates/daw-audio/src/arrangement_test_support.rs",
+        "sha256": "34125f1abcb04aa9bd827f1ba3b1d65fa2eecff0c5d97385d3f4f72a120392a4",
+        "bytes": 2012
+      },
+      {
+        "path": "crates/daw-audio/src/launcher_test_support.rs",
+        "sha256": "50efa68a7bc9faebb10742c643ef6ae7a26abe0e7640e0050b99ec34d96900db",
+        "bytes": 1669
+      },
+      {
+        "path": "crates/daw-audio/src/lib.rs",
+        "sha256": "858e6b1393f150f9a9f1bb47285b79ae82ff418262e41237ec8e93b9fd7fcbae",
+        "bytes": 7906
+      },
+      {
+        "path": "crates/daw-audio/src/metrics.rs",
+        "sha256": "e417d7c79ca1ad71da8e308bb14d5ef638e430962e28d284d5bff76873594421",
+        "bytes": 4943
+      },
+      {
+        "path": "crates/daw-audio/src/native.rs",
+        "sha256": "fb9fe92264ce5c0e0344fe11d88641b992af998750a547fe57c9b3eef208c248",
+        "bytes": 21104
+      },
+      {
+        "path": "crates/daw-audio/src/native_arrangement_tests.rs",
+        "sha256": "f72de489c0e0c65b38c5a07681d11c44480aa9ac20a12d8e0b46d3c3481c0ce3",
+        "bytes": 8246
+      },
+      {
+        "path": "crates/daw-audio/src/native_launcher_tests.rs",
+        "sha256": "fbdd0505d4d3e3c39437e939f6bc47a97214971548e879240d52890b5521a929",
+        "bytes": 10935
+      },
+      {
+        "path": "crates/daw-audio/src/native_mixer_tests.rs",
+        "sha256": "1b1850481631e3b3906d353bd127b85267c861ed7274599d3866530802c3a02d",
+        "bytes": 6727
+      },
+      {
+        "path": "crates/daw-audio/src/native_sequencer_tests.rs",
+        "sha256": "42a2c68e4862833f7bea9ce908b9f619224c0522b7584495b00586af17534baf",
+        "bytes": 8996
+      },
+      {
+        "path": "crates/daw-audio/src/realtime.rs",
+        "sha256": "9cb45343e22bf72c38214bd5914b6fad38e79f13510dada753373cbfb9b121b1",
+        "bytes": 21668
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_arrangement_tests.rs",
+        "sha256": "1bb7942a2b041f083fac6e815d1f1dd55c3a8cecbcd8f39f03a1dcd56e52d11b",
+        "bytes": 4622
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_launcher_tests.rs",
+        "sha256": "51bf3b7dcfc5dd95695b5d44684dc230b4bf567a09ebc7c24fa4edc64f5a2a86",
+        "bytes": 6614
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_mixer_tests.rs",
+        "sha256": "e1707bfa6497668e2d3be124c2c777625221df328dc997b58d17a72e8cfaa89e",
+        "bytes": 5385
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_sequencer_tests.rs",
+        "sha256": "0cf53c609f959d6e77871bb0f0bee2cc84acdbc432390d758a19aae4b87c986a",
+        "bytes": 4981
+      },
+      {
+        "path": "crates/daw-audio/src/service.rs",
+        "sha256": "32c9c7c61e36453baa9db03a0a8e014dfc52c164c9bdb826f6be6e7f8e38747f",
+        "bytes": 41604
+      },
+      {
+        "path": "crates/daw-audio/src/service_arrangement_tests.rs",
+        "sha256": "b529fb8e35d749fae31dfcafcdcbdc8e8ad72de32226e99b8401eca2edd00030",
+        "bytes": 3578
+      },
+      {
+        "path": "crates/daw-audio/src/service_launcher_tests.rs",
+        "sha256": "d710668f8ad198f729cf35df602763640ef00fb6ba6d77c5e21ca97a3b445a34",
+        "bytes": 4977
+      },
+      {
+        "path": "crates/daw-audio/src/service_mixer_tests.rs",
+        "sha256": "d52fbafb9267bf35110b97452dc29aeb8074e4070c9be9f00887ba92128db8ea",
+        "bytes": 4337
+      },
+      {
+        "path": "crates/daw-audio/src/service_sequencer_tests.rs",
+        "sha256": "a226dac4cae0a8929f1921af64f08ca190be9afe1e4c29a4771d3add9478ed1f",
+        "bytes": 4121
+      },
+      {
+        "path": "crates/daw-audio/tests/arrangement_service_contract.rs",
+        "sha256": "82898ccccd9d9a3e29786393b947fdc51602aaa041d7cee9da0b9f96a9a6be0e",
+        "bytes": 6252
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_memory_contract.rs",
+        "sha256": "6057954e15c8a8c91e1b8c92bc23609b4d71d879b199026968a159f33489e738",
+        "bytes": 4728
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_service_contract.rs",
+        "sha256": "15b3136f60e7f54262c92e2396672d6308ee34bf2756f3247412cd623895a61a",
+        "bytes": 12553
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_memory_contract.rs",
+        "sha256": "43636bd029e9bc145460bd80e2a2da0a359873a5e0540ac139bb677059d1eeb1",
+        "bytes": 3458
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_service_contract.rs",
+        "sha256": "471edbf3f23caf7727ad8e2b264bf809f3a3df8a8b27ae1da2ca623ca9ce2de8",
+        "bytes": 11144
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_memory_contract.rs",
+        "sha256": "bee7b3d06773bcd49ba2544ddf86a333178fce7437c98d5db6ba7b0df3021709",
+        "bytes": 6179
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_service_contract.rs",
+        "sha256": "b79e73085700406f32e7660b9c6f3213b2886bc98ef099593f49ebf257ae37fd",
+        "bytes": 7027
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_memory_contract.rs",
+        "sha256": "421739a46f7ab8ecd20cbba274513e1d8040a34c711c9db06b16fdc184de5e1e",
+        "bytes": 4176
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_service_contract.rs",
+        "sha256": "b1cba41210058731c0e0a3dcaaa2834f7d2a9d36f2d83ae1cc260d3f22d2d12a",
+        "bytes": 12012
+      },
+      {
+        "path": "crates/daw-audio/tests/service_contract.rs",
+        "sha256": "3409db181e2409dd055087096e6f495ac08aae61eff86a47ff73ea45bc4ac257",
+        "bytes": 9213
+      },
+      {
+        "path": "crates/daw-audio/tests/sine_service_contract.rs",
+        "sha256": "175e3a34a205cfbdd2d097cf28b9d8fcb156a27341131f0bcfeae21dd1a1eadc",
+        "bytes": 2680
+      },
+      {
+        "path": "crates/daw-cli/Cargo.toml",
+        "sha256": "681287bf540ef07a593a4c71501699b7b1d530bdcdbe42cba63b6e41b05c6288",
+        "bytes": 614
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics.rs",
+        "sha256": "6f0960a5c000d55d95c1ea8e49934cb52aab07ea7056fcf049212bbea72d51d2",
+        "bytes": 8824
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_bench.rs",
+        "sha256": "7d8d1c8aa3c9c37e1b7bcbe82d622b9a838b961e7761ba6421509548af436466",
+        "bytes": 11732
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_native.rs",
+        "sha256": "f52ee7be9421b588039463bbc552b76e2ac765b1efe937f0baac7a67ef8ec42f",
+        "bytes": 12699
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_bench.rs",
+        "sha256": "acc693f0ed995f6b67ffbd165ca9576727d0a0f1cad0ca61d59749b62af06c48",
+        "bytes": 19620
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_native.rs",
+        "sha256": "a6db57d7a61b6325de74dec213a17ea6161252cf4529c6d85c6afafbe3899236",
+        "bytes": 21755
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_bench.rs",
+        "sha256": "719811104850cd5df5a66969ec796a68dffdd88a5f60366ec2612fa9076815f1",
+        "bytes": 10565
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_native.rs",
+        "sha256": "5f8d3a8a83f748619763661cf535b96da93de91c9e7e64cc0f8e8c1e7b681f86",
+        "bytes": 19735
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler.rs",
+        "sha256": "a122bb1a1b44f7199dc89955f9cb742bc6f851ca7d30da321da9eb966a9ba2ae",
+        "bytes": 11066
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler_native.rs",
+        "sha256": "e1716fa5ccf40fab6e1a50cd752499719b06925fb5d0e2cc5dcc594b0c7d1ce4",
+        "bytes": 19210
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_bench.rs",
+        "sha256": "ca84a847395883f3378d0ac1b058e59908851084e9c4fef513e2aad196f5462a",
+        "bytes": 15317
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_native.rs",
+        "sha256": "e8fcfa05d65f98e4b4de98f5e6e1d3916686d519cd059725218949abd32a4de2",
+        "bytes": 22082
+      },
+      {
+        "path": "crates/daw-cli/src/export.rs",
+        "sha256": "0f6a6f2a460a21ac45d62b07d04bb39946fbeb4c3464a4e4d679d3ab58c79e19",
+        "bytes": 6808
+      },
+      {
+        "path": "crates/daw-cli/src/main.rs",
+        "sha256": "7613e1eef0f327064bb683f554b6c2f1a89d5880088c96232091f7325a7328ed",
+        "bytes": 14248
+      },
+      {
+        "path": "crates/daw-cli/src/project_commands.rs",
+        "sha256": "517f291492c7cbc40d26710e7a31a3312980d398206e0d8a4660e490ca27247e",
+        "bytes": 3678
+      },
+      {
+        "path": "crates/daw-cli/tests/arrangement_memory_contract.rs",
+        "sha256": "fffec6c8236e59320dcea6f82276151753f49ccabe13bb59d1aa2349ee0b6e3c",
+        "bytes": 4518
+      },
+      {
+        "path": "crates/daw-cli/tests/diagnostics_contract.rs",
+        "sha256": "853e0055bd293d609ccbbdb58618a6d9b302bb5be6c7c6f5b1abfb8bc02056ee",
+        "bytes": 13314
+      },
+      {
+        "path": "crates/daw-cli/tests/export_contract.rs",
+        "sha256": "b918dcd509fe6854a3645bc8d19bb004cf4675298179a12871d92e805b1a70d4",
+        "bytes": 9034
+      },
+      {
+        "path": "crates/daw-cli/tests/project_contract.rs",
+        "sha256": "6714fbe5c467e289ccd9a690c66c03e0682212c8e7c4bf9284dba49ceed2b499",
+        "bytes": 4587
+      },
+      {
+        "path": "crates/daw-cli/tests/sample_loading_memory_contract.rs",
+        "sha256": "7ee8262016ceb40d917d5213eafa7e209a195368c22aff4e3ebcff23b85411aa",
+        "bytes": 15710
+      },
+      {
+        "path": "crates/daw-cli/tests/scene_project_contract.rs",
+        "sha256": "ee63a7c399e1f02e7f34697e59e15fe2006e4b93008909cc3a68b68f20e7a4f0",
+        "bytes": 6064
+      },
+      {
+        "path": "crates/daw-cli/tests/smoke.rs",
+        "sha256": "0ae14c1f6b3698ba65518ca1d6cfeba60c037566ab7b3e47cdb5e828557337ae",
+        "bytes": 1425
+      },
+      {
+        "path": "crates/daw-domain/Cargo.toml",
+        "sha256": "ee430a859653e5d533c5537415dbe1dec141f129b194d7e48181c12f8a7aedfe",
+        "bytes": 161
+      },
+      {
+        "path": "crates/daw-domain/src/arrangement.rs",
+        "sha256": "bb4d481b46d8f4bc31491b96925e6b87b1100ddfb8dc4e2da4de55223fcb743c",
+        "bytes": 7848
+      },
+      {
+        "path": "crates/daw-domain/src/clips.rs",
+        "sha256": "38f945daa675293d018ac743680b5ead2ac71cf42174af4f57009a9e5030d644",
+        "bytes": 7605
+      },
+      {
+        "path": "crates/daw-domain/src/lib.rs",
+        "sha256": "90ec1d04891cc393557b5e68f70f43c44dd85cfe2662a5a123a93bfa1cb247e0",
+        "bytes": 8382
+      },
+      {
+        "path": "crates/daw-domain/src/mixer.rs",
+        "sha256": "8af6bc0d9fa94bd2ab99aed85672d268e7efc918b6459789f5e7cdc45f5f6572",
+        "bytes": 3194
+      },
+      {
+        "path": "crates/daw-domain/src/pattern.rs",
+        "sha256": "30a155566c84f1cce93ce57727a209056351e98769274a5160432d7289b9e85d",
+        "bytes": 3689
+      },
+      {
+        "path": "crates/daw-domain/tests/arrangement_contract.rs",
+        "sha256": "8258f7057e8f6d75a00debbf2c9fb2b5f55ff663ac591299aef66c6261e5c0be",
+        "bytes": 11486
+      },
+      {
+        "path": "crates/daw-domain/tests/clips_contract.rs",
+        "sha256": "bc7114e7cc9749d8c6bd6541b7dbdb8799b0af3efa674a9e0f5d48d06abe9454",
+        "bytes": 8859
+      },
+      {
+        "path": "crates/daw-domain/tests/mixer_contract.rs",
+        "sha256": "beef4708becc2239001062f6d115428c8e9f7370a058ab1baa86ff871475b796",
+        "bytes": 2584
+      },
+      {
+        "path": "crates/daw-domain/tests/pattern_contract.rs",
+        "sha256": "aa00f8b7338940e7c6203dd064e2462549df693582a0a1278b3967690dd4ebb7",
+        "bytes": 6712
+      },
+      {
+        "path": "crates/daw-domain/tests/project_arrangement_contract.rs",
+        "sha256": "5e6209dd53ec9b0fc851e3b6be3f08e13a2b901477b566e33d4dee057f6aae67",
+        "bytes": 1269
+      },
+      {
+        "path": "crates/daw-domain/tests/project_launcher_contract.rs",
+        "sha256": "c026fe6b1b5dc0f4b9484fb807a32f39ac7c0b4e7d795b27c777210cf98d11ce",
+        "bytes": 2187
+      },
+      {
+        "path": "crates/daw-engine/Cargo.toml",
+        "sha256": "4466ec2df843ae6dcb4ad415cac9cb93eb3211da070fe259f4710a7d4666c7d1",
+        "bytes": 205
+      },
+      {
+        "path": "crates/daw-engine/src/arrangement.rs",
+        "sha256": "bb8e5bfa4f90bbc9df7cb819565fa30b6d7602a30f28bb5527caeb176bcfaee8",
+        "bytes": 11594
+      },
+      {
+        "path": "crates/daw-engine/src/gain.rs",
+        "sha256": "c5a1ff6fb10b8ca492b399e024c65bf0ccefd54c661399bd5195fe8822cfcded",
+        "bytes": 1862
+      },
+      {
+        "path": "crates/daw-engine/src/launcher.rs",
+        "sha256": "667c5f489cd52de4565c9786f47260b6be5fbb28b6d57060913fd7822d98f672",
+        "bytes": 13088
+      },
+      {
+        "path": "crates/daw-engine/src/launcher_tests.rs",
+        "sha256": "3945429c8a51ce4d76201ae6221bc10b9dbf06450b6a3f9159a95190cd927a68",
+        "bytes": 14188
+      },
+      {
+        "path": "crates/daw-engine/src/lib.rs",
+        "sha256": "949c17768745029bc2c23c2a03f4fad43cc13f811115dca98c799ec6ed25f297",
+        "bytes": 34097
+      },
+      {
+        "path": "crates/daw-engine/src/mixer.rs",
+        "sha256": "50c0c54e41da2c1c247431ba1930f8c65ab18b4ff4b8eb70b68e135613166456",
+        "bytes": 9229
+      },
+      {
+        "path": "crates/daw-engine/src/oscillator.rs",
+        "sha256": "3c67065e00abbd72d561bd454912c74987d8cbb440351c9101c5d4c686097712",
+        "bytes": 1688
+      },
+      {
+        "path": "crates/daw-engine/src/sample.rs",
+        "sha256": "4702ba1b2e0175590004483c728141d8f721ea2e1893aaad2c58de99da60a430",
+        "bytes": 4105
+      },
+      {
+        "path": "crates/daw-engine/src/sampler.rs",
+        "sha256": "1450b3f34e1505d2f619f2b7e63ba4549ae5feb206bf049ff7d1d077c812eaf7",
+        "bytes": 11621
+      },
+      {
+        "path": "crates/daw-engine/src/sequencer.rs",
+        "sha256": "fc68e681d23e6030cc5a55f54387c0f54287270f483672bc796238fb685edffd",
+        "bytes": 23342
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_contract.rs",
+        "sha256": "299932a180ce3ab5c8588dc969016d7492fc114ac32f3fb80220919360829edf",
+        "bytes": 9896
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_reference.rs",
+        "sha256": "d82f4190ff08e161e796e518f9d161861456b83e6ddaf36703e007356c09408f",
+        "bytes": 11299
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_contract.rs",
+        "sha256": "7a1a8e1c3976cf45afc958f7cba55ae1b664b0271bfc4c39a31412d680c1b133",
+        "bytes": 14592
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_reference.rs",
+        "sha256": "57a7b9277dce789364546103383aae65bf3960ca7106d4fc1d3d203cbe83b9d5",
+        "bytes": 12729
+      },
+      {
+        "path": "crates/daw-engine/tests/mixer_contract.rs",
+        "sha256": "cfff7c53327461ca4beab3a3a7e82328dcf405964adcec2cf68ff7622f97a388",
+        "bytes": 19698
+      },
+      {
+        "path": "crates/daw-engine/tests/oscillator_contract.rs",
+        "sha256": "396130c3cb4bf5be5d87e13e15da00863aedb4cc941a883e0c37bbd905fecfed",
+        "bytes": 6951
+      },
+      {
+        "path": "crates/daw-engine/tests/ramp_contract.rs",
+        "sha256": "3b8eea47efc8cca0f4a3d2e3aa92e609f79ddc47f1bd0b9e6b0c220c2713d91e",
+        "bytes": 5289
+      },
+      {
+        "path": "crates/daw-engine/tests/render_contract.rs",
+        "sha256": "c36be622771bc6827ee2cf91131e097af109d7dcc4540215e19b7fff1eddc3fa",
+        "bytes": 5279
+      },
+      {
+        "path": "crates/daw-engine/tests/sample_resource_contract.rs",
+        "sha256": "30a9f4ead45609811483965383e28bd22224c4abc5e534d720cfb51142747f36",
+        "bytes": 3538
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_contract.rs",
+        "sha256": "65e1eb38087a066217040d7d5dcabbce8664018aff7d099faf5056b8a9435c34",
+        "bytes": 9585
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_engine_contract.rs",
+        "sha256": "73f9ec8a03ff65964480e6afcad223b157620e358a5c9c1b2598410cb3f5b692",
+        "bytes": 14249
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_contract.rs",
+        "sha256": "aead2a0c997c33412152b88d678957bd22ca85605100b6401d2c11844efe96b9",
+        "bytes": 13142
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_reference.rs",
+        "sha256": "3d041d5f5689142bee2dc04e60a63346a9a67cec5f337695868055afb6913365",
+        "bytes": 9456
+      },
+      {
+        "path": "crates/daw-engine/tests/support/arrangement_fixtures.rs",
+        "sha256": "fd34340abbcdaa246b2dea636dedb010948afc5d10358b4420c9ea3df64c334c",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-engine/tests/support/sampler_fixtures.rs",
+        "sha256": "ace5243cfb255f7d85d1de139e17f88cedf768778ad8c47679275dd86fd6b006",
+        "bytes": 491
+      },
+      {
+        "path": "eslint.config.js",
+        "sha256": "be509a05372ebb40c371665fc8db81ba8c458d5051c80740c06fbb7628fd748d",
+        "bytes": 667
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "abccdceae11e9a00dcf184d6039b2e55fc8397cdf4204c883ddeb2b61ba4cfbd",
+        "bytes": 129991
+      },
+      {
+        "path": "package.json",
+        "sha256": "b6aa1da4a4e58c31b83a6d87d3bd6551cf9914c60b3d178b913edde66f9a3c64",
+        "bytes": 1443
+      },
+      {
+        "path": "scripts/check.mjs",
+        "sha256": "e8b14cacb95c3e534090716389a232318b5a730cad4e4dac38bbb7162e9e451c",
+        "bytes": 2535
+      },
+      {
+        "path": "scripts/desktop-smoke.mjs",
+        "sha256": "3662227a6b07be803ed06352f64e7c9d6422710f3776e8fcf4f2866ecd74030e",
+        "bytes": 9585
+      },
+      {
+        "path": "scripts/desktop-smoke.ps1",
+        "sha256": "23cd4979b2113ef73ce9ff3c95531e4ff47d6d30d6cd56d57d0db4c5f3ab5c75",
+        "bytes": 2138
+      },
+      {
+        "path": "scripts/doctor.ps1",
+        "sha256": "b40f4ea0ee23621a8b94da44bd35910823fec7770147b124258b19acf16be691",
+        "bytes": 4035
+      },
+      {
+        "path": "scripts/sampler-stereo-fixture.mjs",
+        "sha256": "c6df98985c8aad72bf8ce026e3aa5ce9a400c58afa8fc8f2e11f094200af06dd",
+        "bytes": 2007
+      },
+      {
+        "path": "scripts/sequencer-fixtures.mjs",
+        "sha256": "2de7839e1c768568dc9387b95d915f4e707fe93596077b551b018a551bd8cf35",
+        "bytes": 3247
+      },
+      {
+        "path": "src-tauri/.gitignore",
+        "sha256": "8a460714d8a02659573400de0c2f2dcc756e63ca511497c3b8f068b63657bb01",
+        "bytes": 90
+      },
+      {
+        "path": "src-tauri/Cargo.toml",
+        "sha256": "dab7d1277810e357c0d1a935ac8d06e9ef298f00f55ab0b2a47c4cf770da4bd5",
+        "bytes": 687
+      },
+      {
+        "path": "src-tauri/build.rs",
+        "sha256": "66128dd619ed4c416d79861c5e4e3091019b6496bf100b00d9f60ee4d2506116",
+        "bytes": 939
+      },
+      {
+        "path": "src-tauri/capabilities/default.json",
+        "sha256": "22d51a8d239a4d472fce97a50a4ddaf82bc06fb70667c36ad4cacf74db15ca2e",
+        "bytes": 1552
+      },
+      {
+        "path": "src-tauri/icons/128x128.png",
+        "sha256": "eeebf55d8ffe07348786b9057af253e3ca08c56b6a8f8893826381430e3c0b7b",
+        "bytes": 11059
+      },
+      {
+        "path": "src-tauri/icons/128x128@2x.png",
+        "sha256": "2998b41d0c9278b08e8b3874e094920034fe983a46053c9d62764225f58ab7b0",
+        "bytes": 23137
+      },
+      {
+        "path": "src-tauri/icons/32x32.png",
+        "sha256": "aaa96d0c53b756b77c7f46aeb72290f42256c786c69be68f6bcdeb9c7492a48e",
+        "bytes": 2225
+      },
+      {
+        "path": "src-tauri/icons/Square107x107Logo.png",
+        "sha256": "33446a858d982a529554e562114673f8b15620588137cf0bf6c56a7441c78cd7",
+        "bytes": 9202
+      },
+      {
+        "path": "src-tauri/icons/Square142x142Logo.png",
+        "sha256": "633d6dba504faa844b309e01272386e4523cddd4a3639c77c0eb5d2ce3eac752",
+        "bytes": 12530
+      },
+      {
+        "path": "src-tauri/icons/Square150x150Logo.png",
+        "sha256": "d90061ad71e6f5882b759d80cf58cc16aa5021fa29ba4b2614adea982a4d7ee5",
+        "bytes": 13032
+      },
+      {
+        "path": "src-tauri/icons/Square284x284Logo.png",
+        "sha256": "5feaa4f18f404843551756dd2791d7654ef471b6b007767ae40f60c7aebcad5b",
+        "bytes": 25943
+      },
+      {
+        "path": "src-tauri/icons/Square30x30Logo.png",
+        "sha256": "68bc1b585f5685e0922f14b1ca7eb2d618213c684c89e759c6a5eb8578c3fe8d",
+        "bytes": 2078
+      },
+      {
+        "path": "src-tauri/icons/Square310x310Logo.png",
+        "sha256": "5df8d779ab57c63ee06ed237b94c3c0954711e88117dccfa72b2aec5d83b0d80",
+        "bytes": 28507
+      },
+      {
+        "path": "src-tauri/icons/Square44x44Logo.png",
+        "sha256": "c46208286b1ea1b4841b714972f3cb0a8abc6d3bfa71a29238f7b4d62f511f89",
+        "bytes": 3419
+      },
+      {
+        "path": "src-tauri/icons/Square71x71Logo.png",
+        "sha256": "cb0ea93cbd13509d32c6bc06da71687e73d673d166fde91b23061771abe16b86",
+        "bytes": 6027
+      },
+      {
+        "path": "src-tauri/icons/Square89x89Logo.png",
+        "sha256": "2208da1d741a20e902a59d7c39a5e58af74ec823db13113bf8ac6f555fa25bca",
+        "bytes": 7551
+      },
+      {
+        "path": "src-tauri/icons/StoreLogo.png",
+        "sha256": "9f84d0ce09df51bac0a4855042b3e49b190cc2b9761cd5eab61ebec5cd343820",
+        "bytes": 3971
+      },
+      {
+        "path": "src-tauri/icons/icon.icns",
+        "sha256": "1535d355994f8ee82da91384d2a29e04d5b4440f3e6051b5c8b06e7a62283693",
+        "bytes": 277003
+      },
+      {
+        "path": "src-tauri/icons/icon.ico",
+        "sha256": "e38ca88e1d5490f3dcbc3c3fa525f7fcb7b80fff3cb2f3a4eb1b2d018c0915c1",
+        "bytes": 37710
+      },
+      {
+        "path": "src-tauri/icons/icon.png",
+        "sha256": "6413bfe9d546e5225fc9256a0ecec48df3a1272ea4bdc91c15b8e000222a95d3",
+        "bytes": 49979
+      },
+      {
+        "path": "src-tauri/src/bin/bindings.rs",
+        "sha256": "54924011512ac920d162d185a53b88146714958980cdd33b6bf449134ddea82f",
+        "bytes": 667
+      },
+      {
+        "path": "src-tauri/src/ipc/arrangement_dto.rs",
+        "sha256": "1ba16a2ed574bb2ddb504aaf1e828dcd72f9b5c7f207a0b1c9a3c1605d094d84",
+        "bytes": 4818
+      },
+      {
+        "path": "src-tauri/src/ipc/command_names.rs",
+        "sha256": "4b427e3afe6b4f5900ba9fde1e139ebcceecbbc67229ce3dea8669517f5a8eaa",
+        "bytes": 1062
+      },
+      {
+        "path": "src-tauri/src/ipc/commands.rs",
+        "sha256": "c9e29af94b9a66c4ebb93462e2d71f57e838dc9cffc0e7538b7eadb9e32ea74f",
+        "bytes": 12737
+      },
+      {
+        "path": "src-tauri/src/ipc/dto.rs",
+        "sha256": "02fba1548b0d98381105da4591c66c0c86135a40f3c6921ec3e0b094f763cdd5",
+        "bytes": 24297
+      },
+      {
+        "path": "src-tauri/src/ipc/launcher_dto.rs",
+        "sha256": "fb55d6301859dba4b3bce6d1c273dfca62d00652a379db18c96d5b5428216820",
+        "bytes": 15546
+      },
+      {
+        "path": "src-tauri/src/ipc/mod.rs",
+        "sha256": "a964b4acd69a55b178e905a3434c24bcb31957a1ac6b45281a8ee9f991f180f7",
+        "bytes": 2046
+      },
+      {
+        "path": "src-tauri/src/ipc/project_dto.rs",
+        "sha256": "b65d718bc39520091ae29b8a74d5f02014b303d6f3e0dcc08ac33b76c92cef8f",
+        "bytes": 5135
+      },
+      {
+        "path": "src-tauri/src/ipc/state.rs",
+        "sha256": "cf9f064c594b25d4371ce347e4ed8fb9692099f6286e18d1f18a0d8b6b8da86e",
+        "bytes": 1675
+      },
+      {
+        "path": "src-tauri/src/lib.rs",
+        "sha256": "c3a5ccd64f97e8568e145d9903defd32cdddf7d747d29f6e1fe2649a0c038ee4",
+        "bytes": 1351
+      },
+      {
+        "path": "src-tauri/src/main.rs",
+        "sha256": "469bccdd097c209ef4912f006d1fc94f2fc33308796c23365ccfd1089956a0e7",
+        "bytes": 218
+      },
+      {
+        "path": "src-tauri/src/snapshots.rs",
+        "sha256": "2556a354d93413a4747a3d9cd758b2c8e83a95ef03a06dfe461ce70f076ed82c",
+        "bytes": 2117
+      },
+      {
+        "path": "src-tauri/tauri.conf.json",
+        "sha256": "97c566c569f0c5ae4ec5725c36ee9e03cad5c900d6d188b72f531622ac9bb5d9",
+        "bytes": 1259
+      },
+      {
+        "path": "src-tauri/tests/arrangement_acceptance_contract.rs",
+        "sha256": "c5b3d1362780ce9de91b50324f8334c751cf868848211b462faf09c9df21203d",
+        "bytes": 6898
+      },
+      {
+        "path": "src-tauri/tests/ipc_contract.rs",
+        "sha256": "b6c8c8ec7fd701fe43ec81f1486c6c671812393bac53be80ebf323217b08979f",
+        "bytes": 19346
+      },
+      {
+        "path": "src-tauri/tests/launcher_acceptance_contract.rs",
+        "sha256": "0a2832542709c7df689aae9b6098e97422b5209848a258ce4adc1a6bbc19b0da",
+        "bytes": 19946
+      },
+      {
+        "path": "src-tauri/tests/launcher_ipc_contract.rs",
+        "sha256": "5b0657e8a02b1beaa708b7b8ce7cdab528f978cdd9e7639984088765abc78e79",
+        "bytes": 11317
+      },
+      {
+        "path": "src-tauri/tests/project_ipc_contract.rs",
+        "sha256": "7d33db627c1b672d652734fc7d8678e20ef5637c47f31558133ff8bd8562c892",
+        "bytes": 7903
+      },
+      {
+        "path": "src-tauri/tests/sequencer_ipc_contract.rs",
+        "sha256": "83c6532fda18d7bdea0dd15a6e0272f77ae348c9e19d76c9cf12c10e12c0a89c",
+        "bytes": 9403
+      },
+      {
+        "path": "src-tauri/tests/snapshot_publication.rs",
+        "sha256": "93bafcc2a3b903b378405608f200b67fc3315a07f42a90fcbd84f864369f67e5",
+        "bytes": 1699
+      },
+      {
+        "path": "src-tauri/tests/support/launcher_reference.rs",
+        "sha256": "00cc68f3b31ecf0fa5b7830a27e4a8275cd56ae17b645be51337107042eca11f",
+        "bytes": 7560
+      },
+      {
+        "path": "src/app/App.test.tsx",
+        "sha256": "19c26bcf8eab30bbbba9ccd6cae09260df4d08cacbfa1c1ab5ef06e9484969cf",
+        "bytes": 91075
+      },
+      {
+        "path": "src/app/App.tsx",
+        "sha256": "88318b7869883fc91e0b9b233ec3c91d09dc8f43420ccec9d38b12c52fc9e028",
+        "bytes": 3008
+      },
+      {
+        "path": "src/app/styles.css",
+        "sha256": "a5a9ead965023f91307afc824be200454afb403ce6e4ffcaa84e4a8873be481d",
+        "bytes": 8231
+      },
+      {
+        "path": "src/features/audio/ArrangementPanel.tsx",
+        "sha256": "a196f6f441a7c01b253c6250528a7ed4836c72717999aaa95c8947837eb3a7fe",
+        "bytes": 8549
+      },
+      {
+        "path": "src/features/audio/AudioPanel.tsx",
+        "sha256": "4287906e6cb73d0b58f9a317bad27cf26c64481259dbeed0786492088ae9a58b",
+        "bytes": 3382
+      },
+      {
+        "path": "src/features/audio/LauncherPanel.tsx",
+        "sha256": "e29ae3f6eee4c250db5454915969cdeff22ffff10ae1cc9e658599a6271a23fa",
+        "bytes": 13729
+      },
+      {
+        "path": "src/features/audio/MixerPanel.tsx",
+        "sha256": "11876cf00e32b00f0f4884e3eeded5dc3a30517de7b93ce20b210516532fdcb6",
+        "bytes": 8021
+      },
+      {
+        "path": "src/features/audio/SamplerPanel.tsx",
+        "sha256": "851310da8a1a8d1c642f5a371e03fd3df29b7c7f2ba7a532d2096732e9130754",
+        "bytes": 8801
+      },
+      {
+        "path": "src/features/audio/SequencerPanel.tsx",
+        "sha256": "5efe3ba19b9b0489d3dd26f64125048d2e993a57420bd6c0a77cc1bf6e1c89d8",
+        "bytes": 7270
+      },
+      {
+        "path": "src/features/audio/launcher-observation.ts",
+        "sha256": "9c909b328b87886cf7f49fcd70dda415718cf4b05a60686ffc750b66a9651c11",
+        "bytes": 988
+      },
+      {
+        "path": "src/features/audio/mixer-observation.ts",
+        "sha256": "27439ee0f61aefe6ec99a938d659dc20589bd05b10b9002041b292af405066d3",
+        "bytes": 825
+      },
+      {
+        "path": "src/features/audio/pattern-observation.ts",
+        "sha256": "9c3ad4e14737d6b635762b1eea1f92c1c2e824d3fde1045c0114a471292201b2",
+        "bytes": 847
+      },
+      {
+        "path": "src/features/audio/trigger-observation.ts",
+        "sha256": "579fcaf65d10b799571346def51066625eae10ee205a6c0d2d8611b03d3ae116",
+        "bytes": 816
+      },
+      {
+        "path": "src/features/audio/useDawSession.ts",
+        "sha256": "516b893ef0428a1f71fd8dd3a53f24b5e6a2f7ab1eb9d83502aac7a8abc0f676",
+        "bytes": 21083
+      },
+      {
+        "path": "src/features/engine-status/EngineStatusPanel.tsx",
+        "sha256": "e852bba91b274c87e547f05c46fc0d7278378d59a346f9680052c45eab9429ae",
+        "bytes": 1185
+      },
+      {
+        "path": "src/features/project/ProjectPanel.tsx",
+        "sha256": "9acb0501a0c5d53dae414c4ed3ea9ac2a523e77f40c2b01eed54ea50c50faa7d",
+        "bytes": 7807
+      },
+      {
+        "path": "src/features/transport/TransportBar.tsx",
+        "sha256": "b1a990d90d31f5bde677e0326f02cbf3dec3b2b36f216a2a740a6ad8ac203cc4",
+        "bytes": 3604
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "4d139586f6661dae57b597fefca7ea36635c03f5f90814e8c7453931cb83bbaf",
+        "bytes": 355
+      },
+      {
+        "path": "src/shared/api/desktop-client.test.ts",
+        "sha256": "e07cc93a3b9a48638d5ea6343f7dc4914f78900284a1602460656665cc58010b",
+        "bytes": 8128
+      },
+      {
+        "path": "src/shared/api/desktop-client.ts",
+        "sha256": "3d682854884140f3fc171db130c3962a2e61fb70adf875b0dc9954d9e68d206d",
+        "bytes": 6036
+      },
+      {
+        "path": "src/shared/api/generated/api.ts",
+        "sha256": "fd0b3c02e28e1b87b018856093dc086f7287a6812198b7fd3ff4e4f2a8c8e99e",
+        "bytes": 14971
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "2cddd4b8027c271d44d05dd1221761b4690bb8ffdd315f06d807f2f5920740fd",
+        "bytes": 501
+      },
+      {
+        "path": "vite.config.ts",
+        "sha256": "ff2374733a8b9d419a01998f35993fee442b1f92ab7e80a981b9eed2c2762782",
+        "bytes": 389
+      },
+      {
+        "path": "vitest.config.ts",
+        "sha256": "d99bf712f2b4ad44129ee21f5f131568b0ede0e7d2bb266bc90d5580890417aa",
+        "bytes": 250
+      }
+    ],
+    "fingerprint_sha256": "b6a76655595d624f9a3f263c18e96e5255a9c892fbdfe6f801c415269ff65f2c"
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "app-release",
+        "command": [
+          "cargo",
+          "test",
+          "-p",
+          "daw-app",
+          "--release",
+          "--locked",
+          "--test",
+          "arrangement_project_contract",
+          "--test",
+          "project_v2_contract"
+        ],
+        "started_utc": "2026-11-18T22:55:19.056Z",
+        "finished_utc": "2026-11-18T22:55:48.381Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage14-four-20261118/app-release-result.json",
+          "sha256": "824843792b312bf61c75b30a80d666eb745f572e33181b85e68b6d5cd4eed7fe",
+          "bytes": 305
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/app-release.log",
+          "sha256": "4105633cc23cb16c699067790a75959891a7fe5b00d688e14ef012432f59611e",
+          "bytes": 1626
+        }
+      },
+      {
+        "name": "cli-release",
+        "command": [
+          "cargo",
+          "test",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--features",
+          "offline-diagnostics",
+          "--locked",
+          "--bin",
+          "daw-cli"
+        ],
+        "started_utc": "2026-11-18T22:55:48.383Z",
+        "finished_utc": "2026-11-18T22:56:14.422Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage14-four-20261118/cli-release-result.json",
+          "sha256": "bb5874904ae76ebb1e10e96829105d10dde09f97f4ce8a1930b57fae0cdaf355",
+          "bytes": 287
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/cli-release.log",
+          "sha256": "52a29e5530565b08d92a321bbae00baf2f8eae552688cebf6574aa90c2bcc969",
+          "bytes": 3026
+        }
+      },
+      {
+        "name": "native-build",
+        "command": [
+          "cargo",
+          "build",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--features",
+          "rt-diagnostics",
+          "--locked"
+        ],
+        "started_utc": "2026-11-18T22:56:14.423Z",
+        "finished_utc": "2026-11-18T22:56:38.934Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage14-four-20261118/native-build-result.json",
+          "sha256": "d816fe65a24a97ec4f70cb829abe5f91000c2fae9a2f1052fd094f09459f64b0",
+          "bytes": 255
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/native-build.log",
+          "sha256": "d7c1693887b12699e1849be1c2729f2fdfec2436be9c5fb6b1975fb5d9f672b3",
+          "bytes": 283
+        }
+      },
+      {
+        "name": "check",
+        "exit_code": 0,
+        "command": "npm run check",
+        "started_utc": "2026-11-18T22:59:55.6275609Z",
+        "finished_utc": "2026-11-18T23:03:19.8992130Z",
+        "metadata": {
+          "path": "target/stage14-four-20261118/check-result.json",
+          "sha256": "b15594ebc9d5849ff5c609caadc87ae5b12b6a49e49ba23bf33e4db5849b1a10",
+          "bytes": 171
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/check.log",
+          "sha256": "ec35fb143687984665304d9a7124993cf9cbda9f8daa9866d4636667b79c980f",
+          "bytes": 220662
+        }
+      },
+      {
+        "name": "check-final",
+        "exit_code": 0,
+        "command": "npm run check",
+        "started_utc": "2026-11-18T23:17:38.5005601Z",
+        "finished_utc": "2026-11-18T23:20:13.7990175Z",
+        "metadata": {
+          "path": "target/stage14-four-20261118/check-final-result.json",
+          "sha256": "f85df5274087ec08026f9c9a8d75a888d23fe9120ef39e85b81f8cfe5565d621",
+          "bytes": 171
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/check-final.log",
+          "sha256": "24b1dd3825e28ce4784e2da7a4633e10ceb4d61cedd95f0dba57b326d1e728e2",
+          "bytes": 218572
+        }
+      },
+      {
+        "name": "desktop-build-final",
+        "finished_utc": "2026-11-18T23:25:31.8825206Z",
+        "command": "npm run desktop:build -- --debug --no-bundle",
+        "started_utc": "2026-11-18T23:25:21.2640985Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage14-four-20261118/desktop-build-final-result.json",
+          "sha256": "1c571840a7101f368fb8a5776530e735e776b667aa2847839f427c7723014d27",
+          "bytes": 202
+        },
+        "log": {
+          "path": "target/stage14-four-20261118/desktop-build-final.log",
+          "sha256": "48a52342e3de5ef91c8396cbf309bb1a212d25ca4498f37b7e7febe1f785f6b4",
+          "bytes": 4270
+        }
+      }
+    ],
+    "frontend_tests": 77,
+    "app_release_tests": 9,
+    "cli_release_tests": 24,
+    "clippy": {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "log": {
+        "path": "target/stage14-four-20261118/clippy.log",
+        "sha256": "11f127bac88f14670bd9a2adce45c7d1eb7e3e1f3c64f473866736ab4e2dda60",
+        "bytes": 4142
+      },
+      "result": "passed"
+    },
+    "note": "Final full check followed by desktop rebuild and actual WebView2 workflow. Subsequent edits only documentation/evidence; no further workspace build overwrites the tested bundled GUI."
+  },
+  "physical_measurement": {
+    "started_utc": "2026-11-18T23:05:33.718Z",
+    "base_revision": "f9158b18452b62249f7ce65f8e77377c74560890",
+    "binary": {
+      "path": "target/stage14-four-20261118/daw-cli-rt.exe",
+      "sha256": "a06f0c7fde72613cbd63415bb10903e1e8e630ce0cd5c15100b43996f7fe6827"
+    },
+    "source_files": [
+      {
+        "path": "crates/daw-app/src/arrangement.rs",
+        "sha256": "25303867107a990e150ed30283d1bfbad10263817d165d36c57db1065c8a7740"
+      },
+      {
+        "path": "crates/daw-app/src/launcher.rs",
+        "sha256": "c81c38de9cccbcd73b152ef4fe252ffb24a5631444612daf9beb3460827db520"
+      },
+      {
+        "path": "crates/daw-app/src/lib.rs",
+        "sha256": "403daaf5b3b07d9d20625bc066b10bcaecab149846ae927c9f3deba080e54f29"
+      },
+      {
+        "path": "crates/daw-app/src/project_arrangement_document.rs",
+        "sha256": "0eb1b63507507930e10bd591caf652ac20dc3e948b47221bc446cbdd581ff2a0"
+      },
+      {
+        "path": "crates/daw-app/src/project_file.rs",
+        "sha256": "6a060207c7e0784ff687b8cf19faf52d8e9dbf1995b210c076a53e4b20265978"
+      },
+      {
+        "path": "crates/daw-app/src/project_launcher_document.rs",
+        "sha256": "cf56925b01c9f1680d20520c4c0c98cae95ccfc201e5b60523375802ab315e1b"
+      },
+      {
+        "path": "crates/daw-app/src/project_render.rs",
+        "sha256": "14de682d52c5ba4430985f3f8341222cc2025f86c579c21a82f4f54376b85947"
+      },
+      {
+        "path": "crates/daw-app/src/sampler_session.rs",
+        "sha256": "8523c7b3f21128aaad5b934dcc9e5f0ab856426a7288dbe4801142010f45b3f7"
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_project_contract.rs",
+        "sha256": "17bb57dc873330920d124b6b9eada8fb44382a0b4ded89cb7cf01b4b21acf263"
+      },
+      {
+        "path": "crates/daw-app/tests/project_persistence_contract.rs",
+        "sha256": "15d4801b4260a303945fd38adca5422db9dec7cf61647572baf9c91cb2664c37"
+      },
+      {
+        "path": "crates/daw-app/tests/project_v2_contract.rs",
+        "sha256": "cd6b76106a1ea2882de979754fabb3e8ac54f736c6fdf00bcd01f01fc386e4f2"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics.rs",
+        "sha256": "6f0960a5c000d55d95c1ea8e49934cb52aab07ea7056fcf049212bbea72d51d2"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_bench.rs",
+        "sha256": "7d8d1c8aa3c9c37e1b7bcbe82d622b9a838b961e7761ba6421509548af436466"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_native.rs",
+        "sha256": "f52ee7be9421b588039463bbc552b76e2ac765b1efe937f0baac7a67ef8ec42f"
+      },
+      {
+        "path": "crates/daw-cli/src/main.rs",
+        "sha256": "7613e1eef0f327064bb683f554b6c2f1a89d5880088c96232091f7325a7328ed"
+      },
+      {
+        "path": "crates/daw-cli/src/project_commands.rs",
+        "sha256": "517f291492c7cbc40d26710e7a31a3312980d398206e0d8a4660e490ca27247e"
+      },
+      {
+        "path": "crates/daw-cli/tests/diagnostics_contract.rs",
+        "sha256": "853e0055bd293d609ccbbdb58618a6d9b302bb5be6c7c6f5b1abfb8bc02056ee"
+      },
+      {
+        "path": "crates/daw-cli/tests/scene_project_contract.rs",
+        "sha256": "ee63a7c399e1f02e7f34697e59e15fe2006e4b93008909cc3a68b68f20e7a4f0"
+      },
+      {
+        "path": "crates/daw-domain/src/lib.rs",
+        "sha256": "90ec1d04891cc393557b5e68f70f43c44dd85cfe2662a5a123a93bfa1cb247e0"
+      },
+      {
+        "path": "crates/daw-domain/tests/project_arrangement_contract.rs",
+        "sha256": "5e6209dd53ec9b0fc851e3b6be3f08e13a2b901477b566e33d4dee057f6aae67"
+      },
+      {
+        "path": "src-tauri/capabilities/default.json",
+        "sha256": "22d51a8d239a4d472fce97a50a4ddaf82bc06fb70667c36ad4cacf74db15ca2e"
+      },
+      {
+        "path": "src-tauri/src/ipc/arrangement_dto.rs",
+        "sha256": "1ba16a2ed574bb2ddb504aaf1e828dcd72f9b5c7f207a0b1c9a3c1605d094d84"
+      },
+      {
+        "path": "src-tauri/src/ipc/command_names.rs",
+        "sha256": "4b427e3afe6b4f5900ba9fde1e139ebcceecbbc67229ce3dea8669517f5a8eaa"
+      },
+      {
+        "path": "src-tauri/src/ipc/commands.rs",
+        "sha256": "c9e29af94b9a66c4ebb93462e2d71f57e838dc9cffc0e7538b7eadb9e32ea74f"
+      },
+      {
+        "path": "src-tauri/src/ipc/dto.rs",
+        "sha256": "02fba1548b0d98381105da4591c66c0c86135a40f3c6921ec3e0b094f763cdd5"
+      },
+      {
+        "path": "src-tauri/src/ipc/launcher_dto.rs",
+        "sha256": "fb55d6301859dba4b3bce6d1c273dfca62d00652a379db18c96d5b5428216820"
+      },
+      {
+        "path": "src-tauri/src/ipc/mod.rs",
+        "sha256": "a964b4acd69a55b178e905a3434c24bcb31957a1ac6b45281a8ee9f991f180f7"
+      },
+      {
+        "path": "src-tauri/src/ipc/project_dto.rs",
+        "sha256": "b65d718bc39520091ae29b8a74d5f02014b303d6f3e0dcc08ac33b76c92cef8f"
+      },
+      {
+        "path": "src-tauri/tests/arrangement_acceptance_contract.rs",
+        "sha256": "c5b3d1362780ce9de91b50324f8334c751cf868848211b462faf09c9df21203d"
+      },
+      {
+        "path": "src-tauri/tests/launcher_acceptance_contract.rs",
+        "sha256": "0a2832542709c7df689aae9b6098e97422b5209848a258ce4adc1a6bbc19b0da"
+      },
+      {
+        "path": "src/app/App.test.tsx",
+        "sha256": "70817e559bdcb7b5de8d7ecf73d18999e37079fc2c5372db1dbebf2e809b2314"
+      },
+      {
+        "path": "src/app/App.tsx",
+        "sha256": "88318b7869883fc91e0b9b233ec3c91d09dc8f43420ccec9d38b12c52fc9e028"
+      },
+      {
+        "path": "src/app/styles.css",
+        "sha256": "a5a9ead965023f91307afc824be200454afb403ce6e4ffcaa84e4a8873be481d"
+      },
+      {
+        "path": "src/features/audio/ArrangementPanel.tsx",
+        "sha256": "649e8fbb38ff7ea996b198eefea8dd7ea3f9abd44c499b37d4c57510085cc7fd"
+      },
+      {
+        "path": "src/features/audio/LauncherPanel.tsx",
+        "sha256": "e29ae3f6eee4c250db5454915969cdeff22ffff10ae1cc9e658599a6271a23fa"
+      },
+      {
+        "path": "src/features/audio/useDawSession.ts",
+        "sha256": "516b893ef0428a1f71fd8dd3a53f24b5e6a2f7ab1eb9d83502aac7a8abc0f676"
+      },
+      {
+        "path": "src/features/project/ProjectPanel.tsx",
+        "sha256": "9acb0501a0c5d53dae414c4ed3ea9ac2a523e77f40c2b01eed54ea50c50faa7d"
+      },
+      {
+        "path": "src/shared/api/desktop-client.test.ts",
+        "sha256": "e07cc93a3b9a48638d5ea6343f7dc4914f78900284a1602460656665cc58010b"
+      },
+      {
+        "path": "src/shared/api/desktop-client.ts",
+        "sha256": "3d682854884140f3fc171db130c3962a2e61fb70adf875b0dc9954d9e68d206d"
+      },
+      {
+        "path": "src/shared/api/generated/api.ts",
+        "sha256": "fd0b3c02e28e1b87b018856093dc086f7287a6812198b7fd3ff4e4f2a8c8e99e"
+      }
+    ],
+    "cases": [
+      {
+        "name": "native-source-1-empty",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/mono",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "empty",
+          "--bpm",
+          "95.5"
+        ],
+        "started_utc": "2026-11-18T23:05:33.763Z",
+        "finished_utc": "2026-11-18T23:05:44.059Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-1-empty.log",
+          "sha256": "69e913eedc3ce3870e4da7b62bb83ce1be04c9f65d72e6495f004cfcff57cd1c"
+        }
+      },
+      {
+        "name": "native-source-1-beat",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/mono",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "beat",
+          "--bpm",
+          "127.25"
+        ],
+        "started_utc": "2026-11-18T23:05:44.061Z",
+        "finished_utc": "2026-11-18T23:05:56.029Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-1-beat.log",
+          "sha256": "c9e7c79fd5e0d6b3de2b49bf8fe29b15412b8559f6ca2c38d2f022f744470530"
+        }
+      },
+      {
+        "name": "native-source-1-dense",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/mono",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "dense",
+          "--bpm",
+          "300"
+        ],
+        "started_utc": "2026-11-18T23:05:56.029Z",
+        "finished_utc": "2026-11-18T23:06:07.669Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-1-dense.log",
+          "sha256": "a4bce0c353341a5612349033a7c0f29310edf576740e7c339685d0be869342b1"
+        }
+      },
+      {
+        "name": "native-source-2-empty",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/stereo",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "empty",
+          "--bpm",
+          "95.5"
+        ],
+        "started_utc": "2026-11-18T23:06:07.670Z",
+        "finished_utc": "2026-11-18T23:06:17.553Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-2-empty.log",
+          "sha256": "36a001c9e6777662bfa82bdbd1d5616ad151aced6980d8b99bd657dce37cdaba"
+        }
+      },
+      {
+        "name": "native-source-2-beat",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/stereo",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "beat",
+          "--bpm",
+          "127.25"
+        ],
+        "started_utc": "2026-11-18T23:06:17.555Z",
+        "finished_utc": "2026-11-18T23:06:29.529Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-2-beat.log",
+          "sha256": "8048734b7e4271ecb40aeca50261aa5c615cbddaf7f1deaede7ed427b331d32a"
+        }
+      },
+      {
+        "name": "native-source-2-dense",
+        "args": [
+          "arrangement-native-check",
+          "--input-dir",
+          "target/stage14-four-20261118/stereo",
+          "--device",
+          "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+          "--sample-rate",
+          "48000",
+          "--channels",
+          "2",
+          "--pattern",
+          "dense",
+          "--bpm",
+          "300"
+        ],
+        "started_utc": "2026-11-18T23:06:29.530Z",
+        "finished_utc": "2026-11-18T23:06:41.178Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/native-source-2-dense.log",
+          "sha256": "a727fb57ceb7b8892628b41717f87adbfd63a5683ff31fcc750e19a528e79604"
+        }
+      }
+    ],
+    "finished_utc": "2026-11-18T23:06:41.179Z",
+    "system": {
+      "recorded_utc": "2026-11-18T23:04:22.2881024Z",
+      "os": {
+        "Caption": "Microsoft Windows 11 Pro",
+        "Version": "10.0.26200",
+        "OSArchitecture": "64-bit"
+      },
+      "drivers": [
+        {
+          "DeviceName": "Realtek Audio Universal Service",
+          "DriverVersion": "1.0.960.0",
+          "DriverDate": "2026-02-09T18:00:00-06:00",
+          "Manufacturer": "Realtek"
+        },
+        {
+          "DeviceName": "Realtek Audio Effects Component",
+          "DriverVersion": "13.5209.2429.786",
+          "DriverDate": "2026-02-09T18:00:00-06:00",
+          "Manufacturer": "Realtek"
+        },
+        {
+          "DeviceName": "Realtek Audio",
+          "DriverVersion": "6.0.9954.2",
+          "DriverDate": "2026-02-11T18:00:00-06:00",
+          "Manufacturer": "Microsoft"
+        }
+      ],
+      "cpu": {
+        "Name": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz"
+      }
+    },
+    "system_metadata": {
+      "path": "target/stage14-four-20261118/system.json",
+      "sha256": "e37cd24b9e3c8f1dad90a20193bde4046fa56ca471d11663715a30fee57bc4ac",
+      "bytes": 845
+    },
+    "inputs": [
+      {
+        "path": "target/stage14-four-20261118/mono/accent.wav",
+        "sha256": "faf1326238a4546556b653146fb060c0a652a108ced77efe883d679d58f61021",
+        "bytes": 46124
+      },
+      {
+        "path": "target/stage14-four-20261118/mono/hat.wav",
+        "sha256": "1a334278335ce74531dd367354acec06d6142b8f0334ae1a4e4710023639379a",
+        "bytes": 11564
+      },
+      {
+        "path": "target/stage14-four-20261118/mono/kick.wav",
+        "sha256": "cf9beaeab153a16e09dc78f54eddc75d1fd7529ea2a9ff003fed5576a6492b33",
+        "bytes": 23084
+      },
+      {
+        "path": "target/stage14-four-20261118/mono/manifest.json",
+        "sha256": "360752b4518113e6ff5a7962a96822b1b1f03a19c5806c72883d5d9b102cfe9c",
+        "bytes": 822
+      },
+      {
+        "path": "target/stage14-four-20261118/mono/snare.wav",
+        "sha256": "b2957db282db3cb7155600d2215f51632cd03ba759f69bfac11c035cf835c8b2",
+        "bytes": 34604
+      },
+      {
+        "path": "target/stage14-four-20261118/stereo/accent.wav",
+        "sha256": "3b69a7d43ed8039a760a2642aa421994342c82800065f9a970e999d2c5beebaa",
+        "bytes": 92204
+      },
+      {
+        "path": "target/stage14-four-20261118/stereo/hat.wav",
+        "sha256": "efce779e13d0027e22c99c612773169c5b0d5f88594a0f2d8696eff2b07a6eda",
+        "bytes": 23084
+      },
+      {
+        "path": "target/stage14-four-20261118/stereo/kick.wav",
+        "sha256": "6e58a77cedf2602356343eca404b9857768cbdf2d83dcc8f083394c57ecc8cff",
+        "bytes": 46124
+      },
+      {
+        "path": "target/stage14-four-20261118/stereo/manifest.json",
+        "sha256": "ca362774835734679a2694d5a94e3803c16335482436d3bc496e9b9358fbac6a",
+        "bytes": 824
+      },
+      {
+        "path": "target/stage14-four-20261118/stereo/snare.wav",
+        "sha256": "8626903fb17456fa710271105225c94077855f1db26223083202c01d1a0c298a",
+        "bytes": 69164
+      }
+    ],
+    "summary": {
+      "cases": [
+        {
+          "name": "native-source-1-empty",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-1-empty.log",
+            "sha256": "69e913eedc3ce3870e4da7b62bb83ce1be04c9f65d72e6495f004cfcff57cd1c"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 853,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 90600,
+              "max_load_ratio": 0.00906,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 410016,
+              "signal_peak": 0.0004459401,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 71,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 36300,
+              "max_load_ratio": 0.00363,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 34656,
+              "signal_peak": 0.0004459401,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        },
+        {
+          "name": "native-source-1-beat",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-1-beat.log",
+            "sha256": "c9e7c79fd5e0d6b3de2b49bf8fe29b15412b8559f6ca2c38d2f022f744470530"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 1063,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 5410300,
+              "max_load_ratio": 0.54103,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 510816,
+              "signal_peak": 0.0033851308,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 69,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 35700,
+              "max_load_ratio": 0.00357,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 33696,
+              "signal_peak": 0.0015985144,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        },
+        {
+          "name": "native-source-1-dense",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-1-dense.log",
+            "sha256": "a4bce0c353341a5612349033a7c0f29310edf576740e7c339685d0be869342b1"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 1030,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 106400,
+              "max_load_ratio": 0.01064,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 494976,
+              "signal_peak": 0.006084101,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 70,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 42300,
+              "max_load_ratio": 0.00423,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 34176,
+              "signal_peak": 0.004048689,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        },
+        {
+          "name": "native-source-2-empty",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-2-empty.log",
+            "sha256": "36a001c9e6777662bfa82bdbd1d5616ad151aced6980d8b99bd657dce37cdaba"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 853,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 132800,
+              "max_load_ratio": 0.01328,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 410016,
+              "signal_peak": 0.0004459401,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 70,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 44400,
+              "max_load_ratio": 0.00444,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 34176,
+              "signal_peak": 0.0004459401,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        },
+        {
+          "name": "native-source-2-beat",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-2-beat.log",
+            "sha256": "8048734b7e4271ecb40aeca50261aa5c615cbddaf7f1deaede7ed427b331d32a"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 1063,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 261200,
+              "max_load_ratio": 0.02612,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 510816,
+              "signal_peak": 0.0033851308,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 69,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 45100,
+              "max_load_ratio": 0.00451,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 33696,
+              "signal_peak": 0.0015985144,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        },
+        {
+          "name": "native-source-2-dense",
+          "log": {
+            "path": "target/stage14-four-20261118/native-source-2-dense.log",
+            "sha256": "a727fb57ceb7b8892628b41717f87adbfd63a5683ff31fcc750e19a528e79604"
+          },
+          "sessions": [
+            {
+              "measured_callbacks": 1030,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 275100,
+              "max_load_ratio": 0.02751,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 494976,
+              "signal_peak": 0.006084101,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 131071
+            },
+            {
+              "measured_callbacks": 70,
+              "min_callback_frames": 480,
+              "max_callback_frames": 1056,
+              "max_processing_ns": 34700,
+              "max_load_ratio": 0.00347,
+              "deadline_misses": 0,
+              "allocations": 0,
+              "allocated_bytes": 0,
+              "deallocations": 0,
+              "freed_bytes": 0,
+              "measured_frames": 34176,
+              "signal_peak": 0.004048689,
+              "non_finite_samples": 0,
+              "p99_upper_ns": 65535
+            }
+          ]
+        }
+      ],
+      "sessions": 12,
+      "measured_callbacks": 6311,
+      "measured_frames": 3036192,
+      "maximum_processing_ns": 5410300,
+      "maximum_load_ratio": 0.54103,
+      "maximum_p99_upper_ns": 131071,
+      "min_callback_frames": 480,
+      "max_callback_frames": 1056,
+      "all_processing_memory_nonfinite_deadline_counts_zero": true,
+      "listening": "pending"
+    },
+    "provenance": {
+      "measured_rust_and_cargo_inputs_unchanged": true,
+      "changed_ui_files_after_measurement": [
+        "src/app/App.test.tsx",
+        "src/features/audio/ArrangementPanel.tsx",
+        "src/features/audio/SamplerPanel.tsx"
+      ],
+      "note": "UI initial selected-region form fix, regression test and arrangement initialization label/gate occurred after native measurement. Final full check and rebuilt/captured GUI cover these changes. Native source snapshot remains its historical capture; no Rust/Cargo changes occurred."
+    }
+  },
+  "offline_benchmark": {
+    "started_utc": "2026-11-18T23:05:22.059Z",
+    "base_revision": "f9158b18452b62249f7ce65f8e77377c74560890",
+    "binary": {
+      "path": "target/stage14-four-20261118/daw-cli-rt.exe",
+      "sha256": "a06f0c7fde72613cbd63415bb10903e1e8e630ce0cd5c15100b43996f7fe6827"
+    },
+    "source_files": [
+      {
+        "path": "crates/daw-app/src/arrangement.rs",
+        "sha256": "25303867107a990e150ed30283d1bfbad10263817d165d36c57db1065c8a7740"
+      },
+      {
+        "path": "crates/daw-app/src/launcher.rs",
+        "sha256": "c81c38de9cccbcd73b152ef4fe252ffb24a5631444612daf9beb3460827db520"
+      },
+      {
+        "path": "crates/daw-app/src/lib.rs",
+        "sha256": "403daaf5b3b07d9d20625bc066b10bcaecab149846ae927c9f3deba080e54f29"
+      },
+      {
+        "path": "crates/daw-app/src/project_arrangement_document.rs",
+        "sha256": "0eb1b63507507930e10bd591caf652ac20dc3e948b47221bc446cbdd581ff2a0"
+      },
+      {
+        "path": "crates/daw-app/src/project_file.rs",
+        "sha256": "6a060207c7e0784ff687b8cf19faf52d8e9dbf1995b210c076a53e4b20265978"
+      },
+      {
+        "path": "crates/daw-app/src/project_launcher_document.rs",
+        "sha256": "cf56925b01c9f1680d20520c4c0c98cae95ccfc201e5b60523375802ab315e1b"
+      },
+      {
+        "path": "crates/daw-app/src/project_render.rs",
+        "sha256": "14de682d52c5ba4430985f3f8341222cc2025f86c579c21a82f4f54376b85947"
+      },
+      {
+        "path": "crates/daw-app/src/sampler_session.rs",
+        "sha256": "8523c7b3f21128aaad5b934dcc9e5f0ab856426a7288dbe4801142010f45b3f7"
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_project_contract.rs",
+        "sha256": "17bb57dc873330920d124b6b9eada8fb44382a0b4ded89cb7cf01b4b21acf263"
+      },
+      {
+        "path": "crates/daw-app/tests/project_persistence_contract.rs",
+        "sha256": "15d4801b4260a303945fd38adca5422db9dec7cf61647572baf9c91cb2664c37"
+      },
+      {
+        "path": "crates/daw-app/tests/project_v2_contract.rs",
+        "sha256": "cd6b76106a1ea2882de979754fabb3e8ac54f736c6fdf00bcd01f01fc386e4f2"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics.rs",
+        "sha256": "6f0960a5c000d55d95c1ea8e49934cb52aab07ea7056fcf049212bbea72d51d2"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_bench.rs",
+        "sha256": "7d8d1c8aa3c9c37e1b7bcbe82d622b9a838b961e7761ba6421509548af436466"
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_native.rs",
+        "sha256": "f52ee7be9421b588039463bbc552b76e2ac765b1efe937f0baac7a67ef8ec42f"
+      },
+      {
+        "path": "crates/daw-cli/src/main.rs",
+        "sha256": "7613e1eef0f327064bb683f554b6c2f1a89d5880088c96232091f7325a7328ed"
+      },
+      {
+        "path": "crates/daw-cli/src/project_commands.rs",
+        "sha256": "517f291492c7cbc40d26710e7a31a3312980d398206e0d8a4660e490ca27247e"
+      },
+      {
+        "path": "crates/daw-cli/tests/diagnostics_contract.rs",
+        "sha256": "853e0055bd293d609ccbbdb58618a6d9b302bb5be6c7c6f5b1abfb8bc02056ee"
+      },
+      {
+        "path": "crates/daw-cli/tests/scene_project_contract.rs",
+        "sha256": "ee63a7c399e1f02e7f34697e59e15fe2006e4b93008909cc3a68b68f20e7a4f0"
+      },
+      {
+        "path": "crates/daw-domain/src/lib.rs",
+        "sha256": "90ec1d04891cc393557b5e68f70f43c44dd85cfe2662a5a123a93bfa1cb247e0"
+      },
+      {
+        "path": "crates/daw-domain/tests/project_arrangement_contract.rs",
+        "sha256": "5e6209dd53ec9b0fc851e3b6be3f08e13a2b901477b566e33d4dee057f6aae67"
+      },
+      {
+        "path": "src-tauri/capabilities/default.json",
+        "sha256": "22d51a8d239a4d472fce97a50a4ddaf82bc06fb70667c36ad4cacf74db15ca2e"
+      },
+      {
+        "path": "src-tauri/src/ipc/arrangement_dto.rs",
+        "sha256": "1ba16a2ed574bb2ddb504aaf1e828dcd72f9b5c7f207a0b1c9a3c1605d094d84"
+      },
+      {
+        "path": "src-tauri/src/ipc/command_names.rs",
+        "sha256": "4b427e3afe6b4f5900ba9fde1e139ebcceecbbc67229ce3dea8669517f5a8eaa"
+      },
+      {
+        "path": "src-tauri/src/ipc/commands.rs",
+        "sha256": "c9e29af94b9a66c4ebb93462e2d71f57e838dc9cffc0e7538b7eadb9e32ea74f"
+      },
+      {
+        "path": "src-tauri/src/ipc/dto.rs",
+        "sha256": "02fba1548b0d98381105da4591c66c0c86135a40f3c6921ec3e0b094f763cdd5"
+      },
+      {
+        "path": "src-tauri/src/ipc/launcher_dto.rs",
+        "sha256": "fb55d6301859dba4b3bce6d1c273dfca62d00652a379db18c96d5b5428216820"
+      },
+      {
+        "path": "src-tauri/src/ipc/mod.rs",
+        "sha256": "a964b4acd69a55b178e905a3434c24bcb31957a1ac6b45281a8ee9f991f180f7"
+      },
+      {
+        "path": "src-tauri/src/ipc/project_dto.rs",
+        "sha256": "b65d718bc39520091ae29b8a74d5f02014b303d6f3e0dcc08ac33b76c92cef8f"
+      },
+      {
+        "path": "src-tauri/tests/arrangement_acceptance_contract.rs",
+        "sha256": "c5b3d1362780ce9de91b50324f8334c751cf868848211b462faf09c9df21203d"
+      },
+      {
+        "path": "src-tauri/tests/launcher_acceptance_contract.rs",
+        "sha256": "0a2832542709c7df689aae9b6098e97422b5209848a258ce4adc1a6bbc19b0da"
+      },
+      {
+        "path": "src/app/App.test.tsx",
+        "sha256": "70817e559bdcb7b5de8d7ecf73d18999e37079fc2c5372db1dbebf2e809b2314"
+      },
+      {
+        "path": "src/app/App.tsx",
+        "sha256": "88318b7869883fc91e0b9b233ec3c91d09dc8f43420ccec9d38b12c52fc9e028"
+      },
+      {
+        "path": "src/app/styles.css",
+        "sha256": "a5a9ead965023f91307afc824be200454afb403ce6e4ffcaa84e4a8873be481d"
+      },
+      {
+        "path": "src/features/audio/ArrangementPanel.tsx",
+        "sha256": "649e8fbb38ff7ea996b198eefea8dd7ea3f9abd44c499b37d4c57510085cc7fd"
+      },
+      {
+        "path": "src/features/audio/LauncherPanel.tsx",
+        "sha256": "e29ae3f6eee4c250db5454915969cdeff22ffff10ae1cc9e658599a6271a23fa"
+      },
+      {
+        "path": "src/features/audio/useDawSession.ts",
+        "sha256": "516b893ef0428a1f71fd8dd3a53f24b5e6a2f7ab1eb9d83502aac7a8abc0f676"
+      },
+      {
+        "path": "src/features/project/ProjectPanel.tsx",
+        "sha256": "9acb0501a0c5d53dae414c4ed3ea9ac2a523e77f40c2b01eed54ea50c50faa7d"
+      },
+      {
+        "path": "src/shared/api/desktop-client.test.ts",
+        "sha256": "e07cc93a3b9a48638d5ea6343f7dc4914f78900284a1602460656665cc58010b"
+      },
+      {
+        "path": "src/shared/api/desktop-client.ts",
+        "sha256": "3d682854884140f3fc171db130c3962a2e61fb70adf875b0dc9954d9e68d206d"
+      },
+      {
+        "path": "src/shared/api/generated/api.ts",
+        "sha256": "fd0b3c02e28e1b87b018856093dc086f7287a6812198b7fd3ff4e4f2a8c8e99e"
+      }
+    ],
+    "cases": [
+      {
+        "name": "bench-1",
+        "args": ["arrangement-bench", "--channels", "1"],
+        "started_utc": "2026-11-18T23:05:22.171Z",
+        "finished_utc": "2026-11-18T23:05:23.488Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/bench-1.log",
+          "sha256": "420a8e0dbf21aa586df689f655806e87033c20384c60fc550004f11713ba228a"
+        }
+      },
+      {
+        "name": "bench-2",
+        "args": ["arrangement-bench", "--channels", "2"],
+        "started_utc": "2026-11-18T23:05:23.490Z",
+        "finished_utc": "2026-11-18T23:05:24.716Z",
+        "exit_code": 0,
+        "log": {
+          "path": "target/stage14-four-20261118/bench-2.log",
+          "sha256": "d614bbf677307522e45c1930b12e9dcda9165dd73767c38e66d6d7b36962c518"
+        }
+      }
+    ],
+    "finished_utc": "2026-11-18T23:05:24.716Z",
+    "summary": {
+      "cases": [
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 205000,
+          "max_load": 9.84,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 63700,
+          "max_load": 3.0576000000000003,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 68900,
+          "max_load": 3.3072000000000004,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 37300,
+          "max_load": 1.7904000000000002,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 16800,
+          "max_load": 0.8064,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 32400,
+          "max_load": 1.5552000000000001,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 109900,
+          "max_load": 5.2752,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 120600,
+          "max_load": 5.7888,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 164600,
+          "max_load": 7.9008,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 2000,
+          "p99_ns": 4100,
+          "max_ns": 15800,
+          "max_load": 0.005971653543307086,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 2000,
+          "p99_ns": 3500,
+          "max_ns": 17300,
+          "max_load": 0.0065385826771653536,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 1800,
+          "p99_ns": 2100,
+          "max_ns": 5000,
+          "max_load": 0.0018897637795275589,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 2300,
+          "p99_ns": 3900,
+          "max_ns": 15500,
+          "max_load": 0.005858267716535433,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 2500,
+          "p99_ns": 3500,
+          "max_ns": 15900,
+          "max_load": 0.006009448818897638,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 2800,
+          "p99_ns": 4100,
+          "max_ns": 19000,
+          "max_load": 0.007181102362204724,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 3100,
+          "p99_ns": 5900,
+          "max_ns": 90000,
+          "max_load": 0.03401574803149606,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 3200,
+          "p99_ns": 7000,
+          "max_ns": 31700,
+          "max_load": 0.011981102362204723,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 5400,
+          "p99_ns": 8200,
+          "max_ns": 12600,
+          "max_load": 0.004762204724409448,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 3900,
+          "p99_ns": 4200,
+          "max_ns": 41200,
+          "max_load": 0.007725,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 3900,
+          "p99_ns": 5400,
+          "max_ns": 6900,
+          "max_load": 0.00129375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 3900,
+          "p99_ns": 7200,
+          "max_ns": 18000,
+          "max_load": 0.0033750000000000004,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 4500,
+          "p99_ns": 7200,
+          "max_ns": 20600,
+          "max_load": 0.0038625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 4900,
+          "p99_ns": 6600,
+          "max_ns": 16500,
+          "max_load": 0.00309375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 5300,
+          "p99_ns": 8000,
+          "max_ns": 17500,
+          "max_load": 0.0032812500000000003,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 5900,
+          "p99_ns": 11500,
+          "max_ns": 89900,
+          "max_load": 0.01685625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 6700,
+          "p99_ns": 14300,
+          "max_ns": 33900,
+          "max_load": 0.006356250000000001,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 11300,
+          "p99_ns": 15200,
+          "max_ns": 18800,
+          "max_load": 0.0035250000000000004,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 61400,
+          "p99_ns": 254300,
+          "max_ns": 309500,
+          "max_load": 0.0036269531250000004,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 62700,
+          "p99_ns": 77400,
+          "max_ns": 291300,
+          "max_load": 0.003413671875,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 56300,
+          "p99_ns": 59900,
+          "max_ns": 61200,
+          "max_load": 0.0007171875,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 67600,
+          "p99_ns": 102300,
+          "max_ns": 127700,
+          "max_load": 0.001496484375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 75500,
+          "p99_ns": 93400,
+          "max_ns": 99900,
+          "max_load": 0.001170703125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 83600,
+          "p99_ns": 104700,
+          "max_ns": 107800,
+          "max_load": 0.00126328125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 96300,
+          "p99_ns": 125000,
+          "max_ns": 171600,
+          "max_load": 0.0020109375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 105300,
+          "p99_ns": 152200,
+          "max_ns": 159700,
+          "max_load": 0.001871484375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 1,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 160900,
+          "p99_ns": 199500,
+          "max_ns": 224400,
+          "max_load": 0.0026296875,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 240000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 35200,
+          "max_load": 1.6896,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 45000,
+          "max_load": 2.16,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 98600,
+          "max_load": 4.7328,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 47200,
+          "max_load": 2.2656,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 416000,
+          "max_load": 19.968,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 200,
+          "max_ns": 27000,
+          "max_load": 1.296,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 506514,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 46900,
+          "max_load": 2.2512000000000003,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 386122,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 100,
+          "p99_ns": 300,
+          "max_ns": 47500,
+          "max_load": 2.2800000000000002,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 1,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 177600,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 200,
+          "p99_ns": 400,
+          "max_ns": 492200,
+          "max_load": 23.625600000000002,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 2800,
+          "p99_ns": 5700,
+          "max_ns": 130400,
+          "max_load": 0.049285039370078734,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 2800,
+          "p99_ns": 6400,
+          "max_ns": 46400,
+          "max_load": 0.017537007874015745,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 2800,
+          "p99_ns": 5000,
+          "max_ns": 7700,
+          "max_load": 0.0029102362204724407,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 3200,
+          "p99_ns": 7700,
+          "max_ns": 17400,
+          "max_load": 0.006576377952755905,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 5000,
+          "p99_ns": 8000,
+          "max_ns": 19500,
+          "max_load": 0.00737007874015748,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 3500,
+          "p99_ns": 4600,
+          "max_ns": 8200,
+          "max_load": 0.0030992125984251966,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 3989,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 4000,
+          "p99_ns": 9000,
+          "max_ns": 60400,
+          "max_load": 0.022828346456692912,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 3041,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 4300,
+          "p99_ns": 12400,
+          "max_ns": 44200,
+          "max_load": 0.016705511811023623,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 127,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 1399,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 6100,
+          "p99_ns": 9600,
+          "max_ns": 23900,
+          "max_load": 0.009033070866141732,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 5500,
+          "p99_ns": 14100,
+          "max_ns": 47100,
+          "max_load": 0.00883125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 5400,
+          "p99_ns": 14500,
+          "max_ns": 31800,
+          "max_load": 0.0059625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 5600,
+          "p99_ns": 10700,
+          "max_ns": 20300,
+          "max_load": 0.00380625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 6200,
+          "p99_ns": 7300,
+          "max_ns": 12600,
+          "max_load": 0.0023625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 6300,
+          "p99_ns": 9500,
+          "max_ns": 11800,
+          "max_load": 0.0022125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 7000,
+          "p99_ns": 9100,
+          "max_ns": 14200,
+          "max_load": 0.0026625000000000004,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 1979,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 7900,
+          "p99_ns": 15400,
+          "max_ns": 210700,
+          "max_load": 0.03950625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 1509,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 8600,
+          "p99_ns": 12200,
+          "max_ns": 26900,
+          "max_load": 0.0050437500000000005,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 256,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 694,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 12300,
+          "p99_ns": 15300,
+          "max_ns": 18700,
+          "max_load": 0.0035062500000000003,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 89300,
+          "p99_ns": 198600,
+          "max_ns": 381300,
+          "max_load": 0.0044683593750000005,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 87400,
+          "p99_ns": 174300,
+          "max_ns": 248600,
+          "max_load": 0.00291328125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Empty",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 0,
+          "started": 0,
+          "missing": 0,
+          "pool_full": 0,
+          "p50_ns": 87400,
+          "p99_ns": 92600,
+          "max_ns": 96700,
+          "max_load": 0.001133203125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 98000,
+          "p99_ns": 188700,
+          "max_ns": 300700,
+          "max_load": 0.003523828125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 95100,
+          "p99_ns": 153900,
+          "max_ns": 155300,
+          "max_load": 0.0018199218750000001,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Beat",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 44,
+          "started": 40,
+          "missing": 4,
+          "pool_full": 0,
+          "p50_ns": 106800,
+          "p99_ns": 149100,
+          "max_ns": 206200,
+          "max_load": 0.00241640625,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 95.5,
+          "bars": 4,
+          "frames": 506514,
+          "callbacks": 124,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 123800,
+          "p99_ns": 257000,
+          "max_ns": 290100,
+          "max_load": 0.0033996093750000003,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 127.25,
+          "bars": 4,
+          "frames": 386122,
+          "callbacks": 95,
+          "attempted": 176,
+          "started": 160,
+          "missing": 16,
+          "pool_full": 0,
+          "p50_ns": 135900,
+          "p99_ns": 185700,
+          "max_ns": 187100,
+          "max_load": 0.002192578125,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        },
+        {
+          "rate": 48000,
+          "channels": 2,
+          "block": 4096,
+          "workload": "Dense",
+          "bpm": 300,
+          "bars": 4,
+          "frames": 177600,
+          "callbacks": 44,
+          "attempted": 176,
+          "started": 146,
+          "missing": 16,
+          "pool_full": 14,
+          "p50_ns": 209400,
+          "p99_ns": 381900,
+          "max_ns": 382900,
+          "max_load": 0.004487109375,
+          "allocations": 0,
+          "frees": 0,
+          "owner_pcm_frees": 4,
+          "owner_pcm_bytes": 408000
+        }
+      ],
+      "count": 72,
+      "all_reference_and_processing_memory_checks_passed": true
+    }
+  },
+  "desktop": {
+    "recorded_utc": "2026-11-18T23:44:54.716Z",
+    "runtime": "Real Windows Tauri/WebView2 bundled debug application",
+    "executable_sha256": "471b3c84d88c448a65ceb5cd173b0c3716dbec1387164b98022bf19d362d2610",
+    "scope": "Actual UI region creation/move/resize, portable v3 save/relocation/open, WAV preparation/export and byte-identical 256/4096 render. Audio remained uninitialized; no native playback/listening claim.",
+    "case_root": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092",
+    "saved": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\portable\\song.json",
+      "dirty": false,
+      "summary": {
+        "id": "1",
+        "title": "Arreglo portátil",
+        "tempo": 127.25
+      },
+      "pattern": {
+        "steps": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "slots": [0, 1, 2, 3]
+      },
+      "mixer": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "assets": [
+        "audiomotorr-assets-26264-0/slot-0.wav",
+        "audiomotorr-assets-26264-0/slot-1.wav",
+        "audiomotorr-assets-26264-0/slot-2.wav",
+        "audiomotorr-assets-26264-0/slot-3.wav",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "launcher": {
+        "mode": "arrangement",
+        "quantization": "bar",
+        "initialScene": 0,
+        "clips": [
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 0
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 1
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 2
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 3
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "scenes": [
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ]
+        ]
+      },
+      "arrangement": [
+        [
+          {
+            "clipSlot": 0,
+            "startBar": 0,
+            "lengthBars": 2
+          },
+          {
+            "clipSlot": 0,
+            "startBar": 4,
+            "lengthBars": 2
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "clipSlot": 0,
+            "startBar": 0,
+            "lengthBars": 4
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "clipSlot": 0,
+            "startBar": 1,
+            "lengthBars": 1
+          }
+        ],
+        [
+          {
+            "clipSlot": 0,
+            "startBar": 3,
+            "lengthBars": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "reopened": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\moved\\song.json",
+      "dirty": false,
+      "summary": {
+        "id": "1",
+        "title": "Arreglo portátil",
+        "tempo": 127.25
+      },
+      "pattern": {
+        "steps": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "slots": [0, 1, 2, 3]
+      },
+      "mixer": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "assets": [
+        "audiomotorr-assets-26264-0/slot-0.wav",
+        "audiomotorr-assets-26264-0/slot-1.wav",
+        "audiomotorr-assets-26264-0/slot-2.wav",
+        "audiomotorr-assets-26264-0/slot-3.wav",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "launcher": {
+        "mode": "arrangement",
+        "quantization": "bar",
+        "initialScene": 0,
+        "clips": [
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 0
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 1
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 2
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "steps": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ],
+              "sampleSlot": 3
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "scenes": [
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ]
+        ]
+      },
+      "arrangement": [
+        [
+          {
+            "clipSlot": 0,
+            "startBar": 0,
+            "lengthBars": 2
+          },
+          {
+            "clipSlot": 0,
+            "startBar": 4,
+            "lengthBars": 2
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "clipSlot": 0,
+            "startBar": 0,
+            "lengthBars": 4
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "clipSlot": 0,
+            "startBar": 1,
+            "lengthBars": 1
+          }
+        ],
+        [
+          {
+            "clipSlot": 0,
+            "startBar": 3,
+            "lengthBars": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "prepared": {
+      "sequence": "2",
+      "preparationId": "1",
+      "state": "ready",
+      "sampleRate": 48000,
+      "channels": 2,
+      "occupiedSlots": 15,
+      "retainedPcmBytes": "230400",
+      "error": null
+    },
+    "output": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\desktop-case-1795045493092\\song-ui.wav",
+      "sha256": "d18c20aa91492169dcaf7924adc56681daaba7f7f0f0856552b559a5772bebbe",
+      "code": 65534,
+      "channels": 2,
+      "rate": 48000,
+      "bits": 32,
+      "frames": 543285,
+      "peak": 0.013540523126721382,
+      "report": {
+        "musicalFrames": "543183",
+        "tailFrames": "102",
+        "totalFrames": "543285",
+        "counters": {
+          "boundaries": "97",
+          "attempted": "50",
+          "started": "50",
+          "missingAsset": "0",
+          "poolFull": "0"
+        }
+      }
+    },
+    "captures": [
+      {
+        "path": "docs/screenshots/stage14-arrangement-1000.png",
+        "sha256": "207b55a96d64547dd9c12247d97d303581880066f753c56aacf559c1b2f2b39b",
+        "layout": {
+          "width": 1000,
+          "pageWidth": 985,
+          "top": 2529,
+          "height": 912
+        }
+      },
+      {
+        "path": "docs/screenshots/stage14-arrangement-360.png",
+        "sha256": "98e66a2502f097bf16d4fe7a60438e4c555c347b39e1dae2d708810a38f679e8",
+        "layout": {
+          "width": 360,
+          "pageWidth": 345,
+          "top": 3681,
+          "height": 1287
+        }
+      }
+    ],
+    "errors": [],
+    "metadata": {
+      "path": "docs/screenshots/stage14-arrangement.json",
+      "sha256": "bd25c402a9634ea37ed54b7e837cc1d714adbdc951a85556c44dbb57c3cba35f",
+      "bytes": 24510
+    },
+    "note": "Actual bundled debug Windows Tauri/WebView2. No device opened in GUI capture. Desktop executable hash matches final built and packaged binary."
+  },
+  "delivery": {
+    "recorded_utc": "2026-11-18T23:45:40.176Z",
+    "scope": "Local Windows x64 preview; GUI debug with bundled frontend, measured CLI release rt-diagnostics. WebView2 required. Not installer/public release.",
+    "zip": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\AudioMOTORR-arrangement-preview-win-x64.zip",
+      "sha256": "4614948ec70e2707fcdf4b6ce94092c11aa07550121a85e27c5ce2829c8a77e4",
+      "bytes": 5678904
+    },
+    "directory": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\package extracted\\AudioMOTORR-arrangement-preview-win-x64",
+    "files_verified": 12,
+    "export_sha256": "d18c20aa91492169dcaf7924adc56681daaba7f7f0f0856552b559a5772bebbe",
+    "runs": [
+      {
+        "args": ["project-check", "--project", "demo/song.json"],
+        "exit_code": 0,
+        "stdout": "project-check OK: version=3, id=1, title=\"Arreglo portátil\", bpm=127.25, assets=4, path=\\\\?\\C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\package extracted\\AudioMOTORR-arrangement-preview-win-x64\\demo\\song.json\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-beat",
+          "--project",
+          "demo/song.json",
+          "--output",
+          "export-127.wav",
+          "--tail",
+          "finish",
+          "--block-size",
+          "127"
+        ],
+        "exit_code": 0,
+        "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=6, tail=Finish, musical_frames=543183, tail_frames=102, frames=543285, notes=SequencerCounters { boundaries: 97, attempted: 50, started: 50, missing_asset: 0, pool_full: 0 }, output=export-127.wav\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-beat",
+          "--project",
+          "demo/song.json",
+          "--output",
+          "export-4096.wav",
+          "--tail",
+          "finish",
+          "--block-size",
+          "4096"
+        ],
+        "exit_code": 0,
+        "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=6, tail=Finish, musical_frames=543183, tail_frames=102, frames=543285, notes=SequencerCounters { boundaries: 97, attempted: 50, started: 50, missing_asset: 0, pool_full: 0 }, output=export-4096.wav\n",
+        "stderr": ""
+      }
+    ],
+    "manifest": {
+      "directory": "C:\\proyectos\\rust\\MOTORUST\\target\\stage14-four-20261118\\AudioMOTORR-arrangement-preview-win-x64",
+      "files": [
+        {
+          "path": "AudioMOTORR.exe",
+          "sha256": "471b3c84d88c448a65ceb5cd173b0c3716dbec1387164b98022bf19d362d2610",
+          "bytes": 15896576
+        },
+        {
+          "path": "daw-cli.exe",
+          "sha256": "a06f0c7fde72613cbd63415bb10903e1e8e630ce0cd5c15100b43996f7fe6827",
+          "bytes": 1823744
+        },
+        {
+          "path": "demo/song.json",
+          "sha256": "be07f7d064e5684c3b3dca0b11f7e610bc1892aa72300cb6a4ff7f61bd96a08d",
+          "bytes": 10295
+        },
+        {
+          "path": "demo/audiomotorr-assets-26264-0/slot-0.wav",
+          "sha256": "6e58a77cedf2602356343eca404b9857768cbdf2d83dcc8f083394c57ecc8cff",
+          "bytes": 46124
+        },
+        {
+          "path": "demo/audiomotorr-assets-26264-0/slot-1.wav",
+          "sha256": "8626903fb17456fa710271105225c94077855f1db26223083202c01d1a0c298a",
+          "bytes": 69164
+        },
+        {
+          "path": "demo/audiomotorr-assets-26264-0/slot-2.wav",
+          "sha256": "efce779e13d0027e22c99c612773169c5b0d5f88594a0f2d8696eff2b07a6eda",
+          "bytes": 23084
+        },
+        {
+          "path": "demo/audiomotorr-assets-26264-0/slot-3.wav",
+          "sha256": "3b69a7d43ed8039a760a2642aa421994342c82800065f9a970e999d2c5beebaa",
+          "bytes": 92204
+        },
+        {
+          "path": "images/arrangement.png",
+          "sha256": "207b55a96d64547dd9c12247d97d303581880066f753c56aacf559c1b2f2b39b",
+          "bytes": 37101
+        },
+        {
+          "path": "images/arrangement-360.png",
+          "sha256": "98e66a2502f097bf16d4fe7a60438e4c555c347b39e1dae2d708810a38f679e8",
+          "bytes": 38454
+        },
+        {
+          "path": "verification.json",
+          "sha256": "4633ffb832534c840f7551965cd717d361b25dc5cc1f57262d8b58f68dbac678",
+          "bytes": 8375
+        },
+        {
+          "path": "README.md",
+          "sha256": "5c00ad11574bbfcb77a0898d4fcab9964d294e89084adf68f575e355bd236e77",
+          "bytes": 1295
+        }
+      ],
+      "recorded_utc": "2026-11-18T23:45:01.979Z"
+    }
+  },
+  "pending": {
+    "arrangement_listening": "Explicit question sent during physical matrix; no answer recorded. Pending.",
+    "launcher_stage13_listening": "Historical pending observation preserved; no inference from arrangement run.",
+    "exact_revision_hosted_ci": "Pending commit/publication and exact-revision CI; historical launcher CI does not cover current changes."
+  },
+  "limitations": [
+    "No acoustic loopback, end-to-end latency, unplug/stress or physical Linux/macOS verification.",
+    "Counter/timing metrics do not establish listening or acoustic continuity.",
+    "Offline one-frame load is not a native callback deadline test.",
+    "Raw execution logs/binaries/ZIP retained under target; committed-tree evidence contains hashes, summarized records and actual screenshots."
+  ]
+}

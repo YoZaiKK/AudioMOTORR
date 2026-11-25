@@ -1,4 +1,5 @@
 pub const COMMANDS: &[&str] = &[
+    "arrangement_edit",
     "get_launcher_settings",
     "get_launcher_status",
     "launcher_edit",

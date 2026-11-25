@@ -1,14 +1,26 @@
-# Project persistence and beat/scene export — stages 12 and 13.3.b
+# Project persistence and pattern/scene/arrangement export — through stage 14.3.b
 
 Projects are UTF-8 JSON with `format: "audiomotorr-project"`. The reader accepts
-versions 1 and 2; saving always writes version 2. Both store a canonical
+versions 1, 2 and 3; saving always writes version 3. All store a canonical
 decimal-string project ID, title, BPM,
 fixed 4×16 step/row-slot pattern, four gain/pan/mute channels, 16 slot routes
 and 16 optional asset references. Unknown versions/fields, malformed dimensions,
 invalid values and documents above 1 MiB fail before replacing the selected
 project. V1 is migrated explicitly in memory; unknown versions are rejected.
 
-## Version 2 launcher fields
+## Version 3 arrangement fields
+
+V3 requires `arrangement: {rows: [[32 optional regions]; 4]}` in addition to all
+v2 fields. A region is `{clip_slot: 0..15, start_bar: 0..4095, length_bars: 1..4096}`.
+Its exclusive end cannot exceed 4096; references resolve in the same launcher row
+and same-row regions cannot overlap. Stable array identities survive edits and
+serialization. Every object rejects unknown/duplicate fields. Playback mode also
+accepts `arrangement`. V1/v2 migration supplies an empty arrangement and preserves
+the original mode/settings. V2 rejects arrangement mode/fields. Only explicit save
+writes v3. Editing participates in dirty tracking; deleting referenced clips fails.
+See the [arrangement desktop/export contract](arrangement-desktop.md).
+
+## Version 2 launcher fields (also present in v3)
 
 All four new fields are required, in addition to the legacy fields above:
 
@@ -32,7 +44,7 @@ the selected project is replaced only after the entire file/assets validate.
 `daw-domain::Project` owns the launcher, mode, quantization and initial scene.
 Defaults are pattern mode, Bar, scene 0 and an empty launcher. These fields
 participate in cloning/equality/dirty tracking and do not change a live engine.
-The legacy pattern remains separately editable and stored in version 2.
+The legacy pattern remains separately editable and stored in v2/v3.
 
 ## Version 1 migration
 
@@ -43,11 +55,11 @@ initial scene 0. Other clip slots are empty and other scenes Keep. The copy is
 a snapshot, not a live binding to later pattern edits.
 
 Opening does not rewrite the v1 file or start audio. A later explicit save writes
-v2 without dropping clip data. Older v1 readers reject v2; changing a v2 version
+v3 without dropping clip or arrangement data. Older readers reject newer schemas; changing a version
 tag to 1 does not produce a supported down-save. Rust callers use `decode_project`
-or `read_project` for either version; `ProjectDocument` is the strict v2 wire
+or `read_project` for all supported versions; `ProjectDocument` is the strict v3 wire
 model. `read_project_with_version` additionally reports the original file version,
-used by CLI `project-check` rather than labelling a migrated input as v2.
+used by CLI `project-check` rather than labelling a migrated input as the latest version.
 
 ## Portable assets and atomic I/O
 
@@ -112,9 +124,10 @@ actions through scoped generated IPC. Browser mode stays native-free. CLI gains
 document inspection and `export-beat`. Acceptance covers relocation/round-trip,
 versions/invalid files/missing assets/write failures without losing selection,
 live versus independent export, exact durations/tails and partition equivalence.
-Its existing save/open path preserves all v2 fields internally. [Launcher document/
-session coordination](launcher-application.md) is implemented in 13.3.c; editor/DTO
-exposure remains 13.3.d. Visible pattern controls require selected Pattern mode
+Its save/open path preserves all v3 fields. [Launcher document/
+session coordination](launcher-application.md) and editor/DTO exposure are implemented.
+The [arrangement editor](arrangement-desktop.md) adds complete-song export with its
+own exclusive-end and natural-tail rules. Visible pattern controls require selected Pattern mode
 and operate on the retained legacy pattern. The CLI can already export saved
 scenes independently. No live session, hardware or audio callback participates
 in file I/O or export. See the [13.3.b report](../progress/etapa-13-proyectos-escenas.md).

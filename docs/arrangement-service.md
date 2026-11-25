@@ -3,7 +3,8 @@
 Explicit manual/native audio sessions now install the
 [14.2 timeline engine](arrangement-contract.md). Application use cases resolve
 current clip content and consume prepared PCM, separately from the project file.
-Project/schema/export integration is 14.3.b; desktop editing follows in 14.3.c.
+Project/schema/export integration and desktop editing are implemented in
+14.3.b–d; see the [desktop contract](arrangement-desktop.md).
 
 ## Control-side installation and ownership
 
@@ -97,11 +98,12 @@ state can be Some while `installed` is None. Query/reconcile or close explicitly
 duration or a matching source mode cannot recover the missing content identity.
 Further initialization is Busy until audio is closed.
 
-The project is not changed or marked dirty by this installation. Both existing
-project playback modes can supply clips, but JSON v2 still stores only Pattern
-and Launcher. This API does not promise that saving captures the transient
-arrangement. Project/schema integration and timeline export arrive together in
-14.3.b; IPC/DTO/desktop controls remain unchanged in this increment.
+The explicit installation API still does not modify the selected project. Since
+14.3.b, Project owns a separate arrangement and JSON v3 persists it; the project
+initializer captures that selected document when mode is Arrangement. Saving
+captures selected regions, not a different transient document passed directly to
+the lower-level initializer. The [desktop/export contract](arrangement-desktop.md)
+specifies the integrated workflow; runtime snapshots remain transient.
 
 ## Verification and limits
 

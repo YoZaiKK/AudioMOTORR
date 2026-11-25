@@ -8,12 +8,14 @@ use serde::{Deserialize, Serialize};
 pub enum PlaybackModeDocument {
     Pattern,
     Launcher,
+    Arrangement,
 }
 impl From<PlaybackMode> for PlaybackModeDocument {
     fn from(mode: PlaybackMode) -> Self {
         match mode {
             PlaybackMode::Pattern => Self::Pattern,
             PlaybackMode::Launcher => Self::Launcher,
+            PlaybackMode::Arrangement => Self::Arrangement,
         }
     }
 }
@@ -22,6 +24,7 @@ impl From<PlaybackModeDocument> for PlaybackMode {
         match mode {
             PlaybackModeDocument::Pattern => Self::Pattern,
             PlaybackModeDocument::Launcher => Self::Launcher,
+            PlaybackModeDocument::Arrangement => Self::Arrangement,
         }
     }
 }

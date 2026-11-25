@@ -91,6 +91,7 @@ pub enum PlaybackMode {
     #[default]
     Pattern,
     Launcher,
+    Arrangement,
 }
 
 /// Documento editable. Su tempo no modifica automáticamente el estado de reproducción.
@@ -102,6 +103,7 @@ pub struct Project {
     mixer: MixerSettings,
     pattern: Pattern,
     launcher: ClipLauncher,
+    arrangement: Arrangement,
     playback_mode: PlaybackMode,
     launch_quantization: LaunchQuantization,
     initial_scene: u8,
@@ -121,6 +123,7 @@ impl Project {
             mixer: MixerSettings::default(),
             pattern: Pattern::default(),
             launcher: ClipLauncher::default(),
+            arrangement: Arrangement::default(),
             playback_mode: PlaybackMode::default(),
             launch_quantization: LaunchQuantization::default(),
             initial_scene: 0,
@@ -192,6 +195,19 @@ impl Project {
     pub fn launcher_mut(&mut self) -> &mut ClipLauncher {
         &mut self.launcher
     }
+    pub const fn arrangement(&self) -> &Arrangement {
+        &self.arrangement
+    }
+    pub fn set_arrangement(&mut self, arrangement: Arrangement) -> Result<(), ArrangementError> {
+        arrangement.resolve(&self.launcher)?;
+        self.arrangement = arrangement;
+        Ok(())
+    }
+    pub fn set_launcher(&mut self, launcher: ClipLauncher) -> Result<(), ArrangementError> {
+        self.arrangement.resolve(&launcher)?;
+        self.launcher = launcher;
+        Ok(())
+    }
     pub const fn playback_mode(&self) -> PlaybackMode {
         self.playback_mode
     }
@@ -223,6 +239,7 @@ impl Default for Project {
             mixer: MixerSettings::default(),
             pattern: Pattern::default(),
             launcher: ClipLauncher::default(),
+            arrangement: Arrangement::default(),
             playback_mode: PlaybackMode::default(),
             launch_quantization: LaunchQuantization::default(),
             initial_scene: 0,

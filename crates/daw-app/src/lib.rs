@@ -5,6 +5,7 @@ pub use arrangement::{ArrangementInstallation, ArrangementStatus};
 mod launcher;
 mod mixer;
 pub mod offline;
+mod project_arrangement_document;
 pub mod project_file;
 mod project_launcher_document;
 pub mod project_render;
@@ -12,8 +13,8 @@ pub mod sample_loading;
 pub mod sampler_session;
 mod sequencer;
 pub use daw_domain::{
-    Clip, ClipLauncher, LaunchQuantization, MixerChannel, MixerSettings, Pattern, PlaybackMode,
-    Scene, SceneAction, Tempo,
+    Arrangement, Clip, ClipLauncher, ClipRegion, LaunchQuantization, MixerChannel, MixerSettings,
+    Pattern, PlaybackMode, Scene, SceneAction, Tempo,
 };
 pub use launcher::{
     LauncherLaunch, LauncherProgress, LauncherSettings, LauncherStatus, LauncherTarget, TempoEdit,

@@ -1,6 +1,6 @@
 # Plan de progreso — Etapas 7 a 13
 
-**Estado vigente (2026-11-17 México):** [etapa 11 cerrada](cierre-etapa-11.md)
+**Estado vigente (2026-11-18 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
 [corrección de precisión JSON](correccion-12-precision-json.md) verificada en
 check completo, release (9 casos), build y WebView2 real. Corrección de precisión publicada en `4f126dc`. CI Linux/Windows del SHA exacto correcta en [run 43362943622](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/43362943622); etapa 12 cerrada dentro de su alcance.
@@ -20,8 +20,8 @@ check completo, release (9 casos), build y WebView2 real. Corrección de precisi
 [Entrega conjunta de 14.1–14.2](entrega-arreglo-14.1-14.2.md): código, pruebas,
 documentación y evidencia incluidos en el commit local solicitado.
 **14.3.a implementada localmente:** [sesiones y aplicación de arreglos](etapa-14-sesiones-aplicacion.md).
-Siguiente trabajo: **14.3.b, proyecto versionado y exportación de arreglo**, según el
-[plan de etapa 14](plan-etapa-14.md). Este documento conserva el plan histórico
+**14.3.b–d y diagnósticos 14.4 implementados:** [proyecto, editor, aceptación y diagnósticos](etapas-14-proyecto-editor-diagnosticos.md).
+Check/build y aceptación WebView2 correctos; 72 casos offline, seis casos nativos y seis reaperturas medidos. Paquete local extraído/verificado; escucha y CI del SHA pendientes, según el [plan](plan-etapa-14.md). Este documento conserva el plan histórico
 7–13; la escucha de 13.4.b y el cierre formal de 13 siguen pendientes.
 
 Actualizado: 2026-11-12. Etapa 7 completada, publicada en c6cf627 y verificada

@@ -24,7 +24,7 @@ fn legacy() -> serde_json::Value {
 }
 
 #[test]
-fn v1_migration_preserves_exact_legacy_values_and_writes_v2_without_touching_input() {
+fn v1_migration_preserves_exact_legacy_values_and_writes_v3_without_touching_input() {
     let files = sample_files::SampleFiles::new();
     let bytes = serde_json::to_vec(&legacy()).unwrap();
     let path = files.write("v1.json", &bytes);
@@ -58,13 +58,13 @@ fn v1_migration_preserves_exact_legacy_values_and_writes_v2_without_touching_inp
     assert_eq!(fs::read(&path).unwrap(), bytes);
     let upgraded = files.0.join("v2.json");
     app.save_project(&upgraded, false).unwrap();
-    assert_eq!(read_project_with_version(&upgraded).unwrap().2, 2);
+    assert_eq!(read_project_with_version(&upgraded).unwrap().2, 3);
     assert_eq!(read_project(&upgraded).unwrap().0, project);
     assert_eq!(fs::read(&path).unwrap(), bytes);
 }
 
 #[test]
-fn v2_roundtrip_preserves_every_slot_scene_action_setting_and_exact_float() {
+fn current_roundtrip_preserves_every_slot_scene_action_setting_and_exact_float() {
     let mut project = Project::default();
     project.set_playback_mode(PlaybackMode::Launcher);
     project.set_initial_scene(15).unwrap();
@@ -100,7 +100,7 @@ fn v2_roundtrip_preserves_every_slot_scene_action_setting_and_exact_float() {
         let bytes = serde_json::to_vec(&ProjectDocument::from_project(&project)).unwrap();
         assert_eq!(decode_project(&bytes).unwrap(), project);
         let value: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
-        assert_eq!(value["version"], 2);
+        assert_eq!(value["version"], 3);
         assert_eq!(value["launcher"]["clips"].as_array().unwrap().len(), 4);
         assert!(!String::from_utf8(bytes).unwrap().contains("request_id"));
     }
@@ -116,7 +116,7 @@ fn v2_invalid_graphs_missing_fields_unknown_fields_and_versions_preserve_selecte
     let value = serde_json::to_value(ProjectDocument::from_project(&saved)).unwrap();
     let mut invalid = Vec::new();
     for (pointer, replacement) in [
-        ("/version", serde_json::json!(3)),
+        ("/version", serde_json::json!(4)),
         ("/version", serde_json::json!(1)),
         ("/playback_mode", serde_json::json!("unknown")),
         ("/quantization", serde_json::json!("unknown")),

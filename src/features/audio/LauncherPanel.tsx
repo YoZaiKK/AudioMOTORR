@@ -44,11 +44,12 @@ export function LauncherPanel({ session }: { session: DawSession }) {
             disabled={unavailable || !closed}
             onChange={(e) =>
               void session.setPlaybackMode(
-                e.target.value as "pattern" | "launcher",
+                e.target.value as "pattern" | "launcher" | "arrangement",
               )
             }
           >
             <option value="pattern">Patrón</option>
+            <option value="arrangement">Arreglo</option>
             <option value="launcher">Clips y escenas</option>
           </select>
         </label>

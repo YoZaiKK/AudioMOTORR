@@ -1,3 +1,4 @@
+pub use super::arrangement_dto::*;
 pub use super::launcher_dto::*;
 pub use super::project_dto::*;
 use serde::{Deserialize, Serialize};
@@ -162,6 +163,7 @@ pub struct ServiceSnapshotDto {
     pub mixer: Option<MixerSnapshotDto>,
     pub sequencer: Option<SequencerSnapshotDto>,
     pub launcher: Option<LauncherTelemetryDto>,
+    pub arrangement: Option<ArrangementSnapshotDto>,
 }
 
 impl From<daw_app::ServiceSnapshot> for ServiceSnapshotDto {
@@ -211,6 +213,7 @@ impl From<daw_app::ServiceSnapshot> for ServiceSnapshotDto {
             error: value.error.map(Into::into),
             sequencer: value.sequencer.map(Into::into),
             launcher: value.launcher.map(Into::into),
+            arrangement: value.arrangement.map(Into::into),
             mixer: value.mixer.map(|mixer| MixerSnapshotDto {
                 settings: mixer.settings.into(),
                 channels: mixer.channels.map(|channel| MixerChannelSnapshotDto {
@@ -311,6 +314,11 @@ pub fn bindings_text() -> String {
     let cfg = ts_rs::Config::new();
     let declarations = [
         ErrorCodeDto::decl(&cfg),
+        RegionDto::decl(&cfg),
+        ArrangementEditDto::decl(&cfg),
+        ActiveRegionDto::decl(&cfg),
+        ArrangementEventDto::decl(&cfg),
+        ArrangementSnapshotDto::decl(&cfg),
         PlaybackModeDto::decl(&cfg),
         QuantizationDto::decl(&cfg),
         ClipDto::decl(&cfg),
