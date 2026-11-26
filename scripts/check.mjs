@@ -101,6 +101,8 @@ const checks = [
       "piano_memory_contract",
       "--test",
       "automation_memory_contract",
+      "--test",
+      "navigation_memory_contract",
     ],
   ],
   [

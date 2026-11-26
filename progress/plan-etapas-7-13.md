@@ -1,5 +1,11 @@
 # Plan de progreso — Etapas 7 a 13
 
+**17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
+Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
+observados y editor. Check completo, 92 frontend, contratos release/memoria y
+aceptación WebView2/native piano correctos. Siguen [17.5.a–d](plan-etapa-17.md):
+diagnósticos, matriz instrumentada, paquete y entrega/CI; escucha histórica separada.
+
 **16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
 72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports
 y ZIP extraído verificados. Gates release agregados a CI Linux/Windows. Cierre formal

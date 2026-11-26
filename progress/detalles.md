@@ -1,5 +1,16 @@
 # Detalles de implementación
 
+## Navegación 17.1–17.4 y entrega solicitada — 2026-11-26 (México)
+
+Base limpia `e1103f3`. Se implementa posición/bucles para piano y arreglo, fades
+y fase fraccional sin drift, automatización alineada, v6 y migración v1–v5,
+servicio/IPC/ACL y editor con resultados observados. Check completo (92 frontend),
+release/memoria y aceptación WebView2 con piano nativo correctos. Se corrigió
+un desbordamiento de pila del decoder debug Windows separando el despacho de
+esquemas; regresiones CLI correctas. [Reporte](etapas-17.1-17.4.md).
+Commit local solicitado con código, pruebas, capturas/documentación y evidencia;
+sin push ni atribuir CI remota. [Siguientes cuatro pasos](plan-etapa-17.md).
+
 ## Automatización 16.4 — 2026-11-25 (México)
 
 Base limpia `c2cef17`; diagnósticos de curvas activas y referencia independiente,

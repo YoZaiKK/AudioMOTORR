@@ -104,6 +104,26 @@ impl PianoPlayer {
         self.frames = 0;
         self.completed = false;
     }
+    pub fn seek(&mut self, phase: u128, due_from: u128) {
+        self.voices.fill(None);
+        self.phase = phase;
+        self.frames = 0;
+        self.completed = phase >= u128::from(self.duration) * self.denominator;
+        self.next = self.events.partition_point(|e| {
+            e.is_some_and(|e| u128::from(e.tick) * self.denominator < due_from)
+        });
+    }
+    pub fn validate_loop(&self, frames: u64) -> Result<(), RenderError> {
+        let notes = frames
+            .checked_mul(256)
+            .ok_or(RenderError::CounterOverflow)?;
+        for count in [self.attempted, self.started, self.pool_full] {
+            count
+                .checked_add(notes)
+                .ok_or(RenderError::CounterOverflow)?;
+        }
+        Ok(())
+    }
     pub fn snapshot(&self) -> PianoSnapshot {
         PianoSnapshot {
             duration_ticks: self.duration,

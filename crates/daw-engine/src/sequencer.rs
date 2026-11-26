@@ -129,6 +129,16 @@ impl Sequencer {
         self.last_boundary = None;
         self.last_event = None;
     }
+    pub fn seek_ticks(&mut self, phase: u128, due_from: u128) {
+        // Tick phase uses rate*60*2^48; step units use rate*15*2^48, 24 ticks/step.
+        let units = phase / 96;
+        self.whole_steps = (units / self.denominator) as u64;
+        self.fraction = units % self.denominator;
+        self.next_boundary = (due_from / 96).div_ceil(self.denominator) as u64;
+        self.musical_frames = 0;
+        self.last_boundary = None;
+        self.last_event = None;
+    }
 
     pub(super) fn increment(tempo: Tempo) -> u128 {
         // Power-of-two scaling is exact, including non-decimal/dyadic inputs.

@@ -1,0 +1,4395 @@
+{
+  "recorded_utc": "2026-11-26T08:01:34.057Z",
+  "runtime": "Actual bundled Windows debug Tauri/WebView2",
+  "executable_sha256": "579f544e27aaf43959b3e81c15034ec30f2e77992f9ad66a0711b64ff9540b4f",
+  "scope": "Actual loop marker editing, v5 migration/v6 relocation/reopen, one-pass export byte identity, explicit WASAPI48k stereo native stopped seek, exact rejection, three loops, pause freeze, tempo/resume, Stop/reset and close. No RT instrumented hardware timing/listening inferred.",
+  "case_root": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416",
+  "reopened": {
+    "loopSettings": {
+      "enabled": true,
+      "startTick": 96,
+      "endTick": 384
+    },
+    "automation": {
+      "enabled": true,
+      "lanes": [
+        [
+          {
+            "tick": 0,
+            "value": 1,
+            "curve": "linear"
+          },
+          {
+            "tick": 288,
+            "value": 0.25,
+            "curve": "hold"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "tick": 768,
+            "value": 0.5,
+            "curve": "linear"
+          }
+        ],
+        [
+          {
+            "tick": 0,
+            "value": -1,
+            "curve": "linear"
+          },
+          {
+            "tick": 768,
+            "value": 1,
+            "curve": "linear"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "tick": 0,
+            "value": 0.75,
+            "curve": "linear"
+          },
+          {
+            "tick": 768,
+            "value": 0.1,
+            "curve": "linear"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "pianoRoll": {
+      "bars": 2,
+      "rows": [
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 48,
+            "length": 144
+          },
+          {
+            "pitch": 64,
+            "velocity": 100,
+            "start": 96,
+            "length": 96
+          },
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 96
+          },
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 288,
+            "length": 96
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 0,
+            "length": 768
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 576
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 384,
+            "length": 384
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416\\moved\\navigation-v6.json",
+    "dirty": false,
+    "summary": {
+      "id": "1",
+      "title": "Piano portable",
+      "tempo": 127.25
+    },
+    "pattern": {
+      "steps": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "slots": [0, 1, 2, 3]
+    },
+    "mixer": {
+      "channels": [
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        }
+      ],
+      "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "assets": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "launcher": {
+      "mode": "pianoRoll",
+      "quantization": "bar",
+      "initialScene": 0,
+      "clips": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "scenes": [
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ]
+      ]
+    },
+    "arrangement": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "devices": [
+    {
+      "id": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "isDefault": true,
+      "configs": [
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "f64"
+        }
+      ]
+    }
+  ],
+  "fresh": {
+    "sequence": "1",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 0,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "0",
+        "boundaryGain": 1,
+        "lastSeek": null
+      },
+      "automation": {
+        "wholeTicks": 0,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [1, 0.75, null, null],
+        "pan": [-1, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "0",
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "0",
+        "completed": false,
+        "activeVoices": 0,
+        "attempted": "0",
+        "started": "0",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "stopped",
+      "deviceFrames": "0",
+      "transportFrames": "0",
+      "requestedTransport": "stopped",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 0,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "0",
+    "lastAppliedCommand": null,
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "0",
+        "frames": "0",
+        "channels": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "seeked": {
+    "settings": {
+      "enabled": true,
+      "startTick": 96,
+      "endTick": 384
+    },
+    "durationTicks": 768,
+    "wholeTicks": 192,
+    "phaseNumerator": "0",
+    "phaseDenominator": "810647932926689280000",
+    "wraps": "0",
+    "boundaryGain": 0,
+    "lastSeek": {
+      "commandId": "1",
+      "tick": 192,
+      "error": null
+    }
+  },
+  "looping": {
+    "sequence": "272",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 103,
+        "phaseNumerator": "580423919975509524480",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "3",
+        "boundaryGain": 1,
+        "lastSeek": {
+          "commandId": "1",
+          "tick": 192,
+          "error": null
+        }
+      },
+      "automation": {
+        "wholeTicks": 103,
+        "phaseNumerator": "580423919975509524480",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [0.7299172960069444, 0.6622231212022569, null, null],
+        "pan": [-0.7299172960069444, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "103",
+        "phaseNumerator": "580423919975509524480",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "1819",
+        "completed": false,
+        "activeVoices": 1,
+        "attempted": "12",
+        "started": "12",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "playing",
+      "deviceFrames": "189216",
+      "transportFrames": "182880",
+      "requestedTransport": "playing",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 1,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "393",
+    "lastAppliedCommand": "2",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "393",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0.03617714,
+            "right": 0.009692913
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0.03617714,
+          "right": 0.009692913
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "rejection": {
+    "commandId": "3",
+    "tick": 0,
+    "error": "transportBusy"
+  },
+  "paused": {
+    "sequence": "277",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 105,
+        "phaseNumerator": "609607245560870338560",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "3",
+        "boundaryGain": 1,
+        "lastSeek": {
+          "commandId": "3",
+          "tick": 0,
+          "error": "transportBusy"
+        }
+      },
+      "automation": {
+        "wholeTicks": 105,
+        "phaseNumerator": "609607245560870338560",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [0.7246041666666667, 0.6604963541666666, null, null],
+        "pan": [-0.7246041666666667, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "105",
+        "phaseNumerator": "609607245560870338560",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "2299",
+        "completed": false,
+        "activeVoices": 1,
+        "attempted": "12",
+        "started": "12",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "paused",
+      "deviceFrames": "193056",
+      "transportFrames": "183600",
+      "requestedTransport": "paused",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 0,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "401",
+    "lastAppliedCommand": "4",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "401",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "movedCursor": {
+    "sequence": "294",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 48,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "3",
+        "boundaryGain": 0,
+        "lastSeek": {
+          "commandId": "5",
+          "tick": 48,
+          "error": null
+        }
+      },
+      "automation": {
+        "wholeTicks": 48,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [0.875, 0.709375, null, null],
+        "pan": [-0.875, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "48",
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "0",
+        "completed": false,
+        "activeVoices": 0,
+        "attempted": "12",
+        "started": "12",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "paused",
+      "deviceFrames": "206496",
+      "transportFrames": "183600",
+      "requestedTransport": "paused",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 0,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "429",
+    "lastAppliedCommand": "5",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "429",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "resumed": {
+    "sequence": "448",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 99,
+        "phaseNumerator": "175099953512164884480",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "4",
+        "boundaryGain": 1,
+        "lastSeek": {
+          "commandId": "5",
+          "tick": 48,
+          "error": null
+        }
+      },
+      "automation": {
+        "wholeTicks": 99,
+        "phaseNumerator": "175099953512164884480",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [0.7416332899305556, 0.6660308192274306, null, null],
+        "pan": [-0.7416332899305556, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "99",
+        "phaseNumerator": "175099953512164884480",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "1010",
+        "completed": false,
+        "activeVoices": 1,
+        "attempted": "18",
+        "started": "18",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 95.5,
+      "transport": "playing",
+      "deviceFrames": "317856",
+      "transportFrames": "290160",
+      "requestedTransport": "playing",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 1,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "661",
+    "lastAppliedCommand": "7",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "661",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0.03668642,
+            "right": 0.0094246175
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0.03668642,
+          "right": 0.0094246175
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "captured": {
+    "sequence": "456",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 48,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "4",
+        "boundaryGain": 0,
+        "lastSeek": {
+          "commandId": "10",
+          "tick": 48,
+          "error": null
+        }
+      },
+      "automation": {
+        "wholeTicks": 48,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [0.875, 0.709375, null, null],
+        "pan": [-0.875, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "48",
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "0",
+        "completed": false,
+        "activeVoices": 0,
+        "attempted": "18",
+        "started": "18",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "paused",
+      "deviceFrames": "322656",
+      "transportFrames": "290880",
+      "requestedTransport": "paused",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 0,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "671",
+    "lastAppliedCommand": "10",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "671",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "stopped": {
+    "sequence": "483",
+    "state": "ready",
+    "backend": "native",
+    "output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "engine": {
+      "navigation": {
+        "settings": {
+          "enabled": true,
+          "startTick": 96,
+          "endTick": 384
+        },
+        "durationTicks": 768,
+        "wholeTicks": 0,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "wraps": "0",
+        "boundaryGain": 1,
+        "lastSeek": {
+          "commandId": "10",
+          "tick": 48,
+          "error": null
+        }
+      },
+      "automation": {
+        "wholeTicks": 0,
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "endTick": 768,
+        "completed": false,
+        "volume": [1, 0.75, null, null],
+        "pan": [-1, null, null, null]
+      },
+      "pianoRoll": {
+        "durationTicks": 768,
+        "wholeTicks": "0",
+        "phaseNumerator": "0",
+        "phaseDenominator": "810647932926689280000",
+        "musicalFrames": "0",
+        "completed": false,
+        "activeVoices": 0,
+        "attempted": "18",
+        "started": "18",
+        "poolFull": "0"
+      },
+      "sampleRate": 48000,
+      "channels": 2,
+      "tempo": 127.25,
+      "transport": "stopped",
+      "deviceFrames": "340896",
+      "transportFrames": "0",
+      "requestedTransport": "stopped",
+      "sineFrequencyHz": null,
+      "sineAmplitude": null,
+      "gain": 0,
+      "targetGain": 1,
+      "rampRemainingFrames": 0
+    },
+    "callbacks": "709",
+    "lastAppliedCommand": "11",
+    "error": null,
+    "sampler": {
+      "occupiedSlots": 0,
+      "activeVoices": 0,
+      "started": "0",
+      "rejected": "0",
+      "lastTrigger": null
+    },
+    "mixer": {
+      "settings": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "channels": [
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        },
+        {
+          "effectiveGain": 1,
+          "left": 1,
+          "right": 1,
+          "gainRemainingFrames": 0,
+          "panRemainingFrames": 0
+        }
+      ],
+      "voiceChannels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meters": {
+        "sequence": "709",
+        "frames": "480",
+        "channels": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "master": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    "sequencer": null,
+    "launcher": null,
+    "arrangement": null
+  },
+  "output": {
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416\\navigation-ui.wav",
+    "sha256": "db36fc9f08b15feef8e7d9927bb33b9f1ee8a1cd205b54e18ce33d76365d11c9",
+    "code": 65534,
+    "channels": 2,
+    "rate": 48000,
+    "bits": 32,
+    "frames": 181301,
+    "peak": 0.11662468314170837
+  },
+  "exports": [
+    {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416\\navigation-127.wav",
+      "block": 127,
+      "report": {
+        "musicalFrames": "181061",
+        "tailFrames": "240",
+        "totalFrames": "181301",
+        "counters": {
+          "boundaries": "0",
+          "attempted": "7",
+          "started": "7",
+          "missingAsset": "0",
+          "poolFull": "0"
+        }
+      }
+    },
+    {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416\\navigation-4096.wav",
+      "block": 4096,
+      "report": {
+        "musicalFrames": "181061",
+        "tailFrames": "240",
+        "totalFrames": "181301",
+        "counters": {
+          "boundaries": "0",
+          "attempted": "7",
+          "started": "7",
+          "missingAsset": "0",
+          "poolFull": "0"
+        }
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/screenshots/stage17-navigation-1000.png",
+      "sha256": "55b6615f12e2693fd9003afb90b8d66a8ee37f9b08fa7089eb28e390ee77ec8d",
+      "layout": {
+        "width": 1000,
+        "pageWidth": 985,
+        "top": 6937,
+        "height": 663
+      },
+      "visible": {
+        "top": 8.671875,
+        "bottom": 655.234375,
+        "height": 663
+      }
+    },
+    {
+      "path": "docs/screenshots/stage17-navigation-360.png",
+      "sha256": "1e142480577f5a925f72cc48f9f7fc536b69f9206cf661df428e1ca3acdd23c6",
+      "layout": {
+        "width": 360,
+        "pageWidth": 345,
+        "top": 10348,
+        "height": 947
+      },
+      "visible": {
+        "top": 8.546875,
+        "bottom": 939.078125,
+        "height": 947
+      }
+    }
+  ],
+  "finalDoc": {
+    "loopSettings": {
+      "enabled": true,
+      "startTick": 96,
+      "endTick": 384
+    },
+    "automation": {
+      "enabled": true,
+      "lanes": [
+        [
+          {
+            "tick": 0,
+            "value": 1,
+            "curve": "linear"
+          },
+          {
+            "tick": 288,
+            "value": 0.25,
+            "curve": "hold"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "tick": 768,
+            "value": 0.5,
+            "curve": "linear"
+          }
+        ],
+        [
+          {
+            "tick": 0,
+            "value": -1,
+            "curve": "linear"
+          },
+          {
+            "tick": 768,
+            "value": 1,
+            "curve": "linear"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "tick": 0,
+            "value": 0.75,
+            "curve": "linear"
+          },
+          {
+            "tick": 768,
+            "value": 0.1,
+            "curve": "linear"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "pianoRoll": {
+      "bars": 2,
+      "rows": [
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 48,
+            "length": 144
+          },
+          {
+            "pitch": 64,
+            "velocity": 100,
+            "start": 96,
+            "length": 96
+          },
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 96
+          },
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 288,
+            "length": 96
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 0,
+            "length": 768
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 576
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 384,
+            "length": 384
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage17\\desktop-case-1795680085416\\moved\\navigation-v6.json",
+    "dirty": false,
+    "summary": {
+      "id": "1",
+      "title": "Piano portable",
+      "tempo": 127.25
+    },
+    "pattern": {
+      "steps": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "slots": [0, 1, 2, 3]
+    },
+    "mixer": {
+      "channels": [
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        }
+      ],
+      "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "assets": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "launcher": {
+      "mode": "pianoRoll",
+      "quantization": "bar",
+      "initialScene": 0,
+      "clips": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "scenes": [
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ]
+      ]
+    },
+    "arrangement": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "errors": []
+}

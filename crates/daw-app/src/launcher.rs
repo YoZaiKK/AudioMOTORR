@@ -175,7 +175,10 @@ impl Application {
 
     pub fn project_set_playback_mode(&mut self, mode: PlaybackMode) -> Result<LauncherSettings> {
         closed(&self.get_engine_snapshot()?)?;
-        self.project.set_playback_mode(mode);
+        let mut next = self.project.clone();
+        next.set_playback_mode(mode);
+        Self::validate_project_navigation(&next)?;
+        self.project = next;
         Ok(self.get_launcher_settings())
     }
 

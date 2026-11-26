@@ -3,6 +3,7 @@ mod automation_dto;
 pub mod commands;
 pub mod dto;
 mod launcher_dto;
+mod navigation_dto;
 mod piano_dto;
 mod project_dto;
 pub mod state;
@@ -17,6 +18,8 @@ pub fn configure<R: tauri::Runtime>(
     builder
         .manage(state)
         .invoke_handler(tauri::generate_handler![
+            commands::navigation_edit,
+            commands::transport_seek,
             commands::get_app_info,
             commands::automation_edit,
             commands::piano_edit,

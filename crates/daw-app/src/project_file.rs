@@ -23,7 +23,7 @@ pub use crate::project_automation_document::{
 pub use crate::project_piano_document::{PianoDocument, PianoNoteDocument};
 pub type ProjectResult<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 pub const MAX_PROJECT_BYTES: usize = 1024 * 1024;
-pub const PROJECT_VERSION: u32 = 5;
+pub const PROJECT_VERSION: u32 = 6;
 static NEXT_FILE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -283,7 +283,78 @@ impl Version4ProjectDocument {
 }
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(deny_unknown_fields)]
+struct Version5ProjectDocument {
+    pub format: String,
+    pub version: u32,
+    pub id: String,
+    pub title: String,
+    pub bpm: f64,
+    pub pattern: PatternDocument,
+    pub mixer: MixerDocument,
+    pub assets: [Option<String>; 16],
+    pub playback_mode: PlaybackModeDocument,
+    pub quantization: QuantizationDocument,
+    pub initial_scene: u8,
+    pub launcher: LauncherDocument,
+    pub arrangement: ArrangementDocument,
+    pub piano_roll: PianoDocument,
+    pub automation: AutomationDocument,
+}
+impl Version5ProjectDocument {
+    pub fn into_project(self) -> ProjectResult<Project> {
+        if self.version != 5 || self.format != "audiomotorr-project" {
+            return Err("Expected audiomotorr-project v5".into());
+        }
+        let mode = self.playback_mode;
+        let mut project = Version2ProjectDocument {
+            format: self.format,
+            version: 2,
+            id: self.id,
+            title: self.title,
+            bpm: self.bpm,
+            pattern: self.pattern,
+            mixer: self.mixer,
+            assets: self.assets,
+            playback_mode: PlaybackModeDocument::Pattern,
+            quantization: self.quantization,
+            initial_scene: self.initial_scene,
+            launcher: self.launcher,
+        }
+        .into_project()?;
+        project.set_arrangement(self.arrangement.into_arrangement(project.launcher())?)?;
+        project.set_piano_roll(self.piano_roll.into_piano()?);
+        project.set_automation(self.automation.into_automation()?);
+        project.set_playback_mode(mode.into());
+        Ok(project)
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct LoopDocument {
+    pub enabled: bool,
+    pub start_tick: u32,
+    pub end_tick: u32,
+}
+impl LoopDocument {
+    pub fn from_settings(s: daw_domain::LoopSettings) -> Self {
+        Self {
+            enabled: s.enabled(),
+            start_tick: s.start(),
+            end_tick: s.end(),
+        }
+    }
+    pub fn into_settings(self) -> ProjectResult<daw_domain::LoopSettings> {
+        Ok(daw_domain::LoopSettings::new(
+            self.enabled,
+            self.start_tick,
+            self.end_tick,
+        )?)
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct ProjectDocument {
+    pub loop_settings: LoopDocument,
     pub format: String,
     pub version: u32,
     pub id: String,
@@ -319,12 +390,14 @@ impl ProjectDocument {
             arrangement: ArrangementDocument::from_arrangement(project.arrangement()),
             piano_roll: PianoDocument::from_piano(project.piano_roll()),
             automation: AutomationDocument::from_automation(project.automation()),
+            loop_settings: LoopDocument::from_settings(project.loop_settings()),
         }
     }
     pub fn into_project(self) -> ProjectResult<Project> {
         if self.version != PROJECT_VERSION || self.format != "audiomotorr-project" {
-            return Err("Expected audiomotorr-project v5".into());
+            return Err("Expected audiomotorr-project v6".into());
         }
+        let settings = self.loop_settings.into_settings()?;
         let mode = self.playback_mode;
         let mut project = Version2ProjectDocument {
             format: self.format,
@@ -345,41 +418,43 @@ impl ProjectDocument {
         project.set_piano_roll(self.piano_roll.into_piano()?);
         project.set_automation(self.automation.into_automation()?);
         project.set_playback_mode(mode.into());
+        project.set_loop_settings(settings);
+        project.validate_navigation()?;
         Ok(project)
     }
 }
 
+// Keep large schema temporaries out of the dispatch frame. Debug Windows CLI
+// uses the default main-thread stack; accumulating all six layouts there can overflow it.
+#[inline(never)]
+fn decode_typed<T: serde::de::DeserializeOwned>(
+    bytes: &[u8],
+    convert: fn(T) -> ProjectResult<Project>,
+) -> ProjectResult<Project> {
+    convert(serde_json::from_slice(bytes)?)
+}
 fn decode_versioned(bytes: &[u8]) -> ProjectResult<(Project, u32)> {
     if bytes.len() > MAX_PROJECT_BYTES {
         return Err("Project exceeds 1 MiB".into());
     }
     let value: serde_json::Value = serde_json::from_slice(bytes)?;
-    // Parse again into strict typed structs, preserving duplicate-field rejection
-    // and exact float_roundtrip parsing rather than converting through Value.
-    match value.get("version").and_then(serde_json::Value::as_u64) {
-        Some(1) => Ok((
-            serde_json::from_slice::<LegacyProjectDocument>(bytes)?.into_project()?,
-            1,
-        )),
-        Some(2) => Ok((
-            serde_json::from_slice::<Version2ProjectDocument>(bytes)?.into_project()?,
-            2,
-        )),
-        Some(3) => Ok((
-            serde_json::from_slice::<Version3ProjectDocument>(bytes)?.into_project()?,
-            3,
-        )),
-        Some(4) => Ok((
-            serde_json::from_slice::<Version4ProjectDocument>(bytes)?.into_project()?,
-            4,
-        )),
-        Some(5) => Ok((
-            serde_json::from_slice::<ProjectDocument>(bytes)?.into_project()?,
-            5,
-        )),
-        _ => Err("Unsupported project version; expected v1 through v5".into()),
-    }
+    let version = value
+        .get("version")
+        .and_then(serde_json::Value::as_u64)
+        .ok_or("Missing project version")?;
+    // A strict typed second pass preserves duplicate-field rejection and float round trips.
+    let decode: fn(&[u8]) -> ProjectResult<Project> = match version {
+        1 => |b| decode_typed(b, LegacyProjectDocument::into_project),
+        2 => |b| decode_typed(b, Version2ProjectDocument::into_project),
+        3 => |b| decode_typed(b, Version3ProjectDocument::into_project),
+        4 => |b| decode_typed(b, Version4ProjectDocument::into_project),
+        5 => |b| decode_typed(b, Version5ProjectDocument::into_project),
+        6 => |b| decode_typed(b, ProjectDocument::into_project),
+        _ => return Err("Unsupported project version; expected v1 through v6".into()),
+    };
+    Ok((decode(bytes)?, version as u32))
 }
+
 pub fn decode_project(bytes: &[u8]) -> ProjectResult<Project> {
     Ok(decode_versioned(bytes)?.0)
 }
@@ -466,6 +541,7 @@ pub fn save_project(
     destination: &Path,
     overwrite: bool,
 ) -> ProjectResult<(Project, PathBuf)> {
+    project.validate_navigation()?;
     project.arrangement().resolve(project.launcher())?;
     let name = destination
         .file_name()

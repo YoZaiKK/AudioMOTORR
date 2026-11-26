@@ -111,6 +111,30 @@ impl ArrangementPlayer {
         self.completed = false;
         self.last_event = None;
     }
+    pub fn seek(&mut self, phase: u128, due_from: u128) {
+        self.clock.seek_ticks(phase, due_from);
+        self.cursors.fill(0);
+        self.active.fill(None);
+        self.last_event = None;
+        self.completed = self.clock.snapshot().loop_index * 16 + self.clock.snapshot().step as u64
+            >= self.duration;
+    }
+    pub fn validate_loop(&self, frames: u64) -> Result<(), RenderError> {
+        let boundaries = frames.checked_mul(21).ok_or(RenderError::CounterOverflow)?;
+        let notes = boundaries
+            .checked_mul(4)
+            .ok_or(RenderError::CounterOverflow)?;
+        let c = self.clock.snapshot().counters;
+        c.boundaries
+            .checked_add(boundaries)
+            .ok_or(RenderError::CounterOverflow)?;
+        for count in [c.attempted, c.started, c.missing_asset, c.pool_full] {
+            count
+                .checked_add(notes)
+                .ok_or(RenderError::CounterOverflow)?;
+        }
+        Ok(())
+    }
 
     fn frames_until_end(&self, tempo: Tempo) -> u64 {
         let position = self.snapshot();

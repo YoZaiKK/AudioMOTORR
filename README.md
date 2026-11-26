@@ -16,7 +16,8 @@ independent piano roll with a polyphonic sine instrument and channel automation.
 | Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                        |
 | Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                                          |
 | Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                                  |
-| Projects         | Portable JSON v5 with automation/piano/arrangement/clip/scene documents, relative assets and explicit v1–v4 migration. Opening does not start playback.                  |
+| Navigation       | Piano/arrangement song cursor, settled stopped/paused seeks, exact audition loops with fades and aligned automation. Full-song exports remain one pass.                  |
+| Projects         | Portable JSON v6 with loops/automation/piano/arrangement/clips/scenes, relative assets and explicit v1–v5 migration. Opening does not start playback.                    |
 | Export           | Float32 WAV of pattern, initial scene, full arrangement or piano song, cut/finish tails and exclusive destinations; CLI scene override remains available.                |
 | Diagnostics      | Release-only benchmarks/native verifiers through piano and channel automation; explicit output selection, independent PCM/curve references and processing-memory checks. |
 
@@ -30,6 +31,12 @@ full-song WAV export; see the [contract](docs/arrangement-contract.md) and
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
+
+Actual navigation editor: loop markers saved/reopened in v6, observed paused cursor, native seek/loop/tempo/Stop checks and single-pass export.
+
+![Song navigation with loop markers and observed position](docs/screenshots/stage17-navigation-1000.png)
+
+[Narrow navigation viewport](docs/screenshots/stage17-navigation-360.png) · [Capture evidence](docs/screenshots/stage17-navigation.json) · [Portable v6 loop example](docs/examples/navigation-loop.json)
 
 Actual automation editor: volume/pan curves, v4 migration, v5 save/relocation/
 reopen and byte-identical 256/127/4096 exports. Disabled curves recover the
@@ -75,6 +82,8 @@ The [piano-roll walkthrough](howToRunThis/14-piano-roll.md) explains the built-i
 sine instrument, independent song mode and note editing.
 
 ## Current status
+
+**Stages 17.1–17.4 implemented and verified locally:** bounded navigation model, exact loop/seek engine, v6 migration/persistence and observed desktop controls. 92 frontend tests, full check and release/memory contracts passed; actual bundled WebView2/native piano navigation and unchanged one-pass exports verified. [Report](progress/etapas-17.1-17.4.md) · [Walkthrough](howToRunThis/16-navegacion-y-bucles.md).
 
 **Stage 16.4 is verified locally:** dedicated enabled-automation diagnostics, 72 offline cases and 18 physical Realtek/WASAPI sessions passed with zero processing allocations/frees and deadline misses. Actual GUI/export and extracted-package acceptance passed. Release contracts are added to both CI jobs; hosted results and explicit listening remain pending. [Report](progress/etapa-16.4-automatizacion.md) · [Protocol](docs/automation-diagnostics.md).
 
@@ -214,7 +223,7 @@ README/technical documents are in English; progress and practical guides are in 
 
 ## Next steps
 
-**Stage 16.4 local verification and delivery are implemented.** Remaining acceptance is explicit listening and CI for the exact published revision. The next product milestone after automation has not yet been agreed; see the [execution plan](progress/plan-siguientes-pasos.md).
+**17.5.a–d:** dedicated navigation diagnostics, instrumented physical matrix/listening, updated extracted preview and exact-revision delivery/CI. See the [four-step plan](progress/plan-etapa-17.md). Older listening/CI items remain separate.
 The preceding four deliveries **14.3.b–14.4** are implemented and verified locally, from
 saved arrangements to desktop editing, integrated acceptance and diagnostics.
 Formal closure retains listening confirmation and CI of the published revision.

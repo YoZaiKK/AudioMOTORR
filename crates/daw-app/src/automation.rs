@@ -18,6 +18,9 @@ impl Application {
         Ok(())
     }
     pub(crate) fn project_audio_handle(&self) -> daw_audio::AudioHandle {
-        self.audio.handle().with_automation(self.get_automation())
+        self.audio
+            .handle()
+            .with_automation(self.get_automation())
+            .with_loop_settings(self.get_loop_settings())
     }
 }

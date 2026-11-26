@@ -1,4 +1,5 @@
 import { AutomationPanel } from "../features/audio/AutomationPanel";
+import { NavigationPanel } from "../features/audio/NavigationPanel";
 import { PianoPanel } from "../features/audio/PianoPanel";
 import { AudioPanel } from "../features/audio/AudioPanel";
 import { useDawSession } from "../features/audio/useDawSession";
@@ -70,6 +71,10 @@ export function App() {
         session={session}
       />
       <ProjectPanel key={session.documentVersion} session={session} />
+      <NavigationPanel
+        key={`navigation-${session.documentVersion}`}
+        session={session}
+      />
       <TransportBar session={session} />
       <AudioPanel session={session} />
       <SamplerPanel session={session} />

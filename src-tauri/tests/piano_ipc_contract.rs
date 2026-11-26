@@ -67,7 +67,7 @@ fn piano_ipc_edit_save_relocate_session_observation_and_independent_export() {
     )
     .unwrap();
     let disk: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-    assert_eq!(disk["version"], 5);
+    assert_eq!(disk["version"], 6);
     let moved = files.write("moved song.json", &std::fs::read(path).unwrap());
     invoke("open_project", json!({"path":moved})).unwrap();
     let config = daw_app::EngineConfig::new(8000, 2).unwrap();

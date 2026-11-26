@@ -7,6 +7,7 @@ use ts_rs::TS;
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ProjectDocumentDto {
+    pub loop_settings: super::dto::LoopSettingsDto,
     pub automation: super::dto::AutomationDocumentDto,
     pub piano_roll: super::dto::PianoDocumentDto,
     pub path: Option<String>,
@@ -32,6 +33,7 @@ impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
         }
         .into();
         Self {
+            loop_settings: doc.loop_settings.into(),
             automation: doc.automation.into(),
             piano_roll: doc.piano_roll.into(),
             path: value.path.map(|p| {

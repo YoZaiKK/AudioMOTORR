@@ -24,6 +24,7 @@ pub(crate) struct Command {
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum RealtimeCommand {
+    Seek(u32),
     ClipLaunch(ClipLaunchRequest),
     Engine(EngineCommand),
     Trigger {
@@ -139,6 +140,7 @@ impl Realtime {
                 break;
             };
             match command.command {
+                RealtimeCommand::Seek(tick) => self.engine.apply_seek(command.id, tick),
                 RealtimeCommand::ClipLaunch(request) => {
                     let result = self.engine.request_clip_launch(request);
                     if matches!(

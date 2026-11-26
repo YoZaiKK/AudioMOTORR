@@ -29,6 +29,7 @@ fn v3_migration_preserves_nonempty_arrangement_graph_and_mode() {
     legacy["version"] = 3.into();
     legacy.as_object_mut().unwrap().remove("piano_roll");
     legacy.as_object_mut().unwrap().remove("automation");
+    legacy.as_object_mut().unwrap().remove("loop_settings");
     let migrated = decode_project(&serde_json::to_vec(&legacy).unwrap()).unwrap();
     assert_eq!(migrated, project);
     assert_eq!(migrated.piano_roll(), &PianoRoll::default());
@@ -49,7 +50,7 @@ fn strict_v4_roundtrip_v1_v2_v3_migration_and_failed_open_preserve_state() {
     let path = files.0.join("song.json");
     app.save_project(&path, false).unwrap();
     let (project, _, version) = read_project_with_version(&path).unwrap();
-    assert_eq!(version, 5);
+    assert_eq!(version, 6);
     assert_eq!(project.piano_roll(), &piano);
     assert!(!app.project_status().dirty);
     let encoded = serde_json::to_vec(&ProjectDocument::from_project(&project)).unwrap();
@@ -61,6 +62,7 @@ fn strict_v4_roundtrip_v1_v2_v3_migration_and_failed_open_preserve_state() {
         let object = legacy.as_object_mut().unwrap();
         object.remove("piano_roll");
         object.remove("automation");
+        object.remove("loop_settings");
         if version < 3 {
             object.remove("arrangement");
         }

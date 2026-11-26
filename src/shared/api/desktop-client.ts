@@ -17,6 +17,7 @@ import type {
   BeatExportRequestDto,
   BeatExportDto,
   AutomationEditDto,
+  LoopSettingsDto,
   PianoEditDto,
   ArrangementEditDto,
   LauncherSettingsDto,
@@ -64,6 +65,10 @@ export const desktopClient = {
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),
   document: () => call<ProjectDocumentDto>("get_project_document"),
+  navigationEdit: (request: LoopSettingsDto) =>
+    call<ProjectDocumentDto>("navigation_edit", { request }),
+  seek: (tick: number) =>
+    call<CommandAcceptedDto>("transport_seek", { request: { tick } }),
   automationEdit: (request: AutomationEditDto) =>
     call<ProjectDocumentDto>("automation_edit", { request }),
   pianoEdit: (request: PianoEditDto) =>

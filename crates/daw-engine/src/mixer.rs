@@ -120,6 +120,7 @@ impl Channel {
 }
 
 pub(super) struct Mixer {
+    navigation_gain: f32,
     automation: Option<Box<crate::automation::AutomationPlayer>>,
     tempo: crate::Tempo,
     advance_automation: bool,
@@ -132,6 +133,7 @@ pub(super) struct Mixer {
 impl Mixer {
     pub fn new(rate: u32, channels: u16, settings: MixerSettings) -> Self {
         Self {
+            navigation_gain: 1.0,
             automation: None,
             tempo: crate::Tempo::default(),
             advance_automation: false,
@@ -160,8 +162,17 @@ impl Mixer {
         )));
     }
     pub fn reset_automation(&mut self) {
+        self.navigation_gain = 1.0;
         if let Some(a) = &mut self.automation {
             a.reset();
+        }
+    }
+    pub fn set_navigation_gain(&mut self, gain: f32) {
+        self.navigation_gain = gain;
+    }
+    pub fn seek_automation(&mut self, phase: u128) {
+        if let Some(a) = &mut self.automation {
+            a.seek(phase);
         }
     }
     pub fn automation_context(&mut self, tempo: crate::Tempo, advance: bool) {
@@ -250,7 +261,7 @@ impl Mixer {
             }
             self.meters.channels[index].observe(&contribution);
         }
-        let gain = master.next() as f32;
+        let gain = master.next() as f32 * self.navigation_gain;
         for sample in frame.iter_mut() {
             *sample *= gain;
         }

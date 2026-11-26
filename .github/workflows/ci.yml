@@ -36,6 +36,8 @@ jobs:
         run: node howToRunThis/run-cli-cases.mjs
       - name: Verify release automation diagnostics and processing memory
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
+      - name: Verify release navigation contracts and processing memory
+        run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
       - name: Verify unchanged lockfiles
         if: always()
         run: git diff --exit-code -- Cargo.lock package-lock.json
@@ -74,6 +76,8 @@ jobs:
         run: npm run check
       - name: Verify release automation diagnostics and processing memory
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
+      - name: Verify release navigation contracts and processing memory
+        run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
       - name: Build desktop debug without installer
         run: npm run desktop:build -- --debug --no-bundle
       - name: Verify unchanged lockfiles and generated types

@@ -552,3 +552,45 @@ summary {
 .automation-enabled input {
   width: auto;
 }
+.navigation-enabled {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+.navigation-enabled input {
+  width: auto;
+}
+.navigation-status {
+  padding: 0.8rem;
+  border: 1px solid #394957;
+  border-radius: 0.5rem;
+  color: #b6e3d9;
+}
+.navigation-actions {
+  display: flex;
+  align-items: end;
+}
+.navigation-panel progress {
+  width: 100%;
+  accent-color: #33b9b7;
+}
+.navigation-panel .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.navigation-panel .form-grid label {
+  display: grid;
+  gap: 0.5rem;
+}
+.navigation-panel .form-grid input {
+  width: 100%;
+  max-width: none;
+}
+@media (max-width: 600px) {
+  .navigation-panel .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

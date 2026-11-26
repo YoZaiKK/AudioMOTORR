@@ -29,6 +29,8 @@ type InitialState = (
 );
 
 enum Operation {
+    Looped(Box<Operation>, daw_engine::LoopSettings),
+    Seek(u32),
     Automated(Box<Operation>, Box<daw_engine::Automation>),
     ManualPianoRoll(
         EngineConfig,
@@ -103,6 +105,7 @@ struct Request {
 /// Cloneable handle for concurrent callers. No callback accesses this channel.
 #[derive(Clone)]
 pub struct AudioHandle {
+    loop_settings: Option<daw_engine::LoopSettings>,
     automation: Option<std::sync::Arc<daw_engine::Automation>>,
     tx: SyncSender<Request>,
 }
@@ -122,6 +125,7 @@ impl AudioService {
             .map_err(|e| AudioError::new(ErrorCode::ServiceClosed, e.to_string()))?;
         Ok(Self {
             handle: AudioHandle {
+                loop_settings: None,
                 tx,
                 automation: None,
             },
@@ -148,6 +152,16 @@ impl Drop for AudioService {
 }
 
 impl AudioHandle {
+    pub fn with_loop_settings(mut self, settings: daw_engine::LoopSettings) -> Self {
+        self.loop_settings = Some(settings);
+        self
+    }
+    pub fn seek(&self, tick: u32) -> Result<CommandAccepted> {
+        match self.request(Operation::Seek(tick))? {
+            Response::Accepted(value) => Ok(value),
+            _ => Err(protocol_error()),
+        }
+    }
     pub fn with_automation(mut self, document: daw_engine::Automation) -> Self {
         self.automation = if document.enabled() && document.has_points() {
             Some(std::sync::Arc::new(document))
@@ -464,6 +478,13 @@ impl AudioHandle {
         self.snapshot_response(Operation::Snapshot)
     }
     fn snapshot_response(&self, operation: Operation) -> Result<ServiceSnapshot> {
+        let finite = matches!(
+            operation,
+            Operation::ManualPianoRoll(..)
+                | Operation::NativePianoRoll(..)
+                | Operation::ManualArrangedSampler(..)
+                | Operation::NativeArrangedSampler(..)
+        );
         let operation = if matches!(
             operation,
             Operation::ManualPianoRoll(..)
@@ -479,6 +500,15 @@ impl AudioHandle {
         ) {
             if let Some(a) = &self.automation {
                 Operation::Automated(Box::new(operation), Box::new(**a))
+            } else {
+                operation
+            }
+        } else {
+            operation
+        };
+        let operation = if finite {
+            if let Some(s) = self.loop_settings {
+                Operation::Looped(Box::new(operation), s)
             } else {
                 operation
             }
@@ -689,29 +719,56 @@ impl Controller {
     }
 
     fn execute(&mut self, operation: Operation) -> Result<Response> {
-        self.execute_with_automation(operation, None)
+        self.execute_with_automation(operation, None, None)
     }
     fn execute_with_automation(
         &mut self,
         operation: Operation,
         automation: Option<daw_engine::Automation>,
+        loop_settings: Option<daw_engine::LoopSettings>,
     ) -> Result<Response> {
         match operation {
+            Operation::Looped(operation, settings) => {
+                self.execute_with_automation(*operation, automation, Some(settings))
+            }
+            Operation::Seek(tick) => {
+                self.require_ready()?;
+                let n = self
+                    .snapshot
+                    .engine
+                    .and_then(|e| e.navigation)
+                    .ok_or_else(|| {
+                        AudioError::new(
+                            ErrorCode::InvalidArgument,
+                            "Initialize a finite song before seeking",
+                        )
+                    })?;
+                if tick > n.duration_ticks {
+                    return Err(AudioError::new(
+                        ErrorCode::InvalidArgument,
+                        "Seek target is outside the song",
+                    ));
+                }
+                self.enqueue(RealtimeCommand::Seek(tick))
+            }
             Operation::Automated(operation, document) => {
-                self.execute_with_automation(*operation, Some(*document))
+                self.execute_with_automation(*operation, Some(*document), loop_settings)
             }
             Operation::ManualPianoRoll(config, tempo, settings, notes) => {
                 self.can_initialize()?;
                 self.manual(
                     Source::PianoRoll(config, settings, notes)
                         .automated(automation)
+                        .looped(loop_settings)
                         .engine(config, tempo)?,
                 )
             }
             Operation::NativePianoRoll(device, config, tempo, settings, notes) => self.native(
                 device,
                 tempo,
-                Source::PianoRoll(config, settings, notes).automated(automation),
+                Source::PianoRoll(config, settings, notes)
+                    .automated(automation)
+                    .looped(loop_settings),
             ),
             Operation::ManualArrangedSampler(bank, tempo, settings, arrangement) => {
                 self.can_initialize()?;
@@ -719,6 +776,7 @@ impl Controller {
                 self.manual(
                     Source::ArrangedSampler(bank, settings, arrangement)
                         .automated(automation)
+                        .looped(loop_settings)
                         .engine(config, tempo)?,
                 )
             }
@@ -726,7 +784,9 @@ impl Controller {
                 .native(
                     device_id,
                     tempo,
-                    Source::ArrangedSampler(bank, settings, arrangement).automated(automation),
+                    Source::ArrangedSampler(bank, settings, arrangement)
+                        .automated(automation)
+                        .looped(loop_settings),
                 ),
             Operation::ManualClipLauncher(bank, tempo, settings) => {
                 self.can_initialize()?;
@@ -1226,6 +1286,7 @@ mod tests {
         })
         .unwrap();
         let handle = AudioHandle {
+            loop_settings: None,
             tx,
             automation: None,
         };

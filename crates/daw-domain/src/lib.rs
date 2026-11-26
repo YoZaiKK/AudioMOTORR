@@ -2,6 +2,9 @@
 
 use std::{fmt, num::NonZeroU64};
 
+mod navigation;
+pub use navigation::{LoopSettings, NavigationError};
+
 mod automation;
 pub use automation::{
     AUTOMATION_LANES, AUTOMATION_MAX_TICKS, AUTOMATION_POINTS, Automation, AutomationError,
@@ -108,6 +111,7 @@ pub enum PlaybackMode {
 /// Documento editable. Su tempo no modifica automáticamente el estado de reproducción.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Project {
+    loop_settings: LoopSettings,
     id: ProjectId,
     title: String,
     tempo: Tempo,
@@ -130,6 +134,7 @@ impl Project {
             return Err(DomainError::EmptyTitle);
         }
         Ok(Self {
+            loop_settings: LoopSettings::default(),
             id,
             title: title.to_owned(),
             tempo,
@@ -148,6 +153,26 @@ impl Project {
 
     pub const fn id(&self) -> ProjectId {
         self.id
+    }
+
+    pub const fn loop_settings(&self) -> LoopSettings {
+        self.loop_settings
+    }
+    pub fn set_loop_settings(&mut self, settings: LoopSettings) {
+        self.loop_settings = settings;
+    }
+    pub fn finite_duration_ticks(&self) -> Option<u32> {
+        match self.playback_mode {
+            PlaybackMode::PianoRoll => Some(self.piano_roll.duration_ticks()),
+            PlaybackMode::Arrangement => Some(self.arrangement.duration_bars() as u32 * 384),
+            _ => None,
+        }
+    }
+    pub fn validate_navigation(&self) -> Result<(), NavigationError> {
+        if let Some(duration) = self.finite_duration_ticks() {
+            self.loop_settings.validate_duration(duration)?;
+        }
+        Ok(())
     }
 
     pub fn title(&self) -> &str {
@@ -260,6 +285,7 @@ impl Project {
 impl Default for Project {
     fn default() -> Self {
         Self {
+            loop_settings: LoopSettings::default(),
             id: ProjectId(NonZeroU64::MIN),
             title: "Proyecto sin título".to_owned(),
             tempo: Tempo::default(),

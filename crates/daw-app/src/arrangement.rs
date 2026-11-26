@@ -100,9 +100,12 @@ impl Application {
                 "Close audio before editing the arrangement",
             ));
         }
-        self.project.set_arrangement(document).map_err(|error| {
+        let mut next = self.project.clone();
+        next.set_arrangement(document).map_err(|error| {
             AudioError::new(crate::ErrorCode::InvalidArgument, error.to_string())
         })?;
+        Self::validate_project_navigation(&next)?;
+        self.project = next;
         Ok(document)
     }
     pub fn get_arrangement_status(&self) -> Result<ArrangementStatus> {
@@ -130,6 +133,9 @@ impl Application {
         let content = document.resolve(self.project.launcher()).map_err(|error| {
             AudioError::new(crate::ErrorCode::InvalidArgument, error.to_string())
         })?;
+        self.get_loop_settings()
+            .validate_duration((content.duration_steps() * 24) as u32)
+            .map_err(|e| AudioError::new(crate::ErrorCode::InvalidArgument, e.to_string()))?;
         let installation = ArrangementInstallation {
             document,
             content,

@@ -1,6 +1,7 @@
 pub use super::arrangement_dto::*;
 pub use super::automation_dto::*;
 pub use super::launcher_dto::*;
+pub use super::navigation_dto::*;
 pub use super::piano_dto::*;
 pub use super::project_dto::*;
 use serde::{Deserialize, Serialize};
@@ -128,6 +129,7 @@ pub enum BackendDto {
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineSnapshotDto {
+    pub navigation: Option<NavigationSnapshotDto>,
     pub automation: Option<AutomationSnapshotDto>,
     pub piano_roll: Option<PianoSnapshotDto>,
     pub sample_rate: u32,
@@ -191,6 +193,7 @@ impl From<daw_app::ServiceSnapshot> for ServiceSnapshotDto {
                 sample_format: o.sample_format,
             }),
             engine: value.engine.map(|e| EngineSnapshotDto {
+                navigation: e.navigation.map(Into::into),
                 automation: e.automation.map(Into::into),
                 piano_roll: e.piano_roll.map(Into::into),
                 sample_rate: e.config.sample_rate(),
@@ -319,6 +322,11 @@ impl From<daw_app::OutputDevice> for OutputDeviceDto {
 pub fn bindings_text() -> String {
     let cfg = ts_rs::Config::new();
     let declarations = [
+        LoopSettingsDto::decl(&cfg),
+        SeekRequestDto::decl(&cfg),
+        NavigationRejectionDto::decl(&cfg),
+        SeekReportDto::decl(&cfg),
+        NavigationSnapshotDto::decl(&cfg),
         CurveDto::decl(&cfg),
         AutomationPointDto::decl(&cfg),
         AutomationDocumentDto::decl(&cfg),

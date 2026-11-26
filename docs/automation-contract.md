@@ -85,3 +85,11 @@ See the [four-delivery report](../progress/etapas-15.5-16.3.md) and
 [local physical/GUI/package acceptance](../progress/etapa-16.4-automatizacion.md)
 are verified in 16.4; formal closure awaits explicit listening and exact-revision
 hosted CI. Piano measurements remain separate.
+
+## Navigation integration — stage 17
+
+Finite piano/arrangement seeks and audition loops reposition automation to the
+same exact rational tick, resetting cursors without processing allocation.
+Pause freezes it; Stop resets to zero. Full-song export ignores live audition
+loops and still evaluates automation over one complete pass. See the
+[navigation contract](navigation-contract.md).

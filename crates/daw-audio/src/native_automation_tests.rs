@@ -1,7 +1,7 @@
 use super::*;
-use crate::realtime::Command;
+use crate::realtime::{Command, RealtimeCommand};
 use daw_domain::{Automation, AutomationPoint, Curve, PianoNote, PianoRoll};
-fn engine(channels: u16) -> AudioEngine {
+fn engine(channels: u16, looped: bool) -> AudioEngine {
     let mut notes = PianoRoll::default();
     notes.set_bars(1).unwrap();
     for row in 0..4 {
@@ -25,29 +25,34 @@ fn engine(channels: u16) -> AudioEngine {
         }
     }
     let config = EngineConfig::new(8000, channels).unwrap();
-    let source =
-        Source::PianoRoll(config, MixerSettings::default(), Box::new(notes)).automated(Some(a));
+    let source = Source::PianoRoll(config, MixerSettings::default(), Box::new(notes))
+        .automated(Some(a))
+        .looped(looped.then(|| daw_engine::LoopSettings::new(true, 0, 24).unwrap()));
     assert_eq!(source.prepared_config(), Some(config));
     source.engine(config, Tempo::new(300.0).unwrap()).unwrap()
 }
 #[test]
-fn automated_piano_callback_chunking_formats_controls_and_telemetry_match() {
+fn automated_looped_piano_callback_chunking_formats_seeks_controls_and_telemetry_match() {
     fn compare<T: SizedSample + FromSample<f32> + PartialEq + std::fmt::Debug>(
         channels: usize,
         chunk: usize,
+        looped: bool,
     ) {
-        let (mut queues, mut actual) = Realtime::new(engine(channels as u16));
-        let (mut reference_queues, mut reference) = Realtime::new(engine(channels as u16));
+        let (mut queues, mut actual) = Realtime::new(engine(channels as u16, looped));
+        let (mut reference_queues, mut reference) = Realtime::new(engine(channels as u16, looped));
         let mut scratch = vec![0.0; chunk * channels];
         let mut output = vec![T::EQUILIBRIUM; 1001 * channels];
         let mut expected = vec![0.0; output.len()];
         for (id, command) in [
-            daw_engine::EngineCommand::Play,
-            daw_engine::EngineCommand::Pause,
-            daw_engine::EngineCommand::Play,
-            daw_engine::EngineCommand::SetTempo(Tempo::new(95.5).unwrap()),
-            daw_engine::EngineCommand::Stop,
-            daw_engine::EngineCommand::Play,
+            daw_engine::EngineCommand::Play.into(),
+            RealtimeCommand::Seek(24),
+            daw_engine::EngineCommand::Pause.into(),
+            RealtimeCommand::Seek(0),
+            daw_engine::EngineCommand::Play.into(),
+            daw_engine::EngineCommand::SetTempo(Tempo::new(95.5).unwrap()).into(),
+            daw_engine::EngineCommand::Stop.into(),
+            RealtimeCommand::Seek(24),
+            daw_engine::EngineCommand::Play.into(),
         ]
         .into_iter()
         .enumerate()
@@ -57,7 +62,7 @@ fn automated_piano_callback_chunking_formats_controls_and_telemetry_match() {
                     .commands
                     .push(Command {
                         id: id as u64 + 1,
-                        command: command.into(),
+                        command,
                     })
                     .unwrap();
             }
@@ -84,17 +89,19 @@ fn automated_piano_callback_chunking_formats_controls_and_telemetry_match() {
             for (a, b) in output.iter().zip(&expected) {
                 assert_eq!(*a, T::from_sample(*b));
             }
-            assert_eq!(
-                queues.snapshots.pop().unwrap().engine,
-                reference_queues.snapshots.pop().unwrap().engine
-            );
+            let actual = queues.snapshots.pop().unwrap();
+            let reference = reference_queues.snapshots.pop().unwrap();
+            assert_eq!(actual.engine, reference.engine);
+            assert_eq!(actual.mixer, reference.mixer);
         }
     }
     for channels in [1, 2] {
         for chunk in [1, 127, 512] {
-            compare::<f32>(channels, chunk);
-            compare::<i16>(channels, chunk);
-            compare::<u16>(channels, chunk);
+            for looped in [false, true] {
+                compare::<f32>(channels, chunk, looped);
+                compare::<i16>(channels, chunk, looped);
+                compare::<u16>(channels, chunk, looped);
+            }
         }
     }
 }

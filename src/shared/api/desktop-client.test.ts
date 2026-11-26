@@ -10,6 +10,17 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: transport.listen }));
 import { desktopClient } from "./desktop-client";
+it("routes loop settings and seek ticks through the typed scoped commands", async () => {
+  const request = { enabled: true, startTick: 96, endTick: 384 };
+  await desktopClient.navigationEdit(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("navigation_edit", {
+    request,
+  });
+  await desktopClient.seek(192);
+  expect(transport.invoke).toHaveBeenLastCalledWith("transport_seek", {
+    request: { tick: 192 },
+  });
+});
 it("sends strict automation point and activation edits through the scoped command", async () => {
   const request = {
     edit: "set" as const,

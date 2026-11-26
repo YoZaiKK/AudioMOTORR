@@ -1,11 +1,16 @@
 # Roadmap after the silence foundation
 
+**Navigation 17.1–17.4 locally verified:** [contract](navigation-contract.md),
+[walkthrough](../howToRunThis/16-navegacion-y-bucles.md) and [report](../progress/etapas-17.1-17.4.md).
+Finite piano/arrangement cursor and audition loops, aligned automation, v6 migrations
+and observed UI commands. Next: [17.5.a–d dedicated diagnostics/physical matrix/delivery](../progress/plan-etapa-17.md).
+
 **Stage 16.4 locally verified:** [dedicated automation diagnostics](automation-diagnostics.md),
 [measurements/acceptance report](../progress/etapa-16.4-automatizacion.md).
 72 offline cases and 18 physical sessions with enabled curves passed; actual
 GUI/exports and extracted package accepted. Release CI gates added for Linux/Windows;
 formal closure awaits explicit listening and hosted CI for the published SHA.
-The next product milestone is not yet defined.
+Navigation 17 follows; its current status is recorded above.
 
 **Current automation increment 16.1–16.3:** [contract](automation-contract.md),
 [editor walkthrough](../howToRunThis/15-automatizacion.md) and

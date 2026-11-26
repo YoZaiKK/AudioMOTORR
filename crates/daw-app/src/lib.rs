@@ -2,7 +2,10 @@
 
 mod arrangement;
 mod automation;
+mod navigation;
 mod piano;
+pub use daw_domain::{LoopSettings, NavigationError};
+pub use daw_engine::{NavigationSnapshot, SeekReport};
 mod project_automation_document;
 mod project_piano_document;
 pub use arrangement::{ArrangementInstallation, ArrangementStatus};

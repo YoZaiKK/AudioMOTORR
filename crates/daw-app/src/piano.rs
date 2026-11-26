@@ -17,7 +17,10 @@ impl Application {
                 "Close audio before editing piano notes",
             ));
         }
-        self.project.set_piano_roll(piano);
+        let mut next = self.project.clone();
+        next.set_piano_roll(piano);
+        Self::validate_project_navigation(&next)?;
+        self.project = next;
         Ok(())
     }
     pub fn initialize_piano_roll(
@@ -27,6 +30,7 @@ impl Application {
     ) -> Result<ServiceSnapshot> {
         self.samples.ensure_idle()?;
         self.require_project_mode(PlaybackMode::PianoRoll)?;
+        Self::validate_project_navigation(&self.project)?;
         self.project_audio_handle().initialize_native_piano_roll(
             device,
             config,
@@ -38,6 +42,7 @@ impl Application {
     pub fn initialize_manual_piano_roll(&self, config: EngineConfig) -> Result<ServiceSnapshot> {
         self.samples.ensure_idle()?;
         self.require_project_mode(PlaybackMode::PianoRoll)?;
+        Self::validate_project_navigation(&self.project)?;
         self.project_audio_handle().initialize_manual_piano_roll(
             config,
             self.project.tempo(),

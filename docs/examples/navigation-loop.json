@@ -1,0 +1,1186 @@
+{
+  "loop_settings": {
+    "enabled": true,
+    "start_tick": 96,
+    "end_tick": 384
+  },
+  "format": "audiomotorr-project",
+  "version": 6,
+  "id": "1",
+  "title": "Piano portable",
+  "bpm": 127.25,
+  "pattern": {
+    "steps": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "slots": [0, 1, 2, 3]
+  },
+  "mixer": {
+    "channels": [
+      {
+        "gain": 1.0,
+        "pan": 0.0,
+        "muted": false
+      },
+      {
+        "gain": 1.0,
+        "pan": 0.0,
+        "muted": false
+      },
+      {
+        "gain": 1.0,
+        "pan": 0.0,
+        "muted": false
+      },
+      {
+        "gain": 1.0,
+        "pan": 0.0,
+        "muted": false
+      }
+    ],
+    "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+  },
+  "assets": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "playback_mode": "pianoRoll",
+  "quantization": "bar",
+  "initial_scene": 0,
+  "launcher": {
+    "clips": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "scenes": [
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ],
+      [
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        },
+        {
+          "action": "keep"
+        }
+      ]
+    ]
+  },
+  "arrangement": {
+    "rows": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "piano_roll": {
+    "bars": 2,
+    "rows": [
+      [
+        {
+          "pitch": 60,
+          "velocity": 100,
+          "start": 48,
+          "length": 144
+        },
+        {
+          "pitch": 64,
+          "velocity": 100,
+          "start": 96,
+          "length": 96
+        },
+        {
+          "pitch": 67,
+          "velocity": 100,
+          "start": 192,
+          "length": 96
+        },
+        {
+          "pitch": 72,
+          "velocity": 100,
+          "start": 288,
+          "length": 96
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "pitch": 60,
+          "velocity": 100,
+          "start": 0,
+          "length": 768
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "pitch": 67,
+          "velocity": 100,
+          "start": 192,
+          "length": 576
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "pitch": 72,
+          "velocity": 100,
+          "start": 384,
+          "length": 384
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "automation": {
+    "enabled": true,
+    "lanes": [
+      [
+        {
+          "tick": 0,
+          "value": 1.0,
+          "curve": "linear"
+        },
+        {
+          "tick": 288,
+          "value": 0.25,
+          "curve": "hold"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "tick": 768,
+          "value": 0.5,
+          "curve": "linear"
+        }
+      ],
+      [
+        {
+          "tick": 0,
+          "value": -1.0,
+          "curve": "linear"
+        },
+        {
+          "tick": 768,
+          "value": 1.0,
+          "curve": "linear"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "tick": 0,
+          "value": 0.75,
+          "curve": "linear"
+        },
+        {
+          "tick": 768,
+          "value": 0.1,
+          "curve": "linear"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}

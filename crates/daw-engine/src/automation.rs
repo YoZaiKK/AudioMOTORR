@@ -44,6 +44,11 @@ impl AutomationPlayer {
         self.cursors = [0; 8];
         self.evaluate();
     }
+    pub fn seek(&mut self, phase: u128) {
+        self.phase = phase.min(u128::from(self.end_tick) * self.denominator);
+        self.cursors = [0; 8];
+        self.evaluate();
+    }
     pub fn evaluate(&mut self) -> [Option<f64>; 8] {
         self.values = std::array::from_fn(|index| {
             let lane = &self.lanes[index];

@@ -1,4 +1,10 @@
-# Plan de ejecución — Automatización 16.4 e historial de entregas
+# Plan de ejecución — Navegación 17.5 e historial de entregas
+
+**17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
+Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
+observados y editor. Check completo, 92 frontend, contratos release/memoria y
+aceptación WebView2/native piano correctos. Siguen [17.5.a–d](plan-etapa-17.md):
+diagnósticos, matriz instrumentada, paquete y entrega/CI; escucha histórica separada.
 
 ## Próxima entrega: 16.4 — Verificación y cierre de automatización
 
@@ -22,8 +28,9 @@ El commit de entrega 16.4 tampoco publica el repositorio ni ejecuta CI remota.
 
 Siguen separados los pendientes de escucha de clips/arreglo/piano y la CI de
 las entregas que aún no se han publicado. Después de 16.4 se definirá el
-siguiente hito de producto; todavía no hay una etapa 17 acordada. Seeking,
-bucles, MIDI externo, grabación y plugins permanecen fuera del alcance actual.
+siguiente hito de producto. Esa decisión se concretó después en navegación
+17.1–17.4, implementada según el reporte nuevo. MIDI externo, grabación y
+plugins siguen fuera del alcance actual.
 
 ## Historial del plan
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiError, desktopClient } from "../../shared/api/desktop-client";
 import { observeTrigger, type TriggerObservation } from "./trigger-observation";
+import { observeSeek, type SeekObservation } from "./navigation-observation";
 import { observeMixer, type MixerObservation } from "./mixer-observation";
 import { observePattern, type PatternObservation } from "./pattern-observation";
 import {
@@ -24,6 +25,7 @@ import type {
   BeatExportDto,
   BeatExportRequestDto,
   AutomationEditDto,
+  LoopSettingsDto,
   PianoEditDto,
   ArrangementEditDto,
   LauncherSettingsDto,
@@ -82,6 +84,9 @@ export function useDawSession() {
   // guard across cancellation/replacement effects until that invoke settles.
   const preparationPolling = useRef(false);
   const [trigger, setTrigger] = useState<TriggerObservation | null>(null);
+  const [seekObservation, setSeekObservation] =
+    useState<SeekObservation | null>(null);
+  const navigationGeneration = useRef(0);
   const current = useRef<ServiceSnapshotDto | null>(null);
   const mixerGeneration = useRef(0);
   // Startup reads can outlive an explicit refresh and a later edit.
@@ -110,6 +115,15 @@ export function useDawSession() {
     )
       return;
     current.current = next;
+    if (next.state !== "ready") {
+      navigationGeneration.current += 1;
+      setSeekObservation(null);
+    } else
+      setSeekObservation((previous) =>
+        previous?.status === "pending"
+          ? observeSeek(next, previous.commandId)
+          : previous,
+      );
     if (next.state !== "ready" || !next.mixer) mixerGeneration.current += 1;
     if (next.state !== "ready" || !next.sequencer)
       patternGeneration.current += 1;
@@ -393,6 +407,28 @@ export function useDawSession() {
     }
   };
   return {
+    seekObservation,
+    seek: (tick: number) =>
+      run(
+        async () => {
+          const generation = navigationGeneration.current;
+          return { receipt: await desktopClient.seek(tick), generation };
+        },
+        (value) =>
+          setSeekObservation(
+            value.generation === navigationGeneration.current
+              ? observeSeek(current.current, value.receipt.commandId)
+              : { commandId: value.receipt.commandId, status: "unknown" },
+          ),
+      ),
+    editNavigation: (request: LoopSettingsDto) =>
+      run(
+        async () => {
+          documentGeneration.current += 1;
+          return desktopClient.navigationEdit(request);
+        },
+        (next) => applyDocument(next, false),
+      ),
     editAutomation: (request: AutomationEditDto) =>
       run(
         () => {

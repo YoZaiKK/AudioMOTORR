@@ -76,7 +76,7 @@ fn automation_ipc_v4_migration_v5_portability_live_gates_and_exports() {
     )
     .unwrap();
     let disk: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-    assert_eq!(disk["version"], 5);
+    assert_eq!(disk["version"], 6);
     let relocated = files.write("moved automation.json", &std::fs::read(&path).unwrap());
     invoke("open_project", json!({"path":relocated})).unwrap();
     state

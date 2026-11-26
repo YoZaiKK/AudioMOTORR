@@ -6,6 +6,10 @@
 
 use std::fmt;
 
+mod navigation;
+use navigation::Navigation;
+pub use navigation::{LoopSettings, NavigationError, NavigationSnapshot, SeekReport};
+
 mod automation;
 pub use automation::AutomationSnapshot;
 pub use daw_domain::Automation;
@@ -140,6 +144,7 @@ pub enum EngineCommand {
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EngineSnapshot {
+    pub navigation: Option<NavigationSnapshot>,
     pub automation: Option<AutomationSnapshot>,
     pub piano_roll: Option<PianoSnapshot>,
     pub config: EngineConfig,
@@ -173,6 +178,7 @@ impl fmt::Display for RenderError {
 impl std::error::Error for RenderError {}
 
 pub struct AudioEngine {
+    navigation: Option<Navigation>,
     piano_roll: Option<Box<PianoPlayer>>,
     state: EngineSnapshot,
     sine: Option<SineOscillator>,
@@ -195,8 +201,10 @@ struct RenderProgress {
 impl AudioEngine {
     pub const fn new(config: EngineConfig, tempo: Tempo) -> Self {
         Self {
+            navigation: None,
             piano_roll: None,
             state: EngineSnapshot {
+                navigation: None,
                 automation: None,
                 piano_roll: None,
                 config,
@@ -333,6 +341,10 @@ impl AudioEngine {
         let rate = bank.config().sample_rate();
         let mut engine = Self::with_mixed_sampler(bank, tempo, settings);
         engine.arrangement = Some(ArrangementPlayer::new(rate, arrangement));
+        engine.navigation = Some(Navigation::new(
+            rate,
+            (engine.arrangement_snapshot().unwrap().duration_steps * 24) as u32,
+        ));
         engine
     }
 
@@ -347,6 +359,10 @@ impl AudioEngine {
             SampleBank::new(config, [const { None }; 16]).map_err(|_| daw_domain::PianoError)?;
         let mut engine = Self::with_mixed_sampler(bank, tempo, settings);
         engine.piano_roll = Some(Box::new(player));
+        engine.navigation = Some(Navigation::new(
+            config.sample_rate(),
+            document.duration_ticks(),
+        ));
         Ok(engine)
     }
     pub fn with_automation(self, document: Automation) -> Result<Self, MixerControlError> {
@@ -501,6 +517,9 @@ impl AudioEngine {
     }
 
     fn reset_sources(&mut self) {
+        if let Some(n) = &mut self.navigation {
+            n.reset();
+        }
         if let Some(mixer) = &mut self.mixer {
             mixer.reset_automation();
         }
@@ -584,18 +603,26 @@ impl AudioEngine {
 
     pub fn snapshot(&self) -> EngineSnapshot {
         let mut state = self.state;
+        self.navigation_state(&mut state);
         state.automation = self.mixer.as_ref().and_then(|m| m.automation_snapshot());
         state.piano_roll = self.piano_roll.as_ref().map(|p| p.snapshot());
         state
     }
 
     fn render_progress(&self, samples: usize) -> Result<RenderProgress, RenderError> {
+        self.render_progress_impl(samples, true)
+    }
+    fn render_progress_impl(
+        &self,
+        samples: usize,
+        window: bool,
+    ) -> Result<RenderProgress, RenderError> {
         let channels = usize::from(self.state.config.channels);
         if !samples.is_multiple_of(channels) {
             return Err(RenderError::UnalignedBuffer);
         }
         let frames = u64::try_from(samples / channels).map_err(|_| RenderError::CounterOverflow)?;
-        if let Some(mixer) = &self.mixer {
+        if window && let Some(mixer) = &self.mixer {
             mixer.validate_render(frames)?;
         }
         let device_frames = self
@@ -646,6 +673,17 @@ impl AudioEngine {
         }
         if let Some(piano) = &self.piano_roll {
             piano.validate(playing_frames)?;
+        }
+        if let Some(n) = &self.navigation {
+            n.validate(if releasing { 0 } else { playing_frames }, self.state.tempo)?;
+            if n.settings.enabled() {
+                if let Some(p) = &self.piano_roll {
+                    p.validate_loop(playing_frames)?;
+                }
+                if let Some(a) = &self.arrangement {
+                    a.validate_loop(playing_frames)?;
+                }
+            }
         }
         Ok(RenderProgress {
             channels,
@@ -807,6 +845,13 @@ impl AudioEngine {
     /// Writes interleaved audio; errors silence output and preserve render state.
     /// No allocation, deallocation, blocking or I/O. Empty output is a no-op.
     pub fn render_interleaved(&mut self, output: &mut [f32]) -> Result<(), RenderError> {
+        if self.navigation.as_ref().is_some_and(|n| n.needs_frames()) {
+            self.render_navigation(output)
+        } else {
+            self.render_core(output, true)
+        }
+    }
+    fn render_core(&mut self, output: &mut [f32], window: bool) -> Result<(), RenderError> {
         output.fill(0.0);
         let RenderProgress {
             channels,
@@ -814,13 +859,15 @@ impl AudioEngine {
             playing_frames,
             mut transport_frames,
             releasing,
-        } = self.render_progress(output.len())?;
+        } = self.render_progress_impl(output.len(), window)?;
         if let Some(mixer) = &mut self.mixer {
             mixer.automation_context(
                 self.state.tempo,
                 self.state.transport == TransportState::Playing && !releasing,
             );
-            mixer.begin_window((output.len() / channels) as u64);
+            if window {
+                mixer.begin_window((output.len() / channels) as u64);
+            }
         }
         // Engine counters/alignment are checked before source advancement. The
         // raw sampler also preflights its own clock before touching voices; its
@@ -873,6 +920,13 @@ impl AudioEngine {
         }
         self.state.device_frames = device_frames;
         self.state.transport_frames = transport_frames;
+        if window
+            && !releasing
+            && self.state.requested_transport == TransportState::Playing
+            && let Some(n) = &mut self.navigation
+        {
+            n.advance(playing_frames, self.state.tempo);
+        }
         self.sync_ramp();
         self.snap_silent_mixer();
         Ok(())

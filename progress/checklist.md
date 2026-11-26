@@ -1,5 +1,11 @@
 # Etapas de implementación
 
+**17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
+Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
+observados y editor. Check completo, 92 frontend, contratos release/memoria y
+aceptación WebView2/native piano correctos. Siguen [17.5.a–d](plan-etapa-17.md):
+diagnósticos, matriz instrumentada, paquete y entrega/CI; escucha histórica separada.
+
 **16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
 72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports
 y ZIP extraído verificados. Gates release agregados a CI Linux/Windows. Cierre formal
@@ -37,6 +43,14 @@ documentación y evidencia incluidos en el commit local solicitado.
 **14.3.b–d y diagnósticos 14.4 implementados:** [proyecto, editor, aceptación y diagnósticos](etapas-14-proyecto-editor-diagnosticos.md).
 Check/build y aceptación WebView2 correctos; 72 casos offline, seis casos nativos y seis reaperturas medidos. Paquete local extraído/verificado; escucha y CI del SHA pendientes, según el [plan](plan-etapa-14.md). La escucha de 13.4.b y el cierre formal
 de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
+
+## Etapa 17 — Posición y bucles
+
+- [x] 17.1: contrato y modelo acotado de loop y destino.
+- [x] 17.2: motor piano/arreglo, fades, overshoot exacto y automatización alineada.
+- [x] 17.3: sesiones, recibos/resultados, v6 y migraciones v1–v5.
+- [x] 17.4: editor/validaciones, aceptación IPC/GUI, release/memoria y capturas.
+- [ ] 17.5.a–d: diagnósticos y matriz instrumentada propios, paquete y entrega/CI.
 
 ## Etapa 16 — Automatización
 

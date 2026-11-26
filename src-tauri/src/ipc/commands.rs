@@ -3,6 +3,28 @@ use std::sync::Arc;
 use tauri::State;
 
 #[tauri::command]
+pub async fn navigation_edit(
+    state: State<'_, Arc<DesktopState>>,
+    request: LoopSettingsDto,
+) -> Result<ProjectDocumentDto, ApiError> {
+    with_app(state, move |app| {
+        app.set_loop_settings(request.try_into()?)?;
+        Ok(app.project_status().into())
+    })
+    .await
+}
+#[tauri::command]
+pub async fn transport_seek(
+    state: State<'_, Arc<DesktopState>>,
+    request: SeekRequestDto,
+) -> Result<CommandAcceptedDto, ApiError> {
+    with_app(state, move |app| {
+        app.transport_seek(request.tick).map(Into::into)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn arrangement_edit(
     state: State<'_, Arc<DesktopState>>,
     request: ArrangementEditDto,

@@ -163,6 +163,7 @@ impl SamplerTelemetry {
 }
 
 pub(crate) enum Source {
+    Looped(Box<Source>, daw_engine::LoopSettings),
     Automated(Box<Source>, Box<daw_engine::Automation>),
     PianoRoll(EngineConfig, MixerSettings, Box<daw_engine::PianoRoll>),
     Signal(Option<f64>),
@@ -173,6 +174,12 @@ pub(crate) enum Source {
     ArrangedSampler(Box<SampleBank>, MixerSettings, Box<ResolvedArrangement>),
 }
 impl Source {
+    pub(crate) fn looped(self, settings: Option<daw_engine::LoopSettings>) -> Self {
+        match settings {
+            Some(s) => Self::Looped(Box::new(self), s),
+            None => self,
+        }
+    }
     pub(crate) fn automated(self, automation: Option<daw_engine::Automation>) -> Self {
         match automation.filter(|a| a.enabled() && a.has_points()) {
             Some(a) => Self::Automated(Box::new(self), Box::new(a)),
@@ -182,7 +189,7 @@ impl Source {
     #[cfg(feature = "native-audio")]
     pub(crate) fn prepared_config(&self) -> Option<EngineConfig> {
         match self {
-            Self::Automated(source, ..) => source.prepared_config(),
+            Self::Automated(source, ..) | Self::Looped(source, ..) => source.prepared_config(),
             Self::Signal(_) => None,
             Self::PianoRoll(config, ..) => Some(*config),
             Self::Sampler(bank)
@@ -195,6 +202,10 @@ impl Source {
 
     pub(crate) fn engine(self, config: EngineConfig, tempo: Tempo) -> Result<AudioEngine> {
         match self {
+            Self::Looped(source, settings) => source
+                .engine(config, tempo)?
+                .with_loop_settings(settings)
+                .map_err(|e| AudioError::new(ErrorCode::InvalidArgument, e.to_string())),
             Self::Automated(source, automation) => source
                 .engine(config, tempo)?
                 .with_automation(*automation)

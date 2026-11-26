@@ -19,6 +19,8 @@ import type {
 } from "../shared/api/generated/api";
 
 const client = vi.hoisted(() => ({
+  navigationEdit: vi.fn(),
+  seek: vi.fn(),
   automationEdit: vi.fn(),
   pianoEdit: vi.fn(),
   initializePiano: vi.fn(),
@@ -89,6 +91,7 @@ const ready: ServiceSnapshotDto = {
   state: "ready",
   backend: "native",
   engine: {
+    navigation: null,
     automation: null,
     pianoRoll: null,
     sampleRate: 48000,
@@ -247,8 +250,105 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
+it("observes a seek applied before its receipt and ignores older out-of-order snapshots", async () => {
+  const doc = documentFixture();
+  doc.launcher.mode = "pianoRoll";
+  client.document.mockResolvedValue(doc);
+  const stopped: ServiceSnapshotDto = {
+    ...ready,
+    engine: {
+      ...ready.engine!,
+      navigation: {
+        settings: doc.loopSettings,
+        durationTicks: 1536,
+        wholeTicks: 0,
+        phaseNumerator: "0",
+        phaseDenominator: "810647932926689280000",
+        wraps: "0",
+        boundaryGain: 1,
+        lastSeek: null,
+      },
+    },
+  };
+  client.snapshot.mockResolvedValue(stopped);
+  let receipt!: (value: { commandId: string }) => void;
+  client.seek.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        receipt = resolve;
+      }),
+  );
+  render(<App />);
+  await connected();
+  fireEvent.change(screen.getByLabelText("Destino de reproducción en pulsos"), {
+    target: { value: "2" },
+  });
+  fireEvent.click(screen.getByText("Mover posición"));
+  await waitFor(() => expect(client.seek).toHaveBeenCalledWith(192));
+  emit({
+    ...stopped,
+    sequence: "3",
+    lastAppliedCommand: "9007199254740993",
+    engine: {
+      ...stopped.engine!,
+      navigation: {
+        ...stopped.engine!.navigation!,
+        wholeTicks: 192,
+        lastSeek: { commandId: "9007199254740993", tick: 192, error: null },
+      },
+    },
+  });
+  emit({ ...empty, sequence: "2" });
+  await act(async () => receipt({ commandId: "9007199254740993" }));
+  expect(screen.getByTestId("navigation-seek-result").textContent).toContain(
+    "Posición aplicada por el motor",
+  );
+  expect(screen.getByTestId("navigation-position").textContent).toContain(
+    "2.000",
+  );
+});
+
+it("does not attribute a delayed seek receipt to a closed session", async () => {
+  const doc = documentFixture();
+  doc.launcher.mode = "pianoRoll";
+  client.document.mockResolvedValue(doc);
+  client.snapshot.mockResolvedValue({
+    ...ready,
+    engine: {
+      ...ready.engine!,
+      navigation: {
+        settings: doc.loopSettings,
+        durationTicks: 1536,
+        wholeTicks: 0,
+        phaseNumerator: "0",
+        phaseDenominator: "810647932926689280000",
+        wraps: "0",
+        boundaryGain: 1,
+        lastSeek: null,
+      },
+    },
+  });
+  let receipt!: (value: { commandId: string }) => void;
+  client.seek.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        receipt = resolve;
+      }),
+  );
+  render(<App />);
+  await connected();
+  fireEvent.click(screen.getByText("Mover posición"));
+  await waitFor(() => expect(client.seek).toHaveBeenCalled());
+  emit({ ...empty, sequence: "3" });
+  await act(async () => receipt({ commandId: "9" }));
+  expect(screen.getByTestId("navigation-seek-result").textContent).toContain(
+    "Resultado no observado",
+  );
+});
+
 function documentFixture(): ProjectDocumentDto {
   return {
+    loopSettings: { enabled: false, startTick: 0, endTick: 384 },
     automation: {
       enabled: false,
       lanes: Array.from({ length: 8 }, () =>

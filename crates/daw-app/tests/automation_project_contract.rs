@@ -26,19 +26,20 @@ fn automation() -> Automation {
     a
 }
 #[test]
-fn v5_roundtrip_and_v4_migration_are_strict_atomic_and_independent() {
+fn v6_roundtrip_and_v4_migration_are_strict_atomic_and_independent() {
     let files = sample_files::SampleFiles::new();
     let mut app = Application::new().unwrap();
     app.set_automation(automation()).unwrap();
     let path = files.0.join("song.json");
     app.save_project(&path, false).unwrap();
     let (project, _, v) = read_project_with_version(&path).unwrap();
-    assert_eq!(v, 5);
+    assert_eq!(v, 6);
     assert_eq!(project.automation(), &automation());
     assert!(!app.project_status().dirty);
     let mut old = serde_json::to_value(ProjectDocument::from_project(&project)).unwrap();
     old["version"] = 4.into();
     old.as_object_mut().unwrap().remove("automation");
+    old.as_object_mut().unwrap().remove("loop_settings");
     let migrated = decode_project(&serde_json::to_vec(&old).unwrap()).unwrap();
     assert_eq!(migrated.piano_roll(), project.piano_roll());
     assert_eq!(migrated.automation(), &Automation::default());
