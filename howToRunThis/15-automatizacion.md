@@ -43,3 +43,11 @@ El segundo comando reproduce sonido real y requiere un dispositivo explícito.
 Consulta [contrato](../docs/automation-contract.md),
 [diagnósticos](../docs/piano-diagnostics.md) y
 [reporte de avance](../progress/etapas-15.5-16.3.md).
+
+## Diagnósticos y entrega 16.4
+
+La verificación propia de curvas activas está en el [protocolo](../docs/automation-diagnostics.md)
+y el [reporte de medición/paquete](../progress/etapa-16.4-automatizacion.md).
+`automation-bench` no abre audio; `automation-native-check` requiere release
+con `rt-diagnostics` y el ID exacto de una salida inventariada. Escucha y CI
+remota se registran por separado.

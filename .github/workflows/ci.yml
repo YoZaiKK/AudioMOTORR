@@ -34,6 +34,8 @@ jobs:
         run: cargo clippy -p daw-domain -p daw-engine -p daw-audio -p daw-app -p daw-cli --no-default-features --all-targets --locked -- -D warnings
       - name: Run nine offline CLI scenarios
         run: node howToRunThis/run-cli-cases.mjs
+      - name: Verify release automation diagnostics and processing memory
+        run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
       - name: Verify unchanged lockfiles
         if: always()
         run: git diff --exit-code -- Cargo.lock package-lock.json
@@ -70,6 +72,8 @@ jobs:
           git diff --exit-code -- src/shared/api/generated/api.ts
       - name: Check frontend, mock IPC, and Rust workspace
         run: npm run check
+      - name: Verify release automation diagnostics and processing memory
+        run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
       - name: Build desktop debug without installer
         run: npm run desktop:build -- --debug --no-bundle
       - name: Verify unchanged lockfiles and generated types

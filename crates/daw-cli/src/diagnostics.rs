@@ -8,6 +8,8 @@ use std::{
 };
 mod arrangement_bench;
 mod arrangement_native;
+mod automation_bench;
+mod automation_native;
 mod launcher_bench;
 mod launcher_native;
 mod mixer_bench;
@@ -27,6 +29,12 @@ pub fn run(command: &str, args: &[String]) -> Result<(), Box<dyn Error>> {
     }
     if command == "piano-bench" {
         return piano_bench::run(args);
+    }
+    if command == "automation-bench" {
+        return automation_bench::run(args);
+    }
+    if command == "automation-native-check" {
+        return automation_native::run(args);
     }
     if command == "piano-native-check" {
         return piano_native::run(args);

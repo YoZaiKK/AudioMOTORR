@@ -1,5 +1,10 @@
 # Etapas de implementación
 
+**16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
+72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports
+y ZIP extraído verificados. Gates release agregados a CI Linux/Windows. Cierre formal
+pendiente de escucha explícita y CI del SHA publicado; siguiente hito de producto por definir.
+
 **15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
 Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
 Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.
@@ -38,7 +43,11 @@ de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 - [x] 16.1: contrato y modelo fijo de puntos/curvas.
 - [x] 16.2: evaluación por frame, reloj/transporte y mezcla.
 - [x] 16.3: proyectos v5/migraciones, exportación, IPC/ACL y editor observado.
-- [ ] 16.4: diagnósticos/matriz física y entrega/CI propios de automatización.
+- [x] 16.4.a: benchmark/runner y contratos debug/release propios.
+- [x] 16.4.b: 72 casos offline y nueve casos/nueve reaperturas físicas con curvas activas.
+- [x] 16.4.c: GUI, migración/exportaciones, capturas y paquete extraído con GUI/CLI comprobados.
+- [x] 16.4.d: evidencia/documentación, gates CI y revisión local de entrega.
+- [ ] Cierre formal 16.4: escucha explícita y CI del SHA publicado.
 
 ## Etapa 15 — Piano roll
 
@@ -66,8 +75,8 @@ de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 - [ ] 14.4: publicación y CI del SHA exacto; cierre formal tras escucha/CI.
 
 Piano roll 15.1–15.5 y automatización 16.1–16.3 implementados dentro del alcance
-local descrito arriba. Sigue [16.4: diagnósticos, matriz nativa, aceptación y entrega](plan-siguientes-pasos.md#próxima-entrega-164--verificación-y-cierre-de-automatización).
-El cierre de escucha/CI se registra por separado.
+local descrito arriba. [16.4: diagnósticos, matriz nativa, aceptación y entrega](plan-siguientes-pasos.md#próxima-entrega-164--verificación-y-cierre-de-automatización).
+La verificación local de 16.4 está completada; su cierre de escucha/CI se registra por separado.
 
 Fuente de requisitos: [documento original](rust-daw-bootstrap-prompt.md).
 Registro de decisiones, comandos y limitaciones: [detalles](detalles.md).

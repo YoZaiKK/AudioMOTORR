@@ -2,20 +2,23 @@
 
 ## Próxima entrega: 16.4 — Verificación y cierre de automatización
 
-Desglose actualizado tras implementar 15.5 y 16.1–16.3. Los puntos siguientes
-están pendientes; describen el trabajo por ejecutar y sus criterios de salida.
+**Estado actualizado:** los cuatro pasos tienen implementación y evidencia local en
+el [reporte 16.4](etapa-16.4-automatizacion.md). Diagnósticos, matriz activa,
+aceptación GUI/paquete y consolidación local verificados; escucha explícita y CI
+del SHA publicado siguen pendientes. La tabla conserva el alcance y criterios
+acordados, sin dar por cumplida la aceptación remota.
 
-| Paso                                | Trabajo                                                                                                                                                                                                             | Criterio de salida                                                                                                                                                                                           |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 16.4.a — Diagnósticos reproducibles | Agregar benchmark y runner de automatización con curvas activas de volumen/pan, lineal/hold y carga de ocho curvas × 32 puntos. Contrastar PCM, reloj, límites, mute y transporte con una referencia independiente. | Resultados por caso, equivalencia entre particiones, medición release y ausencia de asignaciones/liberaciones en procesamiento. Los tests de motor existentes son la base; falta el diagnóstico dedicado.    |
-| 16.4.b — Matriz nativa              | Ejecutar los casos en un dispositivo/configuración identificados, incluyendo Play/Pause, tempo, Stop, final y reapertura. Solicitar observación de escucha durante la prueba.                                       | Logs y hashes de binario/fuentes, callbacks/carga/plazos y memoria registrados, y respuesta de escucha explícita o pendiente documentado. La matriz del piano con curvas desactivadas no cubre este paso.    |
-| 16.4.c — Aceptación y paquete       | Revalidar edición, guardado v5, migraciones v1–v4, traslado/reapertura y exportación con curvas. Preparar y extraer un paquete con el build final y ejemplos portables.                                             | GUI/CLI extraídas verificadas, exportaciones deterministas y capturas/manifiesto correspondientes a la revisión final. Ya existe un preview local de 16.3; se actualizará si cambian fuentes o diagnósticos. |
-| 16.4.d — Entrega y cierre           | Consolidar documentación/evidencia, crear la revisión de entrega y, cuando se publique, verificar CI Linux/Windows de ese SHA exacto.                                                                               | Cierre basado en los resultados propios de automatización; escucha y CI pendientes continúan abiertos hasta disponer de evidencia.                                                                           |
+| Paso                                | Trabajo                                                                                                                                                                                                             | Criterio de salida                                                                                                                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 16.4.a — Diagnósticos reproducibles | Agregar benchmark y runner de automatización con curvas activas de volumen/pan, lineal/hold y carga de ocho curvas × 32 puntos. Contrastar PCM, reloj, límites, mute y transporte con una referencia independiente. | Resultados por caso, equivalencia entre particiones, medición release y ausencia de asignaciones/liberaciones en procesamiento. La referencia dedicada complementa los tests de motor existentes.         |
+| 16.4.b — Matriz nativa              | Ejecutar los casos en un dispositivo/configuración identificados, incluyendo Play/Pause, tempo, Stop, final y reapertura. Solicitar observación de escucha durante la prueba.                                       | Logs y hashes de binario/fuentes, callbacks/carga/plazos y memoria registrados, y respuesta de escucha explícita o pendiente documentado. La matriz del piano con curvas desactivadas no cubre este paso. |
+| 16.4.c — Aceptación y paquete       | Revalidar edición, guardado v5, migraciones v1–v4, traslado/reapertura y exportación con curvas. Preparar y extraer un paquete con el build final y ejemplos portables.                                             | GUI/CLI extraídas verificadas, exportaciones deterministas y capturas/manifiesto correspondientes a la revisión final. El preview 16.4 incluye la CLI medida y se verificó tras extraer.                  |
+| 16.4.d — Entrega y cierre           | Consolidar documentación/evidencia, crear la revisión de entrega y, cuando se publique, verificar CI Linux/Windows de ese SHA exacto.                                                                               | Cierre basado en los resultados propios de automatización; escucha y CI pendientes continúan abiertos hasta disponer de evidencia.                                                                        |
 
-El commit local solicitado incluye piano 15.1–15.5 y automatización 16.1–16.3,
+El commit local `c2cef17` incluye piano 15.1–15.5 y automatización 16.1–16.3,
 con documentación, pruebas, capturas y ejemplos. Los manifiestos existentes son
 registros previos al commit: sus hashes y resultados históricos se conservan.
-Crear este commit no publica el repositorio ni ejecuta CI remota.
+El commit de entrega 16.4 tampoco publica el repositorio ni ejecuta CI remota.
 
 Siguen separados los pendientes de escucha de clips/arreglo/piano y la CI de
 las entregas que aún no se han publicado. Después de 16.4 se definirá el

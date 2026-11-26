@@ -22,7 +22,7 @@ fn piano(s: &ServiceSnapshot) -> Result<daw_app::PianoSnapshot> {
         .and_then(|e| e.piano_roll)
         .ok_or("Missing piano state")?)
 }
-fn fresh(s: &ServiceSnapshot) -> Result<()> {
+pub(super) fn fresh(s: &ServiceSnapshot) -> Result<()> {
     let p = piano(s)?;
     if s.engine
         .is_none_or(|e| e.transport != TransportState::Stopped)
@@ -42,7 +42,7 @@ fn warm(app: &Application, advance: &mut impl FnMut(&Application) -> Result<()>)
     })?;
     Ok(())
 }
-fn metrics(s: &ServiceSnapshot, silent: bool) -> Result<()> {
+pub(super) fn metrics(s: &ServiceSnapshot, silent: bool) -> Result<()> {
     let m = s.diagnostics.ok_or("Missing realtime metrics")?;
     if m.measured_callbacks == 0
         || m.measured_frames == 0
@@ -85,7 +85,7 @@ fn stop(
     }
     Ok(observed)
 }
-fn lifecycle(
+pub(super) fn lifecycle(
     app: &mut Application,
     o: &Options,
     advance: &mut impl FnMut(&Application) -> Result<()>,

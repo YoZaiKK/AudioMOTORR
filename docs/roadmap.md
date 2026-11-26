@@ -1,10 +1,17 @@
 # Roadmap after the silence foundation
 
+**Stage 16.4 locally verified:** [dedicated automation diagnostics](automation-diagnostics.md),
+[measurements/acceptance report](../progress/etapa-16.4-automatizacion.md).
+72 offline cases and 18 physical sessions with enabled curves passed; actual
+GUI/exports and extracted package accepted. Release CI gates added for Linux/Windows;
+formal closure awaits explicit listening and hosted CI for the published SHA.
+The next product milestone is not yet defined.
+
 **Current automation increment 16.1–16.3:** [contract](automation-contract.md),
 [editor walkthrough](../howToRunThis/15-automatizacion.md) and
 [combined report with piano diagnostics 15.5](../progress/etapas-15.5-16.3.md).
 Volume trim/pan curves, engine evaluation and v5 desktop/project integration are
-implemented. Next: 16.4 dedicated automation verification and delivery; see the
+implemented. Stage 16.4 local verification is recorded above; see the
 [four-step execution plan](../progress/plan-siguientes-pasos.md#próxima-entrega-164--verificación-y-cierre-de-automatización).
 
 **Current piano-roll increment (15.1–15.4):** [contract](piano-roll-contract.md)

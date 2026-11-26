@@ -81,6 +81,7 @@ live editing are disabled. Scoped `automation_edit` IPC is typed and registered
 with the main-window ACL. Current coefficients come only from engine snapshots.
 
 See the [four-delivery report](../progress/etapas-15.5-16.3.md) and
-[walkthrough](../howToRunThis/15-automatizacion.md). Dedicated automation physical
-diagnostics/acceptance remain the next 16.4 increment; piano measurements are
-identified separately and do not establish automated playback measurements.
+[walkthrough](../howToRunThis/15-automatizacion.md). Dedicated [automation diagnostics](automation-diagnostics.md) and
+[local physical/GUI/package acceptance](../progress/etapa-16.4-automatizacion.md)
+are verified in 16.4; formal closure awaits explicit listening and exact-revision
+hosted CI. Piano measurements remain separate.

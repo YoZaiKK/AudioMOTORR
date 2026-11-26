@@ -7,18 +7,18 @@ independent piano roll with a polyphonic sine instrument and channel automation.
 
 ## Current capabilities
 
-| Area             | Available now                                                                                                                                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop          | Windows Tauri application; browser mode previews the interface and disables native operations.                                                                                                             |
-| Samples          | 16 WAV slots and 16 simultaneous one-shot voices. PCM16/float32, mono/stereo; sources must match the session sample rate.                                                                                  |
-| Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                                                                               |
-| Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                                                                 |
-| Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                                                          |
-| Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                                                                            |
-| Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                                                                    |
-| Projects         | Portable JSON v5 with automation/piano/arrangement/clip/scene documents, relative assets and explicit v1–v4 migration. Opening does not start playback.                                                    |
-| Export           | Float32 WAV of pattern, initial scene, full arrangement or piano song, cut/finish tails and exclusive destinations; CLI scene override remains available.                                                  |
-| Diagnostics      | Release-only engine/sampler/mixer/sequencer/launcher/arrangement benchmarks and explicit-device native verifiers; arrangement measured in 12 Realtek/WASAPI sessions, with listening confirmation pending. |
+| Area             | Available now                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Desktop          | Windows Tauri application; browser mode previews the interface and disables native operations.                                                                           |
+| Samples          | 16 WAV slots and 16 simultaneous one-shot voices. PCM16/float32, mono/stereo; sources must match the session sample rate.                                                |
+| Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                                             |
+| Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                               |
+| Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                        |
+| Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                                          |
+| Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                                  |
+| Projects         | Portable JSON v5 with automation/piano/arrangement/clip/scene documents, relative assets and explicit v1–v4 migration. Opening does not start playback.                  |
+| Export           | Float32 WAV of pattern, initial scene, full arrangement or piano song, cut/finish tails and exclusive destinations; CLI scene override remains available.                |
+| Diagnostics      | Release-only benchmarks/native verifiers through piano and channel automation; explicit output selection, independent PCM/curve references and processing-memory checks. |
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
@@ -35,10 +35,10 @@ Actual automation editor: volume/pan curves, v4 migration, v5 save/relocation/
 reopen and byte-identical 256/127/4096 exports. Disabled curves recover the
 previous piano PCM. Audio remained uninitialized during this capture.
 
-![Channel automation with linear and hold segments](docs/screenshots/stage16-automation-1000.png)
+![Channel automation with linear and hold segments](docs/screenshots/stage16_4-automation-1000.png)
 
-[Narrow automation viewport](docs/screenshots/stage16-automation-360.png) ·
-[Capture evidence](docs/screenshots/stage16-automation.json) ·
+[Narrow automation viewport](docs/screenshots/stage16_4-automation-360.png) ·
+[Capture evidence](docs/screenshots/stage16_4-automation.json) ·
 [Portable automation example](docs/examples/automation-piano.json)
 
 Actual piano-roll editor: seven notes across four tracks, v3 migration, v4 save/
@@ -76,12 +76,14 @@ sine instrument, independent song mode and note editing.
 
 ## Current status
 
+**Stage 16.4 is verified locally:** dedicated enabled-automation diagnostics, 72 offline cases and 18 physical Realtek/WASAPI sessions passed with zero processing allocations/frees and deadline misses. Actual GUI/export and extracted-package acceptance passed. Release contracts are added to both CI jobs; hosted results and explicit listening remain pending. [Report](progress/etapa-16.4-automatizacion.md) · [Protocol](docs/automation-diagnostics.md).
+
 **15.5 diagnostics and 16.1–16.3 automation are implemented locally:** own piano
 benchmark/native verifier, bounded curves, sample-accurate mixer evaluation, v5
 files/migration and a typed desktop editor. [Report](progress/etapas-15.5-16.3.md) ·
 [Automation guide](howToRunThis/15-automatizacion.md). All 72 piano offline cases and 18 physical sessions passed; the local ZIP was
 extracted and its GUI/CLI verified. Listening and hosted CI remain pending;
-16.4 is the next automation verification increment.
+Stage 16.4 verification is recorded above.
 
 **Stages 15.1–15.4 are implemented locally:** bounded note model, deterministic
 polyphonic sine engine, sessions, strict JSON v4 with v1/v2/v3 migration, WAV
@@ -212,14 +214,11 @@ README/technical documents are in English; progress and practical guides are in 
 
 ## Next steps
 
-**15.5 diagnostics and 16.1–16.3 automation are implemented locally.** Next is
-16.4 own automation diagnostics/physical acceptance/delivery, with formal
-listening and hosted-CI observations recorded separately.
+**Stage 16.4 local verification and delivery are implemented.** Remaining acceptance is explicit listening and CI for the exact published revision. The next product milestone after automation has not yet been agreed; see the [execution plan](progress/plan-siguientes-pasos.md).
 The preceding four deliveries **14.3.b–14.4** are implemented and verified locally, from
 saved arrangements to desktop editing, integrated acceptance and diagnostics.
-Formal closure retains listening confirmation and CI of the published revision;
-piano roll 15.1–15.4 follows that milestone and is now implemented; 15.5 and
-automation remain ahead.
+Formal closure retains listening confirmation and CI of the published revision.
+Piano roll, its diagnostics and automation are now implemented and locally verified.
 [Stage 14 plan](progress/plan-etapa-14.md) tracks the new work; the table below
 retains the delivery history through stage 13.
 

@@ -1,5 +1,10 @@
 # Plan de progreso — Etapas 7 a 13
 
+**16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
+72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports
+y ZIP extraído verificados. Gates release agregados a CI Linux/Windows. Cierre formal
+pendiente de escucha explícita y CI del SHA publicado; siguiente hito de producto por definir.
+
 **15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
 Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
 Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.

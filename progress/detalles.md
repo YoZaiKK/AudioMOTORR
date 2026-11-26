@@ -1,5 +1,15 @@
 # Detalles de implementación
 
+## Automatización 16.4 — 2026-11-25 (México)
+
+Base limpia `c2cef17`; diagnósticos de curvas activas y referencia independiente,
+matriz de 72 casos offline/18 sesiones nativas, aceptación WebView2/exportaciones
+y paquete extraído verificados. Check completo (86 frontend), 32 unitarias CLI
+release y seis contratos release de automatización correctos. Cero memoria RT
+y plazos excedidos; máximo 0.6063 ms / 6.063 %. CI Linux/Windows agrega el comando
+release reproducible. Documentación/evidencia y revisión local de entrega;
+escucha explícita/CI remota siguen pendientes. [Reporte](etapa-16.4-automatizacion.md).
+
 ## Diagnósticos del piano y automatización — 2026-11-25 (México)
 
 Se conserva 15.1–15.4 sin commit sobre `29df030`; sus hashes se verificaron al

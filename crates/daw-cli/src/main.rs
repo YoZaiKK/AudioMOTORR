@@ -34,13 +34,13 @@ const ARRANGEMENT_HELP: &str = "Arrangement diagnostics (release only):\n       
 fn run(args: Vec<String>) -> std::result::Result<(), Box<dyn Error>> {
     let Some(command) = args.first() else {
         println!(
-            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}"
+            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}"
         );
         return Ok(());
     };
     if command == "--help" || command == "-h" {
         println!(
-            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}"
+            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}"
         );
         return Ok(());
     }
@@ -64,6 +64,8 @@ fn run(args: Vec<String>) -> std::result::Result<(), Box<dyn Error>> {
             | "launcher-native-check"
             | "piano-bench"
             | "piano-native-check"
+            | "automation-bench"
+            | "automation-native-check"
             | "arrangement-bench"
             | "arrangement-native-check"
     ) {
@@ -238,3 +240,5 @@ fn wait_applied(
 }
 
 const PIANO_HELP: &str = "Piano diagnostics (release only):\n       daw-cli piano-bench [--block-size 1..4096] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--channels 1|2]\n       daw-cli piano-native-check --device ID [--sample-rate 8000..192000] [--channels 1|2] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300]\nBench: one-bar built-in sine instrument; independent PCM/envelope/pool oracle, timing and zero processing memory. Native: exact explicit output, pause/tempo/completion/Stop and fresh beat reopen. No WAV needed. Offline diagnostics does not open audio; native requires rt-diagnostics and never infers listening.";
+
+const AUTOMATION_HELP: &str = "Automation diagnostics (release only):\n       daw-cli automation-bench [--curves linear|hold|dense] [--block-size 1..4096] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--channels 1|2]\n       daw-cli automation-native-check --device ID [--sample-rate 8000..192000] [--channels 1|2] [--curves linear|hold|dense] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300]\nBench defaults: all curves/BPM 95.5/127.25/300/blocks 1/127/256/4096, dense one-bar piano, 48000 Hz stereo. Independent per-frame PCM/curve oracle; eight lanes, up to 256 points, muted channel, zero processing memory. Native defaults: dense curves/notes, 127.25 BPM; exact output, independent coefficients/clock, pause/tempo/completion/Stop and full fresh beat reopen. No WAV required. Native requires rt-diagnostics; offline-diagnostics never opens hardware. Listening is recorded separately.";

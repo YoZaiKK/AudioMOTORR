@@ -89,6 +89,18 @@ pub(super) fn reference(
     bpm: u64,
     workload: Workload,
 ) -> (Vec<f32>, Counts) {
+    reference_with_mix(rate, channels, bpm, workload, |_, row| {
+        (GAINS[row] as f32, PANS[row])
+    })
+}
+/// Separate voice/envelope oracle; callers provide independent per-frame mixer coefficients.
+pub(super) fn reference_with_mix(
+    rate: u32,
+    channels: u16,
+    bpm: u64,
+    workload: Workload,
+    mut coefficients: impl FnMut(u64, usize) -> (f32, f64),
+) -> (Vec<f32>, Counts) {
     let at = |tick: u32| (u64::from(tick) * u64::from(rate) * 240).div_ceil(bpm * 96);
     let musical = at(384);
     let release = u64::from(rate.div_ceil(200));
@@ -155,15 +167,16 @@ pub(super) fn reference(
         let master = (((frame + 1) as f64 / release as f64).min(1.0)) as f32;
         for side in 0..channels as usize {
             let mut sum = 0.0;
-            for row in 0..4 {
+            for (row, channel) in sums.iter().enumerate() {
+                let (gain, pan) = coefficients(frame, row);
                 let balance = if channels == 1 {
                     1.0
                 } else if side == 0 {
-                    1.0 - PANS[row].max(0.0)
+                    1.0 - pan.max(0.0)
                 } else {
-                    1.0 + PANS[row].min(0.0)
+                    1.0 + pan.min(0.0)
                 } as f32;
-                sum += ((sums[row][side] * GAINS[row] as f32) * balance) / 16.0;
+                sum += ((channel[side] * gain) * balance) / 16.0;
             }
             pcm[frame as usize * channels as usize + side] = sum * master;
         }
