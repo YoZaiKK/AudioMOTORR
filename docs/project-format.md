@@ -1,12 +1,32 @@
-# Project persistence and pattern/scene/arrangement export — through stage 14.3.b
+# Project persistence, automation and audio export — through stage 16.3
 
 Projects are UTF-8 JSON with `format: "audiomotorr-project"`. The reader accepts
-versions 1, 2 and 3; saving always writes version 3. All store a canonical
+versions 1 through 5; saving always writes version 5. All store a canonical
 decimal-string project ID, title, BPM,
 fixed 4×16 step/row-slot pattern, four gain/pan/mute channels, 16 slot routes
 and 16 optional asset references. Unknown versions/fields, malformed dimensions,
 invalid values and documents above 1 MiB fail before replacing the selected
 project. V1 is migrated explicitly in memory; unknown versions are rejected.
+
+## Version 5 automation fields
+
+V5 requires `automation: {enabled, lanes}`: exactly 8 arrays of 32 nullable
+`{tick, value, curve}` points. Even lanes are volume trim 0–1, odd lanes pan -1–1;
+curves are `linear` or `hold`. Times are unique per lane and bounded to 4096 bars
+at 96 ticks per quarter. V1–v4 migrate to empty disabled automation. Old schemas
+reject the new field. Only explicit save writes v5. See the
+[automation contract](automation-contract.md) for evaluation and export semantics.
+
+## Version 4 piano fields
+
+V4 requires `piano_roll: {bars: 1..64, rows: [4 arrays of 64 optional notes]}`.
+Each note is `{pitch: 24..84, velocity: 1..127, start: ticks, length: ticks}`;
+96 ticks form a quarter note, length is positive and the exclusive end must fit
+the song. The explicit `pianoRoll` mode selects a built-in sine instrument.
+V1/v2/v3 migration creates an empty four-bar piano roll and preserves original
+settings/mode; old schemas reject the new fields/mode. V4 introduced these fields; current explicit saving writes v5.
+No runtime clock/voices are persisted. See the [piano contract](piano-roll-contract.md)
+for validation, instrument and export rules. V4 retains all v3 fields below.
 
 ## Version 3 arrangement fields
 
@@ -16,11 +36,12 @@ Its exclusive end cannot exceed 4096; references resolve in the same launcher ro
 and same-row regions cannot overlap. Stable array identities survive edits and
 serialization. Every object rejects unknown/duplicate fields. Playback mode also
 accepts `arrangement`. V1/v2 migration supplies an empty arrangement and preserves
-the original mode/settings. V2 rejects arrangement mode/fields. Only explicit save
-writes v3. Editing participates in dirty tracking; deleting referenced clips fails.
+the original mode/settings. V2 rejects arrangement mode/fields. Arrangement
+editing participates in dirty tracking; deleting referenced clips fails. Current
+saving writes v4, retaining these v3 fields.
 See the [arrangement desktop/export contract](arrangement-desktop.md).
 
-## Version 2 launcher fields (also present in v3)
+## Version 2 launcher fields (also present in v3/v4)
 
 All four new fields are required, in addition to the legacy fields above:
 
@@ -44,7 +65,7 @@ the selected project is replaced only after the entire file/assets validate.
 `daw-domain::Project` owns the launcher, mode, quantization and initial scene.
 Defaults are pattern mode, Bar, scene 0 and an empty launcher. These fields
 participate in cloning/equality/dirty tracking and do not change a live engine.
-The legacy pattern remains separately editable and stored in v2/v3.
+The legacy pattern remains separately editable and stored in v2/v3/v4.
 
 ## Version 1 migration
 
@@ -55,9 +76,9 @@ initial scene 0. Other clip slots are empty and other scenes Keep. The copy is
 a snapshot, not a live binding to later pattern edits.
 
 Opening does not rewrite the v1 file or start audio. A later explicit save writes
-v3 without dropping clip or arrangement data. Older readers reject newer schemas; changing a version
+v4 without dropping clip, arrangement or piano data. Older readers reject newer schemas; changing a version
 tag to 1 does not produce a supported down-save. Rust callers use `decode_project`
-or `read_project` for all supported versions; `ProjectDocument` is the strict v3 wire
+or `read_project` for all supported versions; `ProjectDocument` is the strict v5 wire
 model. `read_project_with_version` additionally reports the original file version,
 used by CLI `project-check` rather than labelling a migrated input as the latest version.
 

@@ -132,13 +132,13 @@ fn invalid_documents_versions_references_and_busy_open_leave_selection_unchanged
     let value: serde_json::Value = serde_json::from_slice(&fs::read(&valid).unwrap()).unwrap();
     let mut invalid = Vec::new();
     for (pointer, replacement) in [
-        ("/version", serde_json::json!(4)),
+        ("/version", serde_json::json!(6)),
         ("/id", serde_json::json!("001")),
         ("/bpm", serde_json::json!(301)),
         ("/pattern/slots/0", serde_json::json!(16)),
         ("/pattern/steps/0", serde_json::json!([])),
         ("/mixer/channels/0/gain", serde_json::json!(2)),
-        ("/mixer/routes/0", serde_json::json!(4)),
+        ("/mixer/routes/0", serde_json::json!(6)),
         ("/assets/0", serde_json::json!("../outside.wav")),
         ("/assets/0", serde_json::json!("C:\\outside.wav")),
         ("/assets/0", serde_json::json!("missing.wav")),
@@ -155,7 +155,7 @@ fn invalid_documents_versions_references_and_busy_open_leave_selection_unchanged
     invalid.push(fs::read(&valid).unwrap().into_iter().take(20).collect());
     let text = String::from_utf8(fs::read(&valid).unwrap()).unwrap();
     invalid.push(
-        text.replacen("\"version\": 3", "\"version\": 3, \"version\": 3", 1)
+        text.replacen("\"version\": 5", "\"version\": 5, \"version\": 5", 1)
             .into_bytes(),
     );
     for (index, bytes) in invalid.into_iter().enumerate() {

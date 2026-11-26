@@ -16,6 +16,8 @@ import type {
   ProjectDocumentDto,
   BeatExportRequestDto,
   BeatExportDto,
+  AutomationEditDto,
+  PianoEditDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherStatusDto,
@@ -62,6 +64,20 @@ export const desktopClient = {
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),
   document: () => call<ProjectDocumentDto>("get_project_document"),
+  automationEdit: (request: AutomationEditDto) =>
+    call<ProjectDocumentDto>("automation_edit", { request }),
+  pianoEdit: (request: PianoEditDto) =>
+    call<ProjectDocumentDto>("piano_edit", { request }),
+  initializePiano: (
+    deviceId: string | null,
+    sampleRate: number,
+    channels: number,
+  ) =>
+    call<ServiceSnapshotDto>("initialize_piano_roll", {
+      deviceId,
+      sampleRate,
+      channels,
+    }),
   arrangementEdit: (request: ArrangementEditDto) =>
     call<ProjectDocumentDto>("arrangement_edit", { request }),
   launcherSettings: () => call<LauncherSettingsDto>("get_launcher_settings"),

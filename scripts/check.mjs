@@ -97,6 +97,10 @@ const checks = [
       "diagnostics_contract",
       "--test",
       "arrangement_memory_contract",
+      "--test",
+      "piano_memory_contract",
+      "--test",
+      "automation_memory_contract",
     ],
   ],
   [

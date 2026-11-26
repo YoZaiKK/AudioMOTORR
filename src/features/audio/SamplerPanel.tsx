@@ -156,6 +156,7 @@ export function SamplerPanel({ session }: { session: DawSession }) {
           disabled ||
           !session.pattern ||
           session.launcherSettings?.mode === "launcher" ||
+          session.launcherSettings?.mode === "pianoRoll" ||
           session.launcherSettings?.mode === "arrangement" ||
           !session.mixerSettings ||
           session.snapshot?.state !== "uninitialized" ||
@@ -167,6 +168,7 @@ export function SamplerPanel({ session }: { session: DawSession }) {
       </button>
       <button
         disabled={
+          session.launcherSettings?.mode === "pianoRoll" ||
           disabled ||
           !session.launcherSettings ||
           session.snapshot?.state !== "uninitialized" ||

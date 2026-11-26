@@ -2,8 +2,8 @@
 
 A desktop music application built with Rust, Tauri 2, React, TypeScript, and Vite.
 The project is building a foundation for a four-channel, 16-step groovebox that
-now includes clip/scene launching and a four-track arrangement timeline alongside
-its original step sequencer.
+now includes clip/scene launching, a four-track arrangement timeline and an
+independent piano roll with a polyphonic sine instrument and channel automation.
 
 ## Current capabilities
 
@@ -14,20 +14,42 @@ its original step sequencer.
 | Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                                                                               |
 | Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                                                                 |
 | Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.                                                          |
-| Projects         | Portable JSON v3 with arrangement/clip/scene graphs and relative WAV assets, title/dirty state and explicit v1/v2 migration. Opening does not start playback.                                              |
-| Export           | Float32 WAV of pattern, initial scene or full arrangement, cut/finish tails and exclusive destinations; CLI scene override remains available.                                                              |
+| Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                                                                            |
+| Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                                                                    |
+| Projects         | Portable JSON v5 with automation/piano/arrangement/clip/scene documents, relative assets and explicit v1–v4 migration. Opening does not start playback.                                                    |
+| Export           | Float32 WAV of pattern, initial scene, full arrangement or piano song, cut/finish tails and exclusive destinations; CLI scene override remains available.                                                  |
 | Diagnostics      | Release-only engine/sampler/mixer/sequencer/launcher/arrangement benchmarks and explicit-device native verifiers; arrangement measured in 12 Realtek/WASAPI sessions, with listening confirmation pending. |
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
 This is a groovebox/launcher foundation: recording, external MIDI, plugins,
-resampling/time stretching, piano roll and automation remain future work. The
+resampling/time stretching remain future work. The
 arrangement now has a four-track editor, saved regions, observed playback and
 full-song WAV export; see the [contract](docs/arrangement-contract.md) and
 [walkthrough](howToRunThis/13-arreglos.md).
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
+
+Actual automation editor: volume/pan curves, v4 migration, v5 save/relocation/
+reopen and byte-identical 256/127/4096 exports. Disabled curves recover the
+previous piano PCM. Audio remained uninitialized during this capture.
+
+![Channel automation with linear and hold segments](docs/screenshots/stage16-automation-1000.png)
+
+[Narrow automation viewport](docs/screenshots/stage16-automation-360.png) ·
+[Capture evidence](docs/screenshots/stage16-automation.json) ·
+[Portable automation example](docs/examples/automation-piano.json)
+
+Actual piano-roll editor: seven notes across four tracks, v3 migration, v4 save/
+relocation/reopen and byte-identical 256/127/4096 exports. The built-in instrument
+was not initialized during capture.
+
+![Piano roll with selected note timing and sine instrument controls](docs/screenshots/stage15-piano-1000.png)
+
+[Narrow piano viewport](docs/screenshots/stage15-piano-360.png) ·
+[Capture evidence](docs/screenshots/stage15-piano.json) ·
+[Portable piano example](docs/examples/piano-roll.json)
 
 Actual Windows Tauri/WebView2 arrangement editor after creating, moving and resizing
 regions, saving and relocating the portable v3 project, reopening and exporting
@@ -49,7 +71,23 @@ Historical stage 13 clip/scene and portable-project captures:
 [Editor capture evidence](docs/screenshots/stage13-launcher.json) ·
 [Project/export capture evidence](docs/screenshots/stage13-integration.json)
 
+The [piano-roll walkthrough](howToRunThis/14-piano-roll.md) explains the built-in
+sine instrument, independent song mode and note editing.
+
 ## Current status
+
+**15.5 diagnostics and 16.1–16.3 automation are implemented locally:** own piano
+benchmark/native verifier, bounded curves, sample-accurate mixer evaluation, v5
+files/migration and a typed desktop editor. [Report](progress/etapas-15.5-16.3.md) ·
+[Automation guide](howToRunThis/15-automatizacion.md). All 72 piano offline cases and 18 physical sessions passed; the local ZIP was
+extracted and its GUI/CLI verified. Listening and hosted CI remain pending;
+16.4 is the next automation verification increment.
+
+**Stages 15.1–15.4 are implemented locally:** bounded note model, deterministic
+polyphonic sine engine, sessions, strict JSON v4 with v1/v2/v3 migration, WAV
+export and a visual piano-roll editor. [Contract](docs/piano-roll-contract.md) ·
+[Verification report](progress/etapa-15-piano-roll.md). Stage 15.5 diagnostics/native measurements/local preview are now verified;
+listening/hosted-CI remain separate. Automation 16.1–16.3 follows and is implemented.
 
 Implementation through 13.4.a is in `0305598`; native evidence is in `ca37f74`.
 Remote main was verified at `ca37f74`, with [both exact-revision CI jobs passing](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/43975724679).
@@ -174,10 +212,14 @@ README/technical documents are in English; progress and practical guides are in 
 
 ## Next steps
 
-The four deliveries **14.3.b–14.4** are implemented and verified locally, from
+**15.5 diagnostics and 16.1–16.3 automation are implemented locally.** Next is
+16.4 own automation diagnostics/physical acceptance/delivery, with formal
+listening and hosted-CI observations recorded separately.
+The preceding four deliveries **14.3.b–14.4** are implemented and verified locally, from
 saved arrangements to desktop editing, integrated acceptance and diagnostics.
 Formal closure retains listening confirmation and CI of the published revision;
-piano roll and automation follow after this arrangement milestone.
+piano roll 15.1–15.4 follows that milestone and is now implemented; 15.5 and
+automation remain ahead.
 [Stage 14 plan](progress/plan-etapa-14.md) tracks the new work; the table below
 retains the delivery history through stage 13.
 

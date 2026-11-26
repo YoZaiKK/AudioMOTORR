@@ -1,0 +1,960 @@
+{
+  "recorded_utc": "2026-11-25T20:33:18.724Z",
+  "runtime": "Actual bundled debug Windows Tauri/WebView2",
+  "executable_sha256": "3a8d28d66b3f8164cd53dd7cc810e1e8a690722b93682039fcc7c93373255641",
+  "scope": "Actual UI v3 migration, independent piano mode, seven notes across four tracks, edit/delete/recreate/move/resize, v4 save/relocation/open and exact 256/127/4096 float32 exports. Audio not initialized; no physical playback/listening claim.",
+  "case_root": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193",
+  "reopened": {
+    "pianoRoll": {
+      "bars": 2,
+      "rows": [
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 48,
+            "length": 144
+          },
+          {
+            "pitch": 64,
+            "velocity": 100,
+            "start": 96,
+            "length": 96
+          },
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 96
+          },
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 288,
+            "length": 96
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 60,
+            "velocity": 100,
+            "start": 0,
+            "length": 768
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 67,
+            "velocity": 100,
+            "start": 192,
+            "length": 576
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "pitch": 72,
+            "velocity": 100,
+            "start": 384,
+            "length": 384
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\moved\\song.json",
+    "dirty": false,
+    "summary": {
+      "id": "1",
+      "title": "Piano portable",
+      "tempo": 127.25
+    },
+    "pattern": {
+      "steps": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "slots": [0, 1, 2, 3]
+    },
+    "mixer": {
+      "channels": [
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        },
+        {
+          "gain": 1,
+          "pan": 0,
+          "muted": false
+        }
+      ],
+      "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "assets": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "launcher": {
+      "mode": "pianoRoll",
+      "quantization": "bar",
+      "initialScene": 0,
+      "clips": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "scenes": [
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ],
+        [
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          },
+          {
+            "action": "keep"
+          }
+        ]
+      ]
+    },
+    "arrangement": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "output": {
+    "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-ui.wav",
+    "sha256": "82a6c9942639c63496cf37b3cf101b3aaebd86ff4e0e0fd2d9bcdf42f813c4cc",
+    "code": 65534,
+    "channels": 2,
+    "rate": 48000,
+    "bits": 32,
+    "frames": 181301,
+    "peak": 0.14763368666172028
+  },
+  "exports": [
+    {
+      "block": 127,
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-127.wav",
+      "report": {
+        "musicalFrames": "181061",
+        "tailFrames": "240",
+        "totalFrames": "181301",
+        "counters": {
+          "boundaries": "0",
+          "attempted": "7",
+          "started": "7",
+          "missingAsset": "0",
+          "poolFull": "0"
+        }
+      }
+    },
+    {
+      "block": 4096,
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-4096.wav",
+      "report": {
+        "musicalFrames": "181061",
+        "tailFrames": "240",
+        "totalFrames": "181301",
+        "counters": {
+          "boundaries": "0",
+          "attempted": "7",
+          "started": "7",
+          "missingAsset": "0",
+          "poolFull": "0"
+        }
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/screenshots/stage15-piano-1000.png",
+      "sha256": "fb5cf9c5973e3fbdb4267f16d570ef374dbc1b72140f0ce837d2eeef71450889",
+      "layout": {
+        "width": 1000,
+        "pageWidth": 985,
+        "top": 3489,
+        "height": 1302
+      },
+      "visible": {
+        "top": 8.5,
+        "bottom": 1294.46875,
+        "height": 1302
+      }
+    },
+    {
+      "path": "docs/screenshots/stage15-piano-360.png",
+      "sha256": "49a3d6b2e36f553e36f7081e037d7cbc0debdfc2c94f5835bf507bdb21967797",
+      "layout": {
+        "width": 360,
+        "pageWidth": 345,
+        "top": 5042,
+        "height": 1882
+      },
+      "visible": {
+        "top": 8.0625,
+        "bottom": 1873.59375,
+        "height": 1882
+      }
+    }
+  ],
+  "errors": []
+}

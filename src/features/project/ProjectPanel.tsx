@@ -24,7 +24,9 @@ export function ProjectPanel({ session }: { session: DawSession }) {
     Number.isInteger(Number(rate)) &&
     Number(rate) >= 100 &&
     Number(rate) <= 192000;
-  const arrangementMode = session.launcherSettings?.mode === "arrangement";
+  const pianoMode = session.launcherSettings?.mode === "pianoRoll";
+  const arrangementMode =
+    pianoMode || session.launcherSettings?.mode === "arrangement";
   const validBars =
     arrangementMode ||
     (Number.isInteger(Number(bars)) &&
@@ -38,11 +40,13 @@ export function ProjectPanel({ session }: { session: DawSession }) {
       <h2 id="project-heading">Proyecto y exportación</h2>
       <p>
         Exportación:{" "}
-        {arrangementMode
-          ? "arreglo completo de la línea de tiempo"
-          : session.launcherSettings?.mode === "launcher"
-            ? `escena inicial ${session.launcherSettings.initialScene} de clips`
-            : "patrón de 16 pasos"}
+        {pianoMode
+          ? "canción completa del piano roll"
+          : arrangementMode
+            ? "arreglo completo de la línea de tiempo"
+            : session.launcherSettings?.mode === "launcher"
+              ? `escena inicial ${session.launcherSettings.initialScene} de clips`
+              : "patrón de 16 pasos"}
         . Los lanzamientos en vivo no cambian esta selección.
       </p>
       <p className="muted">

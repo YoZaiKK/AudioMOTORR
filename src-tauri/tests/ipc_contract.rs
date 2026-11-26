@@ -204,6 +204,8 @@ fn large_counters_and_identifiers_cross_json_as_decimal_strings() {
         backend: Some(daw_app::Backend::Manual),
         output: None,
         engine: Some(daw_engine::EngineSnapshot {
+            automation: None,
+            piano_roll: None,
             config: daw_engine::EngineConfig::new(48_000, 2).unwrap(),
             tempo: Default::default(),
             transport: daw_engine::TransportState::Playing,

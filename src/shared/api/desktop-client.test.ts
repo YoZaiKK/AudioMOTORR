@@ -10,6 +10,54 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: transport.listen }));
 import { desktopClient } from "./desktop-client";
+it("sends strict automation point and activation edits through the scoped command", async () => {
+  const request = {
+    edit: "set" as const,
+    lane: 7,
+    id: 31,
+    point: { tick: 768, value: -0.5, curve: "hold" as const },
+  };
+  await desktopClient.automationEdit(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("automation_edit", {
+    request,
+  });
+  await desktopClient.automationEdit({ edit: "enabled", enabled: true });
+  expect(transport.invoke).toHaveBeenLastCalledWith("automation_edit", {
+    request: { edit: "enabled", enabled: true },
+  });
+});
+it("sends strict automation point and activation edits through the scoped command", async () => {
+  const request = {
+    edit: "set" as const,
+    lane: 7,
+    id: 31,
+    point: { tick: 768, value: -0.5, curve: "hold" as const },
+  };
+  await desktopClient.automationEdit(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("automation_edit", {
+    request,
+  });
+  await desktopClient.automationEdit({ edit: "enabled", enabled: true });
+  expect(transport.invoke).toHaveBeenLastCalledWith("automation_edit", {
+    request: { edit: "enabled", enabled: true },
+  });
+});
+it("scopes piano edits and explicit synth initialization without sample preparation", async () => {
+  const request = {
+    edit: "set" as const,
+    row: 3,
+    id: 63,
+    note: { pitch: 69, velocity: 100, start: 96, length: 48 },
+  };
+  await desktopClient.pianoEdit(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("piano_edit", { request });
+  await desktopClient.initializePiano("output-1", 48000, 2);
+  expect(transport.invoke).toHaveBeenLastCalledWith("initialize_piano_roll", {
+    deviceId: "output-1",
+    sampleRate: 48000,
+    channels: 2,
+  });
+});
 beforeEach(() => {
   vi.resetAllMocks();
   transport.isTauri.mockReturnValue(true);

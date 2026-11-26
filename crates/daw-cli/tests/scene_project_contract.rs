@@ -57,7 +57,7 @@ fn cli_reads_v1_v2_and_exports_default_or_explicit_scene_after_relocation() {
     let path = moved.join("project.json");
     let checked = run(&["project-check", "--project", path.to_str().unwrap()]);
     assert!(checked.status.success());
-    assert!(String::from_utf8_lossy(&checked.stdout).contains("version=3"));
+    assert!(String::from_utf8_lossy(&checked.stdout).contains("version=5"));
     let baseline = export(&path, &moved.join("default.wav"), &["--block-size", "4096"]);
     assert!(baseline.iter().any(|v| *v != 0.0));
     for block in ["1", "127", "256"] {
@@ -98,6 +98,8 @@ fn cli_reads_v1_v2_and_exports_default_or_explicit_scene_after_relocation() {
         "quantization",
         "initial_scene",
         "arrangement",
+        "piano_roll",
+        "automation",
     ] {
         legacy.as_object_mut().unwrap().remove(field);
     }

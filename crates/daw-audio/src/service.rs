@@ -29,6 +29,20 @@ type InitialState = (
 );
 
 enum Operation {
+    Automated(Box<Operation>, Box<daw_engine::Automation>),
+    ManualPianoRoll(
+        EngineConfig,
+        Tempo,
+        MixerSettings,
+        Box<daw_engine::PianoRoll>,
+    ),
+    NativePianoRoll(
+        Option<String>,
+        EngineConfig,
+        Tempo,
+        MixerSettings,
+        Box<daw_engine::PianoRoll>,
+    ),
     ManualArrangedSampler(
         Box<SampleBank>,
         Tempo,
@@ -89,6 +103,7 @@ struct Request {
 /// Cloneable handle for concurrent callers. No callback accesses this channel.
 #[derive(Clone)]
 pub struct AudioHandle {
+    automation: Option<std::sync::Arc<daw_engine::Automation>>,
     tx: SyncSender<Request>,
 }
 
@@ -106,7 +121,10 @@ impl AudioService {
             .spawn(move || Controller::new().run(rx))
             .map_err(|e| AudioError::new(ErrorCode::ServiceClosed, e.to_string()))?;
         Ok(Self {
-            handle: AudioHandle { tx },
+            handle: AudioHandle {
+                tx,
+                automation: None,
+            },
             thread: Some(thread),
         })
     }
@@ -130,6 +148,46 @@ impl Drop for AudioService {
 }
 
 impl AudioHandle {
+    pub fn with_automation(mut self, document: daw_engine::Automation) -> Self {
+        self.automation = if document.enabled() && document.has_points() {
+            Some(std::sync::Arc::new(document))
+        } else {
+            None
+        };
+        self
+    }
+
+    pub fn initialize_manual_piano_roll(
+        &self,
+        config: EngineConfig,
+        tempo: Tempo,
+        settings: MixerSettings,
+        notes: daw_engine::PianoRoll,
+    ) -> Result<ServiceSnapshot> {
+        self.snapshot_response(Operation::ManualPianoRoll(
+            config,
+            tempo,
+            settings,
+            Box::new(notes),
+        ))
+    }
+    pub fn initialize_native_piano_roll(
+        &self,
+        device: Option<String>,
+        config: EngineConfig,
+        tempo: Tempo,
+        settings: MixerSettings,
+        notes: daw_engine::PianoRoll,
+    ) -> Result<ServiceSnapshot> {
+        self.snapshot_response(Operation::NativePianoRoll(
+            device,
+            config,
+            tempo,
+            settings,
+            Box::new(notes),
+        ))
+    }
+
     /// Installs fixed owned content on the control thread, stopped at zero.
     pub fn initialize_manual_arranged_sampler(
         &self,
@@ -406,6 +464,27 @@ impl AudioHandle {
         self.snapshot_response(Operation::Snapshot)
     }
     fn snapshot_response(&self, operation: Operation) -> Result<ServiceSnapshot> {
+        let operation = if matches!(
+            operation,
+            Operation::ManualPianoRoll(..)
+                | Operation::NativePianoRoll(..)
+                | Operation::ManualArrangedSampler(..)
+                | Operation::NativeArrangedSampler(..)
+                | Operation::ManualClipLauncher(..)
+                | Operation::NativeClipLauncher(..)
+                | Operation::ManualMixedSampler(..)
+                | Operation::NativeMixedSampler(..)
+                | Operation::ManualSequencedSampler(..)
+                | Operation::NativeSequencedSampler(..)
+        ) {
+            if let Some(a) = &self.automation {
+                Operation::Automated(Box::new(operation), Box::new(**a))
+            } else {
+                operation
+            }
+        } else {
+            operation
+        };
         match self.request(operation)? {
             Response::Snapshot(value) => Ok(*value),
             _ => Err(protocol_error()),
@@ -610,28 +689,59 @@ impl Controller {
     }
 
     fn execute(&mut self, operation: Operation) -> Result<Response> {
+        self.execute_with_automation(operation, None)
+    }
+    fn execute_with_automation(
+        &mut self,
+        operation: Operation,
+        automation: Option<daw_engine::Automation>,
+    ) -> Result<Response> {
         match operation {
+            Operation::Automated(operation, document) => {
+                self.execute_with_automation(*operation, Some(*document))
+            }
+            Operation::ManualPianoRoll(config, tempo, settings, notes) => {
+                self.can_initialize()?;
+                self.manual(
+                    Source::PianoRoll(config, settings, notes)
+                        .automated(automation)
+                        .engine(config, tempo)?,
+                )
+            }
+            Operation::NativePianoRoll(device, config, tempo, settings, notes) => self.native(
+                device,
+                tempo,
+                Source::PianoRoll(config, settings, notes).automated(automation),
+            ),
             Operation::ManualArrangedSampler(bank, tempo, settings, arrangement) => {
                 self.can_initialize()?;
                 let config = bank.config();
                 self.manual(
-                    Source::ArrangedSampler(bank, settings, arrangement).engine(config, tempo)?,
+                    Source::ArrangedSampler(bank, settings, arrangement)
+                        .automated(automation)
+                        .engine(config, tempo)?,
                 )
             }
             Operation::NativeArrangedSampler(device_id, bank, tempo, settings, arrangement) => self
                 .native(
                     device_id,
                     tempo,
-                    Source::ArrangedSampler(bank, settings, arrangement),
+                    Source::ArrangedSampler(bank, settings, arrangement).automated(automation),
                 ),
             Operation::ManualClipLauncher(bank, tempo, settings) => {
                 self.can_initialize()?;
                 let config = bank.config();
-                self.manual(Source::ClipLauncher(bank, settings).engine(config, tempo)?)
+                self.manual(
+                    Source::ClipLauncher(bank, settings)
+                        .automated(automation)
+                        .engine(config, tempo)?,
+                )
             }
-            Operation::NativeClipLauncher(device_id, bank, tempo, settings) => {
-                self.native(device_id, tempo, Source::ClipLauncher(bank, settings))
-            }
+            Operation::NativeClipLauncher(device_id, bank, tempo, settings) => self.native(
+                device_id,
+                tempo,
+                Source::ClipLauncher(bank, settings).automated(automation),
+            ),
             Operation::ClipLaunch(request) => {
                 self.require_ready()?;
                 if self.snapshot.launcher.is_none() {
@@ -669,13 +779,19 @@ impl Controller {
             Operation::ManualMixedSampler(bank, tempo, settings) => {
                 self.can_initialize()?;
                 let config = bank.config();
-                self.manual(Source::MixedSampler(bank, settings).engine(config, tempo)?)
+                self.manual(
+                    Source::MixedSampler(bank, settings)
+                        .automated(automation)
+                        .engine(config, tempo)?,
+                )
             }
             Operation::ManualSequencedSampler(bank, tempo, settings, pattern) => {
                 self.can_initialize()?;
                 let config = bank.config();
                 self.manual(
-                    Source::SequencedSampler(bank, settings, pattern).engine(config, tempo)?,
+                    Source::SequencedSampler(bank, settings, pattern)
+                        .automated(automation)
+                        .engine(config, tempo)?,
                 )
             }
             Operation::Native(device_id, tempo, frequency) => {
@@ -684,14 +800,16 @@ impl Controller {
             Operation::NativeSampler(device_id, bank, tempo) => {
                 self.native(device_id, tempo, Source::Sampler(bank))
             }
-            Operation::NativeMixedSampler(device_id, bank, tempo, settings) => {
-                self.native(device_id, tempo, Source::MixedSampler(bank, settings))
-            }
+            Operation::NativeMixedSampler(device_id, bank, tempo, settings) => self.native(
+                device_id,
+                tempo,
+                Source::MixedSampler(bank, settings).automated(automation),
+            ),
             Operation::NativeSequencedSampler(device_id, bank, tempo, settings, pattern) => self
                 .native(
                     device_id,
                     tempo,
-                    Source::SequencedSampler(bank, settings, pattern),
+                    Source::SequencedSampler(bank, settings, pattern).automated(automation),
                 ),
             Operation::Shutdown => {
                 self.stop();
@@ -1107,7 +1225,10 @@ mod tests {
             reply,
         })
         .unwrap();
-        let handle = AudioHandle { tx };
+        let handle = AudioHandle {
+            tx,
+            automation: None,
+        };
         assert_eq!(handle.snapshot().unwrap_err().code, ErrorCode::Busy);
     }
 

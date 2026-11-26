@@ -17,9 +17,13 @@ use std::{
     sync::atomic::{AtomicU64, Ordering},
 };
 
+pub use crate::project_automation_document::{
+    AutomationDocument, AutomationPointDocument, CurveDocument,
+};
+pub use crate::project_piano_document::{PianoDocument, PianoNoteDocument};
 pub type ProjectResult<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 pub const MAX_PROJECT_BYTES: usize = 1024 * 1024;
-pub const PROJECT_VERSION: u32 = 3;
+pub const PROJECT_VERSION: u32 = 5;
 static NEXT_FILE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -158,7 +162,10 @@ impl Version2ProjectDocument {
     pub fn into_project(self) -> ProjectResult<Project> {
         if self.version != 2
             || self.format != "audiomotorr-project"
-            || self.playback_mode == PlaybackModeDocument::Arrangement
+            || matches!(
+                self.playback_mode,
+                PlaybackModeDocument::Arrangement | PlaybackModeDocument::PianoRoll
+            )
         {
             return Err(
                 "Unsupported project format/version; expected audiomotorr-project v2".into(),
@@ -185,7 +192,7 @@ impl Version2ProjectDocument {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(deny_unknown_fields)]
-pub struct ProjectDocument {
+struct Version3ProjectDocument {
     pub format: String,
     pub version: u32,
     pub id: String,
@@ -200,27 +207,12 @@ pub struct ProjectDocument {
     pub launcher: LauncherDocument,
     pub arrangement: ArrangementDocument,
 }
-impl ProjectDocument {
-    pub fn from_project(project: &Project) -> Self {
-        let base = Version2ProjectDocument::from_project(project);
-        Self {
-            format: base.format,
-            version: PROJECT_VERSION,
-            id: base.id,
-            title: base.title,
-            bpm: base.bpm,
-            pattern: base.pattern,
-            mixer: base.mixer,
-            assets: base.assets,
-            playback_mode: base.playback_mode,
-            quantization: base.quantization,
-            initial_scene: base.initial_scene,
-            launcher: base.launcher,
-            arrangement: ArrangementDocument::from_arrangement(project.arrangement()),
-        }
-    }
+impl Version3ProjectDocument {
     pub fn into_project(self) -> ProjectResult<Project> {
-        if self.version != PROJECT_VERSION || self.format != "audiomotorr-project" {
+        if self.version != 3
+            || self.playback_mode == PlaybackModeDocument::PianoRoll
+            || self.format != "audiomotorr-project"
+        {
             return Err("Expected audiomotorr-project v3".into());
         }
         let mode = self.playback_mode;
@@ -244,6 +236,118 @@ impl ProjectDocument {
         Ok(project)
     }
 }
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+struct Version4ProjectDocument {
+    pub format: String,
+    pub version: u32,
+    pub id: String,
+    pub title: String,
+    pub bpm: f64,
+    pub pattern: PatternDocument,
+    pub mixer: MixerDocument,
+    pub assets: [Option<String>; 16],
+    pub playback_mode: PlaybackModeDocument,
+    pub quantization: QuantizationDocument,
+    pub initial_scene: u8,
+    pub launcher: LauncherDocument,
+    pub arrangement: ArrangementDocument,
+    pub piano_roll: PianoDocument,
+}
+impl Version4ProjectDocument {
+    pub fn into_project(self) -> ProjectResult<Project> {
+        if self.version != 4 || self.format != "audiomotorr-project" {
+            return Err("Expected audiomotorr-project v4".into());
+        }
+        let mode = self.playback_mode;
+        let mut project = Version2ProjectDocument {
+            format: self.format,
+            version: 2,
+            id: self.id,
+            title: self.title,
+            bpm: self.bpm,
+            pattern: self.pattern,
+            mixer: self.mixer,
+            assets: self.assets,
+            playback_mode: PlaybackModeDocument::Pattern,
+            quantization: self.quantization,
+            initial_scene: self.initial_scene,
+            launcher: self.launcher,
+        }
+        .into_project()?;
+        project.set_arrangement(self.arrangement.into_arrangement(project.launcher())?)?;
+        project.set_piano_roll(self.piano_roll.into_piano()?);
+        project.set_playback_mode(mode.into());
+        Ok(project)
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct ProjectDocument {
+    pub format: String,
+    pub version: u32,
+    pub id: String,
+    pub title: String,
+    pub bpm: f64,
+    pub pattern: PatternDocument,
+    pub mixer: MixerDocument,
+    pub assets: [Option<String>; 16],
+    pub playback_mode: PlaybackModeDocument,
+    pub quantization: QuantizationDocument,
+    pub initial_scene: u8,
+    pub launcher: LauncherDocument,
+    pub arrangement: ArrangementDocument,
+    pub piano_roll: PianoDocument,
+    pub automation: AutomationDocument,
+}
+impl ProjectDocument {
+    pub fn from_project(project: &Project) -> Self {
+        let base = Version2ProjectDocument::from_project(project);
+        Self {
+            format: base.format,
+            version: PROJECT_VERSION,
+            id: base.id,
+            title: base.title,
+            bpm: base.bpm,
+            pattern: base.pattern,
+            mixer: base.mixer,
+            assets: base.assets,
+            playback_mode: base.playback_mode,
+            quantization: base.quantization,
+            initial_scene: base.initial_scene,
+            launcher: base.launcher,
+            arrangement: ArrangementDocument::from_arrangement(project.arrangement()),
+            piano_roll: PianoDocument::from_piano(project.piano_roll()),
+            automation: AutomationDocument::from_automation(project.automation()),
+        }
+    }
+    pub fn into_project(self) -> ProjectResult<Project> {
+        if self.version != PROJECT_VERSION || self.format != "audiomotorr-project" {
+            return Err("Expected audiomotorr-project v5".into());
+        }
+        let mode = self.playback_mode;
+        let mut project = Version2ProjectDocument {
+            format: self.format,
+            version: 2,
+            id: self.id,
+            title: self.title,
+            bpm: self.bpm,
+            pattern: self.pattern,
+            mixer: self.mixer,
+            assets: self.assets,
+            playback_mode: PlaybackModeDocument::Pattern,
+            quantization: self.quantization,
+            initial_scene: self.initial_scene,
+            launcher: self.launcher,
+        }
+        .into_project()?;
+        project.set_arrangement(self.arrangement.into_arrangement(project.launcher())?)?;
+        project.set_piano_roll(self.piano_roll.into_piano()?);
+        project.set_automation(self.automation.into_automation()?);
+        project.set_playback_mode(mode.into());
+        Ok(project)
+    }
+}
 
 fn decode_versioned(bytes: &[u8]) -> ProjectResult<(Project, u32)> {
     if bytes.len() > MAX_PROJECT_BYTES {
@@ -262,10 +366,18 @@ fn decode_versioned(bytes: &[u8]) -> ProjectResult<(Project, u32)> {
             2,
         )),
         Some(3) => Ok((
-            serde_json::from_slice::<ProjectDocument>(bytes)?.into_project()?,
+            serde_json::from_slice::<Version3ProjectDocument>(bytes)?.into_project()?,
             3,
         )),
-        _ => Err("Unsupported project version; expected v1, v2 or v3".into()),
+        Some(4) => Ok((
+            serde_json::from_slice::<Version4ProjectDocument>(bytes)?.into_project()?,
+            4,
+        )),
+        Some(5) => Ok((
+            serde_json::from_slice::<ProjectDocument>(bytes)?.into_project()?,
+            5,
+        )),
+        _ => Err("Unsupported project version; expected v1 through v5".into()),
     }
 }
 pub fn decode_project(bytes: &[u8]) -> ProjectResult<Project> {

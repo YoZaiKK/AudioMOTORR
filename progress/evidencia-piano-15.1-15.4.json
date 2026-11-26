@@ -1,0 +1,2300 @@
+{
+  "recorded_utc": "2026-11-25T20:38:59.954Z",
+  "scope": "Four authorized development deliveries: 15.1 contract, 15.2 note model, 15.3 sine instrument/engine, 15.4 sessions/persistence/export/typed IPC/visual editor. Separate stage 15.5 native diagnostics/listening/delivery closure remains pending.",
+  "git": {
+    "base_revision": "29df03050264b62fc9443bb0eeec149d633def55",
+    "branch": "main",
+    "initial_tree": "clean",
+    "current_tree": "uncommitted implementation and documentation",
+    "commit_created": false,
+    "pushed": false,
+    "hosted_ci": "not attributed to these changes"
+  },
+  "source_snapshot": {
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "3594911a71711ca8e8d2c80d3af020c3ff5033e3a34a97fee726fa12c5a50228",
+        "bytes": 3010
+      },
+      {
+        "path": ".prettierignore",
+        "sha256": "3ac9d97959754bf4b450f231e7f94395d8340e674c36481768405f10023e171a",
+        "bytes": 179
+      },
+      {
+        "path": "Cargo.lock",
+        "sha256": "5fc08c9c488170e2fc28791ddf759113abbbf50e64cf494b407ff026d1951cad",
+        "bytes": 110300
+      },
+      {
+        "path": "Cargo.toml",
+        "sha256": "e9a6cf01bca5fb39a4db573b8a90372aafb225a7fa724492a01d0a86f52157b5",
+        "bytes": 946
+      },
+      {
+        "path": "crates/daw-app/Cargo.toml",
+        "sha256": "0399c89d832c2bf7729d72cfd63893f6818b31e0d827c54078d5abc33cbe3ef1",
+        "bytes": 476
+      },
+      {
+        "path": "crates/daw-app/src/arrangement.rs",
+        "sha256": "25303867107a990e150ed30283d1bfbad10263817d165d36c57db1065c8a7740",
+        "bytes": 6621
+      },
+      {
+        "path": "crates/daw-app/src/arrangement_preparation_tests.rs",
+        "sha256": "3da77cb29c24c7b63ee79ce6ff4a11dc308a0ffb6eebf20cd4553b7e641c3015",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-app/src/launcher.rs",
+        "sha256": "c81c38de9cccbcd73b152ef4fe252ffb24a5631444612daf9beb3460827db520",
+        "bytes": 12962
+      },
+      {
+        "path": "crates/daw-app/src/launcher_preparation_tests.rs",
+        "sha256": "a82e3ab13f614230436acbd58b66988dc1f72beff212df5bb3fffc85845496ba",
+        "bytes": 3054
+      },
+      {
+        "path": "crates/daw-app/src/launcher_tests.rs",
+        "sha256": "4a709362caf71fefc06b8b7479e90239df118d8c8e17bf363625cc8d14b5e9b4",
+        "bytes": 6416
+      },
+      {
+        "path": "crates/daw-app/src/lib.rs",
+        "sha256": "f6eb4df59737a3f712a0513106e70c30ccfcc6d43984906bdd48cf1e4f589d4f",
+        "bytes": 5965
+      },
+      {
+        "path": "crates/daw-app/src/mixer.rs",
+        "sha256": "b399870ca5d44ad1bb345f8b490948eb15644086e9acab9b286182d71c18a4ee",
+        "bytes": 4506
+      },
+      {
+        "path": "crates/daw-app/src/offline.rs",
+        "sha256": "b2e8b8463f739dd82ce607b93501948383e36b99555e6b0103bd7b2adf818f44",
+        "bytes": 3762
+      },
+      {
+        "path": "crates/daw-app/src/piano.rs",
+        "sha256": "9817ec55b109d8d5f597795fc030a8eca42094ab42043eaa12b55fb8bfd05380",
+        "bytes": 1605
+      },
+      {
+        "path": "crates/daw-app/src/project_arrangement_document.rs",
+        "sha256": "0eb1b63507507930e10bd591caf652ac20dc3e948b47221bc446cbdd581ff2a0",
+        "bytes": 1795
+      },
+      {
+        "path": "crates/daw-app/src/project_file.rs",
+        "sha256": "451464310aae9fcba3e6dd66f419b72ced40a67c4998daca96064bf7f7d71efc",
+        "bytes": 21795
+      },
+      {
+        "path": "crates/daw-app/src/project_launcher_document.rs",
+        "sha256": "bac9aba8c48e80a087b79cd3e2a6793e0340943d187569290133f5992388d65a",
+        "bytes": 5008
+      },
+      {
+        "path": "crates/daw-app/src/project_piano_document.rs",
+        "sha256": "c7e5db20790ba431923d19538eefda911957c73b000ade2b53d4172f88e5dccc",
+        "bytes": 1781
+      },
+      {
+        "path": "crates/daw-app/src/project_render.rs",
+        "sha256": "f1b3a5bd11d692917712005fa6d5c45fd8ada98bab32501cc2f59407fcb5a1ef",
+        "bytes": 15348
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading.rs",
+        "sha256": "375439fa9e2813f3ee41a9e69e306b4864e5955e8f14ec6606221ab1c2f14c76",
+        "bytes": 18167
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank.rs",
+        "sha256": "e391e0c14dafe12149e25630b7c04df7fff45c9f40ab3c337b67ceb7ad7db941",
+        "bytes": 13628
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank/failure_tests.rs",
+        "sha256": "9a9a4dd6620c8ab53a427b14c2df4b94e7c9f9c05f6ab25f0ce5d211fdd9bdc8",
+        "bytes": 19770
+      },
+      {
+        "path": "crates/daw-app/src/sampler_session.rs",
+        "sha256": "3828031c9943d6c8b697d65c68e74942186aa1150f9e0772ebe878cee968e0b9",
+        "bytes": 18851
+      },
+      {
+        "path": "crates/daw-app/src/sequencer.rs",
+        "sha256": "d12eca9fe4afb503ac87d5ce9664a335ebe6c02b7af9da7734342135d5425924",
+        "bytes": 6793
+      },
+      {
+        "path": "crates/daw-app/src/sequencer_preparation_tests.rs",
+        "sha256": "9cecd6e135454e52d896688c00b9a6ab86d5f65aedc95da8b0c40972017f0f3d",
+        "bytes": 3367
+      },
+      {
+        "path": "crates/daw-app/tests/application_contract.rs",
+        "sha256": "3c7d52d72dfc376cb18da7325e0ef82e550751b292f4ee083c152d4e63d6ceae",
+        "bytes": 2679
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_application_contract.rs",
+        "sha256": "bf4f7fb632cacb59070953f5d5f6fa7b1a7d4b16222ec7d66e8c3a017d2c85a4",
+        "bytes": 7555
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_project_contract.rs",
+        "sha256": "08474a0c437cabd3ea0997a13b8701ccba4e763bea20a0271bf75d557e4ee682",
+        "bytes": 9155
+      },
+      {
+        "path": "crates/daw-app/tests/bank_preparation_contract.rs",
+        "sha256": "a0614bf81887ac3b5800ab9ab64d1e16165deed90b57081256a39f8e083fbd0e",
+        "bytes": 9217
+      },
+      {
+        "path": "crates/daw-app/tests/launcher_application_contract.rs",
+        "sha256": "cbf5bcf8bc5f3d8a19e049b4e24716c50ad30c9da75926723a60f0a93f6800db",
+        "bytes": 19778
+      },
+      {
+        "path": "crates/daw-app/tests/loaded_sampler_contract.rs",
+        "sha256": "26c1a96ba3dad02bcc74bd1dbbc977bd093856a0fb8351438e67ccaadb5ce130",
+        "bytes": 18117
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_acceptance_contract.rs",
+        "sha256": "8f98abf4dc230fec80a1d537eb1d45cd18115119d92bd6f4a2cd2645719c5d81",
+        "bytes": 13168
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_application_contract.rs",
+        "sha256": "0b787dec605e64c84a77f81af6bc5c98c2f707b1a331dedf489b9222198e86cc",
+        "bytes": 15479
+      },
+      {
+        "path": "crates/daw-app/tests/offline_contract.rs",
+        "sha256": "f909c10520fa999034e942cdd1a956d7c4e83a2f48a6ed2ddf0b8fb6dc57b12d",
+        "bytes": 4303
+      },
+      {
+        "path": "crates/daw-app/tests/piano_project_contract.rs",
+        "sha256": "5ee33b1820e019a15da9a3c66e0670eb144818c118026e911b2cbba8205fc4b2",
+        "bytes": 7883
+      },
+      {
+        "path": "crates/daw-app/tests/project_persistence_contract.rs",
+        "sha256": "23aec75af430f7f03490850b064c500d145b562c4126baccfe55062054d4daa9",
+        "bytes": 15092
+      },
+      {
+        "path": "crates/daw-app/tests/project_v2_contract.rs",
+        "sha256": "a56889d07c9c2b4cd6078e9ea4801cdd130d360cf81aca6d887ea9c2eea3c800",
+        "bytes": 10214
+      },
+      {
+        "path": "crates/daw-app/tests/sample_loading_contract.rs",
+        "sha256": "daea66f330a8cae5cfbc6defa3462dae4007f2627375abcd2657fdb3939e92a7",
+        "bytes": 16160
+      },
+      {
+        "path": "crates/daw-app/tests/sampler_application_contract.rs",
+        "sha256": "28008a5e167051980a4da407a44f99f82b671d17985664e5874548a87c8b0738",
+        "bytes": 7335
+      },
+      {
+        "path": "crates/daw-app/tests/scene_export_contract.rs",
+        "sha256": "0fc19abf4c50fb3860bc6f5619dc77a0ef3241361b6a43f3f20cd93608396b4b",
+        "bytes": 12447
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_acceptance_contract.rs",
+        "sha256": "1e613e69bac071991f61c5af9f81a6c6039ebf0c9b3f4b7ddf3f29be7b5b56f3",
+        "bytes": 14278
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_application_contract.rs",
+        "sha256": "ecb1554382a212b6436c63cf9e1a7319d85d2474b7080bc4b02e1af558288cc1",
+        "bytes": 21416
+      },
+      {
+        "path": "crates/daw-app/tests/support/launcher_projects.rs",
+        "sha256": "86579683fc55a46c8ac93f1449376d008d42ccad149df673ffae1d71edd5cc81",
+        "bytes": 2702
+      },
+      {
+        "path": "crates/daw-app/tests/support/sample_files.rs",
+        "sha256": "d9d80251e3cf326fd397077c4d421740dd2271d2c1685e3fd76c51819ec18e4d",
+        "bytes": 981
+      },
+      {
+        "path": "crates/daw-app/tests/support/wav_fixtures.rs",
+        "sha256": "2dff6a038bdbe48978ea985e190e4845aa4c33cf4f97294c365c969528bd13dc",
+        "bytes": 1544
+      },
+      {
+        "path": "crates/daw-audio/Cargo.toml",
+        "sha256": "f043888200744edb2b52195a434b1df9bd4dd2d53420dd6ecbca7d6f5fdbb391",
+        "bytes": 475
+      },
+      {
+        "path": "crates/daw-audio/src/arrangement_test_support.rs",
+        "sha256": "34125f1abcb04aa9bd827f1ba3b1d65fa2eecff0c5d97385d3f4f72a120392a4",
+        "bytes": 2012
+      },
+      {
+        "path": "crates/daw-audio/src/launcher_test_support.rs",
+        "sha256": "50efa68a7bc9faebb10742c643ef6ae7a26abe0e7640e0050b99ec34d96900db",
+        "bytes": 1669
+      },
+      {
+        "path": "crates/daw-audio/src/lib.rs",
+        "sha256": "fbbe3e7dbbf2e9f2df1ec59c35509cce9f5d7519067f2ef1907de73ea58ba659",
+        "bytes": 8461
+      },
+      {
+        "path": "crates/daw-audio/src/metrics.rs",
+        "sha256": "e417d7c79ca1ad71da8e308bb14d5ef638e430962e28d284d5bff76873594421",
+        "bytes": 4943
+      },
+      {
+        "path": "crates/daw-audio/src/native.rs",
+        "sha256": "34f363ce646d2167db0c783173056e851851a7d00c14f7e6e9a1a8f3baedfc3c",
+        "bytes": 21271
+      },
+      {
+        "path": "crates/daw-audio/src/native_arrangement_tests.rs",
+        "sha256": "f72de489c0e0c65b38c5a07681d11c44480aa9ac20a12d8e0b46d3c3481c0ce3",
+        "bytes": 8246
+      },
+      {
+        "path": "crates/daw-audio/src/native_launcher_tests.rs",
+        "sha256": "fbdd0505d4d3e3c39437e939f6bc47a97214971548e879240d52890b5521a929",
+        "bytes": 10935
+      },
+      {
+        "path": "crates/daw-audio/src/native_mixer_tests.rs",
+        "sha256": "1b1850481631e3b3906d353bd127b85267c861ed7274599d3866530802c3a02d",
+        "bytes": 6727
+      },
+      {
+        "path": "crates/daw-audio/src/native_sequencer_tests.rs",
+        "sha256": "42a2c68e4862833f7bea9ce908b9f619224c0522b7584495b00586af17534baf",
+        "bytes": 8996
+      },
+      {
+        "path": "crates/daw-audio/src/realtime.rs",
+        "sha256": "9cb45343e22bf72c38214bd5914b6fad38e79f13510dada753373cbfb9b121b1",
+        "bytes": 21668
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_arrangement_tests.rs",
+        "sha256": "1bb7942a2b041f083fac6e815d1f1dd55c3a8cecbcd8f39f03a1dcd56e52d11b",
+        "bytes": 4622
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_launcher_tests.rs",
+        "sha256": "51bf3b7dcfc5dd95695b5d44684dc230b4bf567a09ebc7c24fa4edc64f5a2a86",
+        "bytes": 6614
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_mixer_tests.rs",
+        "sha256": "e1707bfa6497668e2d3be124c2c777625221df328dc997b58d17a72e8cfaa89e",
+        "bytes": 5385
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_sequencer_tests.rs",
+        "sha256": "0cf53c609f959d6e77871bb0f0bee2cc84acdbc432390d758a19aae4b87c986a",
+        "bytes": 4981
+      },
+      {
+        "path": "crates/daw-audio/src/service.rs",
+        "sha256": "4d4fda90f0ba9ff6c96e99137733c33c01f3dabb3a5d00358e5d335533236769",
+        "bytes": 43099
+      },
+      {
+        "path": "crates/daw-audio/src/service_arrangement_tests.rs",
+        "sha256": "b529fb8e35d749fae31dfcafcdcbdc8e8ad72de32226e99b8401eca2edd00030",
+        "bytes": 3578
+      },
+      {
+        "path": "crates/daw-audio/src/service_launcher_tests.rs",
+        "sha256": "d710668f8ad198f729cf35df602763640ef00fb6ba6d77c5e21ca97a3b445a34",
+        "bytes": 4977
+      },
+      {
+        "path": "crates/daw-audio/src/service_mixer_tests.rs",
+        "sha256": "d52fbafb9267bf35110b97452dc29aeb8074e4070c9be9f00887ba92128db8ea",
+        "bytes": 4337
+      },
+      {
+        "path": "crates/daw-audio/src/service_sequencer_tests.rs",
+        "sha256": "a226dac4cae0a8929f1921af64f08ca190be9afe1e4c29a4771d3add9478ed1f",
+        "bytes": 4121
+      },
+      {
+        "path": "crates/daw-audio/tests/arrangement_service_contract.rs",
+        "sha256": "82898ccccd9d9a3e29786393b947fdc51602aaa041d7cee9da0b9f96a9a6be0e",
+        "bytes": 6252
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_memory_contract.rs",
+        "sha256": "6057954e15c8a8c91e1b8c92bc23609b4d71d879b199026968a159f33489e738",
+        "bytes": 4728
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_service_contract.rs",
+        "sha256": "15b3136f60e7f54262c92e2396672d6308ee34bf2756f3247412cd623895a61a",
+        "bytes": 12553
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_memory_contract.rs",
+        "sha256": "43636bd029e9bc145460bd80e2a2da0a359873a5e0540ac139bb677059d1eeb1",
+        "bytes": 3458
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_service_contract.rs",
+        "sha256": "471edbf3f23caf7727ad8e2b264bf809f3a3df8a8b27ae1da2ca623ca9ce2de8",
+        "bytes": 11144
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_memory_contract.rs",
+        "sha256": "bee7b3d06773bcd49ba2544ddf86a333178fce7437c98d5db6ba7b0df3021709",
+        "bytes": 6179
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_service_contract.rs",
+        "sha256": "b79e73085700406f32e7660b9c6f3213b2886bc98ef099593f49ebf257ae37fd",
+        "bytes": 7027
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_memory_contract.rs",
+        "sha256": "421739a46f7ab8ecd20cbba274513e1d8040a34c711c9db06b16fdc184de5e1e",
+        "bytes": 4176
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_service_contract.rs",
+        "sha256": "b1cba41210058731c0e0a3dcaaa2834f7d2a9d36f2d83ae1cc260d3f22d2d12a",
+        "bytes": 12012
+      },
+      {
+        "path": "crates/daw-audio/tests/service_contract.rs",
+        "sha256": "3409db181e2409dd055087096e6f495ac08aae61eff86a47ff73ea45bc4ac257",
+        "bytes": 9213
+      },
+      {
+        "path": "crates/daw-audio/tests/sine_service_contract.rs",
+        "sha256": "175e3a34a205cfbdd2d097cf28b9d8fcb156a27341131f0bcfeae21dd1a1eadc",
+        "bytes": 2680
+      },
+      {
+        "path": "crates/daw-cli/Cargo.toml",
+        "sha256": "681287bf540ef07a593a4c71501699b7b1d530bdcdbe42cba63b6e41b05c6288",
+        "bytes": 614
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics.rs",
+        "sha256": "6f0960a5c000d55d95c1ea8e49934cb52aab07ea7056fcf049212bbea72d51d2",
+        "bytes": 8824
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_bench.rs",
+        "sha256": "7d8d1c8aa3c9c37e1b7bcbe82d622b9a838b961e7761ba6421509548af436466",
+        "bytes": 11732
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_native.rs",
+        "sha256": "f52ee7be9421b588039463bbc552b76e2ac765b1efe937f0baac7a67ef8ec42f",
+        "bytes": 12699
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_bench.rs",
+        "sha256": "acc693f0ed995f6b67ffbd165ca9576727d0a0f1cad0ca61d59749b62af06c48",
+        "bytes": 19620
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_native.rs",
+        "sha256": "a6db57d7a61b6325de74dec213a17ea6161252cf4529c6d85c6afafbe3899236",
+        "bytes": 21755
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_bench.rs",
+        "sha256": "719811104850cd5df5a66969ec796a68dffdd88a5f60366ec2612fa9076815f1",
+        "bytes": 10565
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_native.rs",
+        "sha256": "5f8d3a8a83f748619763661cf535b96da93de91c9e7e64cc0f8e8c1e7b681f86",
+        "bytes": 19735
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler.rs",
+        "sha256": "a122bb1a1b44f7199dc89955f9cb742bc6f851ca7d30da321da9eb966a9ba2ae",
+        "bytes": 11066
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler_native.rs",
+        "sha256": "e1716fa5ccf40fab6e1a50cd752499719b06925fb5d0e2cc5dcc594b0c7d1ce4",
+        "bytes": 19210
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_bench.rs",
+        "sha256": "ca84a847395883f3378d0ac1b058e59908851084e9c4fef513e2aad196f5462a",
+        "bytes": 15317
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_native.rs",
+        "sha256": "e8fcfa05d65f98e4b4de98f5e6e1d3916686d519cd059725218949abd32a4de2",
+        "bytes": 22082
+      },
+      {
+        "path": "crates/daw-cli/src/export.rs",
+        "sha256": "0f6a6f2a460a21ac45d62b07d04bb39946fbeb4c3464a4e4d679d3ab58c79e19",
+        "bytes": 6808
+      },
+      {
+        "path": "crates/daw-cli/src/main.rs",
+        "sha256": "963361c61744af5089dcfc6272d09d63d2b675fbff44866e12528f59f05485ec",
+        "bytes": 14309
+      },
+      {
+        "path": "crates/daw-cli/src/project_commands.rs",
+        "sha256": "a23760da44ee342f6c3365993d4c3b99a1458c9d7874ac1351081822272790ae",
+        "bytes": 3896
+      },
+      {
+        "path": "crates/daw-cli/tests/arrangement_memory_contract.rs",
+        "sha256": "fffec6c8236e59320dcea6f82276151753f49ccabe13bb59d1aa2349ee0b6e3c",
+        "bytes": 4518
+      },
+      {
+        "path": "crates/daw-cli/tests/diagnostics_contract.rs",
+        "sha256": "853e0055bd293d609ccbbdb58618a6d9b302bb5be6c7c6f5b1abfb8bc02056ee",
+        "bytes": 13314
+      },
+      {
+        "path": "crates/daw-cli/tests/export_contract.rs",
+        "sha256": "b918dcd509fe6854a3645bc8d19bb004cf4675298179a12871d92e805b1a70d4",
+        "bytes": 9034
+      },
+      {
+        "path": "crates/daw-cli/tests/piano_memory_contract.rs",
+        "sha256": "4be2d73cbf0b84ce04479829f47ab63cc1bd037987fcf8d92219388863e11544",
+        "bytes": 1824
+      },
+      {
+        "path": "crates/daw-cli/tests/project_contract.rs",
+        "sha256": "6714fbe5c467e289ccd9a690c66c03e0682212c8e7c4bf9284dba49ceed2b499",
+        "bytes": 4587
+      },
+      {
+        "path": "crates/daw-cli/tests/sample_loading_memory_contract.rs",
+        "sha256": "7ee8262016ceb40d917d5213eafa7e209a195368c22aff4e3ebcff23b85411aa",
+        "bytes": 15710
+      },
+      {
+        "path": "crates/daw-cli/tests/scene_project_contract.rs",
+        "sha256": "d91926de32199f8130c065889c1e184b58e218ecb7f9bef6a60b7d32a647e7e9",
+        "bytes": 6086
+      },
+      {
+        "path": "crates/daw-cli/tests/smoke.rs",
+        "sha256": "0ae14c1f6b3698ba65518ca1d6cfeba60c037566ab7b3e47cdb5e828557337ae",
+        "bytes": 1425
+      },
+      {
+        "path": "crates/daw-domain/Cargo.toml",
+        "sha256": "ee430a859653e5d533c5537415dbe1dec141f129b194d7e48181c12f8a7aedfe",
+        "bytes": 161
+      },
+      {
+        "path": "crates/daw-domain/src/arrangement.rs",
+        "sha256": "bb4d481b46d8f4bc31491b96925e6b87b1100ddfb8dc4e2da4de55223fcb743c",
+        "bytes": 7848
+      },
+      {
+        "path": "crates/daw-domain/src/clips.rs",
+        "sha256": "38f945daa675293d018ac743680b5ead2ac71cf42174af4f57009a9e5030d644",
+        "bytes": 7605
+      },
+      {
+        "path": "crates/daw-domain/src/lib.rs",
+        "sha256": "4b6b0341f41f83ee8ff3c094a233735bdbcfbd0c2deec9e706374c03c42e1e71",
+        "bytes": 8841
+      },
+      {
+        "path": "crates/daw-domain/src/mixer.rs",
+        "sha256": "8af6bc0d9fa94bd2ab99aed85672d268e7efc918b6459789f5e7cdc45f5f6572",
+        "bytes": 3194
+      },
+      {
+        "path": "crates/daw-domain/src/pattern.rs",
+        "sha256": "30a155566c84f1cce93ce57727a209056351e98769274a5160432d7289b9e85d",
+        "bytes": 3689
+      },
+      {
+        "path": "crates/daw-domain/src/piano.rs",
+        "sha256": "b6fc7cb601bcbb3926f5766212c201875fc94453ba390d1d6c5342b45846885f",
+        "bytes": 3320
+      },
+      {
+        "path": "crates/daw-domain/tests/arrangement_contract.rs",
+        "sha256": "8258f7057e8f6d75a00debbf2c9fb2b5f55ff663ac591299aef66c6261e5c0be",
+        "bytes": 11486
+      },
+      {
+        "path": "crates/daw-domain/tests/clips_contract.rs",
+        "sha256": "bc7114e7cc9749d8c6bd6541b7dbdb8799b0af3efa674a9e0f5d48d06abe9454",
+        "bytes": 8859
+      },
+      {
+        "path": "crates/daw-domain/tests/mixer_contract.rs",
+        "sha256": "beef4708becc2239001062f6d115428c8e9f7370a058ab1baa86ff871475b796",
+        "bytes": 2584
+      },
+      {
+        "path": "crates/daw-domain/tests/pattern_contract.rs",
+        "sha256": "aa00f8b7338940e7c6203dd064e2462549df693582a0a1278b3967690dd4ebb7",
+        "bytes": 6712
+      },
+      {
+        "path": "crates/daw-domain/tests/piano_contract.rs",
+        "sha256": "9f89d622fbfb5a67653371cdafe5670f3396bb1422d268cf59eea37c25f2c8e2",
+        "bytes": 1801
+      },
+      {
+        "path": "crates/daw-domain/tests/project_arrangement_contract.rs",
+        "sha256": "5e6209dd53ec9b0fc851e3b6be3f08e13a2b901477b566e33d4dee057f6aae67",
+        "bytes": 1269
+      },
+      {
+        "path": "crates/daw-domain/tests/project_launcher_contract.rs",
+        "sha256": "c026fe6b1b5dc0f4b9484fb807a32f39ac7c0b4e7d795b27c777210cf98d11ce",
+        "bytes": 2187
+      },
+      {
+        "path": "crates/daw-engine/Cargo.toml",
+        "sha256": "4466ec2df843ae6dcb4ad415cac9cb93eb3211da070fe259f4710a7d4666c7d1",
+        "bytes": 205
+      },
+      {
+        "path": "crates/daw-engine/src/arrangement.rs",
+        "sha256": "bb8e5bfa4f90bbc9df7cb819565fa30b6d7602a30f28bb5527caeb176bcfaee8",
+        "bytes": 11594
+      },
+      {
+        "path": "crates/daw-engine/src/gain.rs",
+        "sha256": "c5a1ff6fb10b8ca492b399e024c65bf0ccefd54c661399bd5195fe8822cfcded",
+        "bytes": 1862
+      },
+      {
+        "path": "crates/daw-engine/src/launcher.rs",
+        "sha256": "667c5f489cd52de4565c9786f47260b6be5fbb28b6d57060913fd7822d98f672",
+        "bytes": 13088
+      },
+      {
+        "path": "crates/daw-engine/src/launcher_tests.rs",
+        "sha256": "3945429c8a51ce4d76201ae6221bc10b9dbf06450b6a3f9159a95190cd927a68",
+        "bytes": 14188
+      },
+      {
+        "path": "crates/daw-engine/src/lib.rs",
+        "sha256": "4d68c8adb7edcd4f3dba3b5fa651abeeedfb8419cc32115c52ac2ff18234507c",
+        "bytes": 35714
+      },
+      {
+        "path": "crates/daw-engine/src/mixer.rs",
+        "sha256": "4e22584d21d4e4214a519375305f8d0a9cd78526d611248033a88d3be8fcdebb",
+        "bytes": 9706
+      },
+      {
+        "path": "crates/daw-engine/src/oscillator.rs",
+        "sha256": "3c67065e00abbd72d561bd454912c74987d8cbb440351c9101c5d4c686097712",
+        "bytes": 1688
+      },
+      {
+        "path": "crates/daw-engine/src/piano.rs",
+        "sha256": "b3091d97cc3a427e6e88629451f7d04b375e53b0fd0779d1025f1114f3fcb850",
+        "bytes": 6898
+      },
+      {
+        "path": "crates/daw-engine/src/sample.rs",
+        "sha256": "4702ba1b2e0175590004483c728141d8f721ea2e1893aaad2c58de99da60a430",
+        "bytes": 4105
+      },
+      {
+        "path": "crates/daw-engine/src/sampler.rs",
+        "sha256": "1450b3f34e1505d2f619f2b7e63ba4549ae5feb206bf049ff7d1d077c812eaf7",
+        "bytes": 11621
+      },
+      {
+        "path": "crates/daw-engine/src/sequencer.rs",
+        "sha256": "fc68e681d23e6030cc5a55f54387c0f54287270f483672bc796238fb685edffd",
+        "bytes": 23342
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_contract.rs",
+        "sha256": "299932a180ce3ab5c8588dc969016d7492fc114ac32f3fb80220919360829edf",
+        "bytes": 9896
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_reference.rs",
+        "sha256": "d82f4190ff08e161e796e518f9d161861456b83e6ddaf36703e007356c09408f",
+        "bytes": 11299
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_contract.rs",
+        "sha256": "7a1a8e1c3976cf45afc958f7cba55ae1b664b0271bfc4c39a31412d680c1b133",
+        "bytes": 14592
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_reference.rs",
+        "sha256": "57a7b9277dce789364546103383aae65bf3960ca7106d4fc1d3d203cbe83b9d5",
+        "bytes": 12729
+      },
+      {
+        "path": "crates/daw-engine/tests/mixer_contract.rs",
+        "sha256": "cfff7c53327461ca4beab3a3a7e82328dcf405964adcec2cf68ff7622f97a388",
+        "bytes": 19698
+      },
+      {
+        "path": "crates/daw-engine/tests/oscillator_contract.rs",
+        "sha256": "396130c3cb4bf5be5d87e13e15da00863aedb4cc941a883e0c37bbd905fecfed",
+        "bytes": 6951
+      },
+      {
+        "path": "crates/daw-engine/tests/piano_contract.rs",
+        "sha256": "07c01232536cc331c45c0f47a946e6250d3b3d1f8e7f24f3e8c2f388603807bb",
+        "bytes": 6366
+      },
+      {
+        "path": "crates/daw-engine/tests/ramp_contract.rs",
+        "sha256": "3b8eea47efc8cca0f4a3d2e3aa92e609f79ddc47f1bd0b9e6b0c220c2713d91e",
+        "bytes": 5289
+      },
+      {
+        "path": "crates/daw-engine/tests/render_contract.rs",
+        "sha256": "c36be622771bc6827ee2cf91131e097af109d7dcc4540215e19b7fff1eddc3fa",
+        "bytes": 5279
+      },
+      {
+        "path": "crates/daw-engine/tests/sample_resource_contract.rs",
+        "sha256": "30a9f4ead45609811483965383e28bd22224c4abc5e534d720cfb51142747f36",
+        "bytes": 3538
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_contract.rs",
+        "sha256": "65e1eb38087a066217040d7d5dcabbce8664018aff7d099faf5056b8a9435c34",
+        "bytes": 9585
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_engine_contract.rs",
+        "sha256": "73f9ec8a03ff65964480e6afcad223b157620e358a5c9c1b2598410cb3f5b692",
+        "bytes": 14249
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_contract.rs",
+        "sha256": "aead2a0c997c33412152b88d678957bd22ca85605100b6401d2c11844efe96b9",
+        "bytes": 13142
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_reference.rs",
+        "sha256": "3d041d5f5689142bee2dc04e60a63346a9a67cec5f337695868055afb6913365",
+        "bytes": 9456
+      },
+      {
+        "path": "crates/daw-engine/tests/support/arrangement_fixtures.rs",
+        "sha256": "fd34340abbcdaa246b2dea636dedb010948afc5d10358b4420c9ea3df64c334c",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-engine/tests/support/sampler_fixtures.rs",
+        "sha256": "ace5243cfb255f7d85d1de139e17f88cedf768778ad8c47679275dd86fd6b006",
+        "bytes": 491
+      },
+      {
+        "path": "eslint.config.js",
+        "sha256": "be509a05372ebb40c371665fc8db81ba8c458d5051c80740c06fbb7628fd748d",
+        "bytes": 667
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "abccdceae11e9a00dcf184d6039b2e55fc8397cdf4204c883ddeb2b61ba4cfbd",
+        "bytes": 129991
+      },
+      {
+        "path": "package.json",
+        "sha256": "b6aa1da4a4e58c31b83a6d87d3bd6551cf9914c60b3d178b913edde66f9a3c64",
+        "bytes": 1443
+      },
+      {
+        "path": "scripts/check.mjs",
+        "sha256": "4de031997915bc3a1a24f17c8842f963831627a3df5c9f398a2977c234f3834c",
+        "bytes": 2582
+      },
+      {
+        "path": "scripts/desktop-smoke.mjs",
+        "sha256": "3662227a6b07be803ed06352f64e7c9d6422710f3776e8fcf4f2866ecd74030e",
+        "bytes": 9585
+      },
+      {
+        "path": "scripts/desktop-smoke.ps1",
+        "sha256": "23cd4979b2113ef73ce9ff3c95531e4ff47d6d30d6cd56d57d0db4c5f3ab5c75",
+        "bytes": 2138
+      },
+      {
+        "path": "scripts/doctor.ps1",
+        "sha256": "b40f4ea0ee23621a8b94da44bd35910823fec7770147b124258b19acf16be691",
+        "bytes": 4035
+      },
+      {
+        "path": "scripts/sampler-stereo-fixture.mjs",
+        "sha256": "c6df98985c8aad72bf8ce026e3aa5ce9a400c58afa8fc8f2e11f094200af06dd",
+        "bytes": 2007
+      },
+      {
+        "path": "scripts/sequencer-fixtures.mjs",
+        "sha256": "2de7839e1c768568dc9387b95d915f4e707fe93596077b551b018a551bd8cf35",
+        "bytes": 3247
+      },
+      {
+        "path": "src-tauri/.gitignore",
+        "sha256": "8a460714d8a02659573400de0c2f2dcc756e63ca511497c3b8f068b63657bb01",
+        "bytes": 90
+      },
+      {
+        "path": "src-tauri/Cargo.toml",
+        "sha256": "dab7d1277810e357c0d1a935ac8d06e9ef298f00f55ab0b2a47c4cf770da4bd5",
+        "bytes": 687
+      },
+      {
+        "path": "src-tauri/build.rs",
+        "sha256": "66128dd619ed4c416d79861c5e4e3091019b6496bf100b00d9f60ee4d2506116",
+        "bytes": 939
+      },
+      {
+        "path": "src-tauri/capabilities/default.json",
+        "sha256": "1a709a4bef47909784425b42109e124e59a47df8a9e2fe87ccb93df69b7c1399",
+        "bytes": 1611
+      },
+      {
+        "path": "src-tauri/icons/128x128.png",
+        "sha256": "eeebf55d8ffe07348786b9057af253e3ca08c56b6a8f8893826381430e3c0b7b",
+        "bytes": 11059
+      },
+      {
+        "path": "src-tauri/icons/128x128@2x.png",
+        "sha256": "2998b41d0c9278b08e8b3874e094920034fe983a46053c9d62764225f58ab7b0",
+        "bytes": 23137
+      },
+      {
+        "path": "src-tauri/icons/32x32.png",
+        "sha256": "aaa96d0c53b756b77c7f46aeb72290f42256c786c69be68f6bcdeb9c7492a48e",
+        "bytes": 2225
+      },
+      {
+        "path": "src-tauri/icons/Square107x107Logo.png",
+        "sha256": "33446a858d982a529554e562114673f8b15620588137cf0bf6c56a7441c78cd7",
+        "bytes": 9202
+      },
+      {
+        "path": "src-tauri/icons/Square142x142Logo.png",
+        "sha256": "633d6dba504faa844b309e01272386e4523cddd4a3639c77c0eb5d2ce3eac752",
+        "bytes": 12530
+      },
+      {
+        "path": "src-tauri/icons/Square150x150Logo.png",
+        "sha256": "d90061ad71e6f5882b759d80cf58cc16aa5021fa29ba4b2614adea982a4d7ee5",
+        "bytes": 13032
+      },
+      {
+        "path": "src-tauri/icons/Square284x284Logo.png",
+        "sha256": "5feaa4f18f404843551756dd2791d7654ef471b6b007767ae40f60c7aebcad5b",
+        "bytes": 25943
+      },
+      {
+        "path": "src-tauri/icons/Square30x30Logo.png",
+        "sha256": "68bc1b585f5685e0922f14b1ca7eb2d618213c684c89e759c6a5eb8578c3fe8d",
+        "bytes": 2078
+      },
+      {
+        "path": "src-tauri/icons/Square310x310Logo.png",
+        "sha256": "5df8d779ab57c63ee06ed237b94c3c0954711e88117dccfa72b2aec5d83b0d80",
+        "bytes": 28507
+      },
+      {
+        "path": "src-tauri/icons/Square44x44Logo.png",
+        "sha256": "c46208286b1ea1b4841b714972f3cb0a8abc6d3bfa71a29238f7b4d62f511f89",
+        "bytes": 3419
+      },
+      {
+        "path": "src-tauri/icons/Square71x71Logo.png",
+        "sha256": "cb0ea93cbd13509d32c6bc06da71687e73d673d166fde91b23061771abe16b86",
+        "bytes": 6027
+      },
+      {
+        "path": "src-tauri/icons/Square89x89Logo.png",
+        "sha256": "2208da1d741a20e902a59d7c39a5e58af74ec823db13113bf8ac6f555fa25bca",
+        "bytes": 7551
+      },
+      {
+        "path": "src-tauri/icons/StoreLogo.png",
+        "sha256": "9f84d0ce09df51bac0a4855042b3e49b190cc2b9761cd5eab61ebec5cd343820",
+        "bytes": 3971
+      },
+      {
+        "path": "src-tauri/icons/icon.icns",
+        "sha256": "1535d355994f8ee82da91384d2a29e04d5b4440f3e6051b5c8b06e7a62283693",
+        "bytes": 277003
+      },
+      {
+        "path": "src-tauri/icons/icon.ico",
+        "sha256": "e38ca88e1d5490f3dcbc3c3fa525f7fcb7b80fff3cb2f3a4eb1b2d018c0915c1",
+        "bytes": 37710
+      },
+      {
+        "path": "src-tauri/icons/icon.png",
+        "sha256": "6413bfe9d546e5225fc9256a0ecec48df3a1272ea4bdc91c15b8e000222a95d3",
+        "bytes": 49979
+      },
+      {
+        "path": "src-tauri/src/bin/bindings.rs",
+        "sha256": "54924011512ac920d162d185a53b88146714958980cdd33b6bf449134ddea82f",
+        "bytes": 667
+      },
+      {
+        "path": "src-tauri/src/ipc/arrangement_dto.rs",
+        "sha256": "1ba16a2ed574bb2ddb504aaf1e828dcd72f9b5c7f207a0b1c9a3c1605d094d84",
+        "bytes": 4818
+      },
+      {
+        "path": "src-tauri/src/ipc/command_names.rs",
+        "sha256": "3c248c9a2d649444a4c80ac7e037898c11e823919c3c184f5c4c1c9182dce460",
+        "bytes": 1109
+      },
+      {
+        "path": "src-tauri/src/ipc/commands.rs",
+        "sha256": "aba200172a2cd4c21c0e20ba1b8ac05d6139ff2896960c179420ae7f95070358",
+        "bytes": 13770
+      },
+      {
+        "path": "src-tauri/src/ipc/dto.rs",
+        "sha256": "7b5ec0ef5828426e63e436a250c0c049e673c4643bc3dab2742a05702cd2ebae",
+        "bytes": 24574
+      },
+      {
+        "path": "src-tauri/src/ipc/launcher_dto.rs",
+        "sha256": "1f1ccf906a2647e98a082a8659c1d4b6e88a68484e6c8339519d2025a6b095f6",
+        "bytes": 15685
+      },
+      {
+        "path": "src-tauri/src/ipc/mod.rs",
+        "sha256": "edf7ea9a65acfe29db7766ffea54b408083eaebc79bf2949d80bef7d27f2f933",
+        "bytes": 2140
+      },
+      {
+        "path": "src-tauri/src/ipc/piano_dto.rs",
+        "sha256": "214c4076f613d6935a80c09a8a39b15225874ba04d67db74af1ce82953c50995",
+        "bytes": 3392
+      },
+      {
+        "path": "src-tauri/src/ipc/project_dto.rs",
+        "sha256": "020b34c181da3157010ee172ec41b964f09d22707af747e918d467068f117d76",
+        "bytes": 5232
+      },
+      {
+        "path": "src-tauri/src/ipc/state.rs",
+        "sha256": "cf9f064c594b25d4371ce347e4ed8fb9692099f6286e18d1f18a0d8b6b8da86e",
+        "bytes": 1675
+      },
+      {
+        "path": "src-tauri/src/lib.rs",
+        "sha256": "c3a5ccd64f97e8568e145d9903defd32cdddf7d747d29f6e1fe2649a0c038ee4",
+        "bytes": 1351
+      },
+      {
+        "path": "src-tauri/src/main.rs",
+        "sha256": "469bccdd097c209ef4912f006d1fc94f2fc33308796c23365ccfd1089956a0e7",
+        "bytes": 218
+      },
+      {
+        "path": "src-tauri/src/snapshots.rs",
+        "sha256": "2556a354d93413a4747a3d9cd758b2c8e83a95ef03a06dfe461ce70f076ed82c",
+        "bytes": 2117
+      },
+      {
+        "path": "src-tauri/tauri.conf.json",
+        "sha256": "97c566c569f0c5ae4ec5725c36ee9e03cad5c900d6d188b72f531622ac9bb5d9",
+        "bytes": 1259
+      },
+      {
+        "path": "src-tauri/tests/arrangement_acceptance_contract.rs",
+        "sha256": "c5b3d1362780ce9de91b50324f8334c751cf868848211b462faf09c9df21203d",
+        "bytes": 6898
+      },
+      {
+        "path": "src-tauri/tests/ipc_contract.rs",
+        "sha256": "117d77f90d095cdd41632a607ee6e60537abed07f403213a2f5af3612cb996e2",
+        "bytes": 19376
+      },
+      {
+        "path": "src-tauri/tests/launcher_acceptance_contract.rs",
+        "sha256": "3129a4feebc46a0986284c58a85d1bc58fc88dc8cca1041daf2885b5018480ce",
+        "bytes": 19946
+      },
+      {
+        "path": "src-tauri/tests/launcher_ipc_contract.rs",
+        "sha256": "5b0657e8a02b1beaa708b7b8ce7cdab528f978cdd9e7639984088765abc78e79",
+        "bytes": 11317
+      },
+      {
+        "path": "src-tauri/tests/piano_ipc_contract.rs",
+        "sha256": "ab07f10ec0b8af050dba7b915b479640a3f2359f5248bcf82370a9c8d0ddfc95",
+        "bytes": 4764
+      },
+      {
+        "path": "src-tauri/tests/project_ipc_contract.rs",
+        "sha256": "7d33db627c1b672d652734fc7d8678e20ef5637c47f31558133ff8bd8562c892",
+        "bytes": 7903
+      },
+      {
+        "path": "src-tauri/tests/sequencer_ipc_contract.rs",
+        "sha256": "83c6532fda18d7bdea0dd15a6e0272f77ae348c9e19d76c9cf12c10e12c0a89c",
+        "bytes": 9403
+      },
+      {
+        "path": "src-tauri/tests/snapshot_publication.rs",
+        "sha256": "93bafcc2a3b903b378405608f200b67fc3315a07f42a90fcbd84f864369f67e5",
+        "bytes": 1699
+      },
+      {
+        "path": "src-tauri/tests/support/launcher_reference.rs",
+        "sha256": "00cc68f3b31ecf0fa5b7830a27e4a8275cd56ae17b645be51337107042eca11f",
+        "bytes": 7560
+      },
+      {
+        "path": "src/app/App.test.tsx",
+        "sha256": "06ee04927134e67ac3b72f9eced469781907fd0fa3661270a7dee38142e22659",
+        "bytes": 96308
+      },
+      {
+        "path": "src/app/App.tsx",
+        "sha256": "12f883da0fb44f7b146a32fbf06573fb38d7207027f99a43555a9850021517c3",
+        "bytes": 3454
+      },
+      {
+        "path": "src/app/styles.css",
+        "sha256": "f7a167cff4b091c828798fed762ee78dc084dc6a6246a0178013af6b6c5721e0",
+        "bytes": 8813
+      },
+      {
+        "path": "src/features/audio/ArrangementPanel.tsx",
+        "sha256": "a196f6f441a7c01b253c6250528a7ed4836c72717999aaa95c8947837eb3a7fe",
+        "bytes": 8549
+      },
+      {
+        "path": "src/features/audio/AudioPanel.tsx",
+        "sha256": "4287906e6cb73d0b58f9a317bad27cf26c64481259dbeed0786492088ae9a58b",
+        "bytes": 3382
+      },
+      {
+        "path": "src/features/audio/LauncherPanel.tsx",
+        "sha256": "1c227640532c5882f68a92ba6f17a40a28a1db160944206345855dca614be1b7",
+        "bytes": 13819
+      },
+      {
+        "path": "src/features/audio/MixerPanel.tsx",
+        "sha256": "11876cf00e32b00f0f4884e3eeded5dc3a30517de7b93ce20b210516532fdcb6",
+        "bytes": 8021
+      },
+      {
+        "path": "src/features/audio/PianoPanel.tsx",
+        "sha256": "d45ad1004c0355af19a70e8870db5ab450640a4e1ffcad67061ec372e526cd65",
+        "bytes": 12453
+      },
+      {
+        "path": "src/features/audio/SamplerPanel.tsx",
+        "sha256": "9daedc6354263c0dbef48a2acbf2dd64ac338ec7145e0736bac9605492d07858",
+        "bytes": 8921
+      },
+      {
+        "path": "src/features/audio/SequencerPanel.tsx",
+        "sha256": "5efe3ba19b9b0489d3dd26f64125048d2e993a57420bd6c0a77cc1bf6e1c89d8",
+        "bytes": 7270
+      },
+      {
+        "path": "src/features/audio/launcher-observation.ts",
+        "sha256": "9c909b328b87886cf7f49fcd70dda415718cf4b05a60686ffc750b66a9651c11",
+        "bytes": 988
+      },
+      {
+        "path": "src/features/audio/mixer-observation.ts",
+        "sha256": "27439ee0f61aefe6ec99a938d659dc20589bd05b10b9002041b292af405066d3",
+        "bytes": 825
+      },
+      {
+        "path": "src/features/audio/pattern-observation.ts",
+        "sha256": "9c3ad4e14737d6b635762b1eea1f92c1c2e824d3fde1045c0114a471292201b2",
+        "bytes": 847
+      },
+      {
+        "path": "src/features/audio/trigger-observation.ts",
+        "sha256": "579fcaf65d10b799571346def51066625eae10ee205a6c0d2d8611b03d3ae116",
+        "bytes": 816
+      },
+      {
+        "path": "src/features/audio/useDawSession.ts",
+        "sha256": "294c412050848394908e17c415b483ed41461f336f805294166f8e2e58a17527",
+        "bytes": 21555
+      },
+      {
+        "path": "src/features/engine-status/EngineStatusPanel.tsx",
+        "sha256": "e852bba91b274c87e547f05c46fc0d7278378d59a346f9680052c45eab9429ae",
+        "bytes": 1185
+      },
+      {
+        "path": "src/features/project/ProjectPanel.tsx",
+        "sha256": "5fba0574ac756577bc8136773430bd4fe4c682a46c5fe1828a4d16353446ffeb",
+        "bytes": 7969
+      },
+      {
+        "path": "src/features/transport/TransportBar.tsx",
+        "sha256": "b1a990d90d31f5bde677e0326f02cbf3dec3b2b36f216a2a740a6ad8ac203cc4",
+        "bytes": 3604
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "4d139586f6661dae57b597fefca7ea36635c03f5f90814e8c7453931cb83bbaf",
+        "bytes": 355
+      },
+      {
+        "path": "src/shared/api/desktop-client.test.ts",
+        "sha256": "7e0054d2e06725c0f15e3e6a9467e03229e5a325adbaaaa2e63d7b24514e8dcc",
+        "bytes": 8704
+      },
+      {
+        "path": "src/shared/api/desktop-client.ts",
+        "sha256": "e8325ce600f5bfb99760356840c36ed55e22329cf6f52a2be1dfc50e7bd7f0e2",
+        "bytes": 6366
+      },
+      {
+        "path": "src/shared/api/generated/api.ts",
+        "sha256": "2cdf4b7a8dae7ff288250989bdef73e735bd1ba7f796c988be53290e41b26009",
+        "bytes": 15741
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "2cddd4b8027c271d44d05dd1221761b4690bb8ffdd315f06d807f2f5920740fd",
+        "bytes": 501
+      },
+      {
+        "path": "vite.config.ts",
+        "sha256": "ff2374733a8b9d419a01998f35993fee442b1f92ab7e80a981b9eed2c2762782",
+        "bytes": 389
+      },
+      {
+        "path": "vitest.config.ts",
+        "sha256": "d99bf712f2b4ad44129ee21f5f131568b0ede0e7d2bb266bc90d5580890417aa",
+        "bytes": 250
+      }
+    ],
+    "fingerprint_sha256": "ff78a66f32f909afa009f584f4cee21d43b96c4066082222aefc225ea7708245"
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "check",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "check"
+        ],
+        "started_utc": "2026-11-25T20:14:48.114Z",
+        "finished_utc": "2026-11-25T20:18:06.056Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage15/check-result.json",
+          "sha256": "af69cf0573ec6565849dcd4cb06f916c91abd2e5e82b9e7287e4f0e28c44b6d1",
+          "bytes": 251
+        },
+        "log": {
+          "path": "target/stage15/check.log",
+          "sha256": "7a923c5e63f950711e32fe0a438f0bd5cc4a3c94134642a26301f275e07bf81c",
+          "bytes": 112522
+        }
+      },
+      {
+        "name": "release",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-engine",
+          "--test",
+          "piano_contract",
+          "-p",
+          "daw-app",
+          "--test",
+          "piano_project_contract",
+          "--release",
+          "--locked"
+        ],
+        "started_utc": "2026-11-25T20:18:47.198Z",
+        "finished_utc": "2026-11-25T20:19:21.100Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage15/release-result.json",
+          "sha256": "11198cb1ec1f7c2f8031d93e3dcacb40b34cf63a96aacdfce253c549ebae1c2e",
+          "bytes": 328
+        },
+        "log": {
+          "path": "target/stage15/release.log",
+          "sha256": "e41536971b380a4f739b07e562885e30f13665989b743da2323fc011a661499c",
+          "bytes": 1394
+        }
+      },
+      {
+        "name": "memory",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--features",
+          "offline-diagnostics",
+          "--test",
+          "piano_memory_contract",
+          "--locked"
+        ],
+        "started_utc": "2026-11-25T20:20:13.155Z",
+        "finished_utc": "2026-11-25T20:20:35.633Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage15/memory-result.json",
+          "sha256": "1254598d93fa77445c2f5743a82c9b3f0ed43132d90454d97f15a4940be92e3c",
+          "bytes": 308
+        },
+        "log": {
+          "path": "target/stage15/memory.log",
+          "sha256": "de46acbe806f37df47756d9e1ceee880929be03a7ca14691f010cff6e5139525",
+          "bytes": 580
+        }
+      },
+      {
+        "name": "build",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "desktop:build",
+          "--",
+          "--debug",
+          "--no-bundle"
+        ],
+        "started_utc": "2026-11-25T20:28:52.537Z",
+        "finished_utc": "2026-11-25T20:29:03.033Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage15/build-result.json",
+          "sha256": "bcabdab2d7b3628b67c2ec1176250ab9c703aba7521e2e475b86231c6509d6cf",
+          "bytes": 303
+        },
+        "log": {
+          "path": "target/stage15/build.log",
+          "sha256": "e4ea49b38902c7c99cba31a6f1e0af119bacf4d25f781418a9f245b089c2d291",
+          "bytes": 1895
+        }
+      }
+    ],
+    "frontend_tests": 81,
+    "new_domain_tests": 2,
+    "new_engine_tests": 4,
+    "new_app_tests": 4,
+    "new_ipc_tests": 1,
+    "new_processing_memory_tests": 1,
+    "new_release_engine_and_app_tests": 8,
+    "release_memory_tests": 1,
+    "local_links_verified": 633,
+    "note": "The final full check covers generated bindings, TypeScript, lint, frontend, format, build, CLI walkthrough, headless/workspace/native-adapter regressions, feature gates, processing-memory and clippy. Release tests follow; bundled desktop rebuild is last, then actual UI verification. Subsequent documentation/evidence only.",
+    "final_ui_and_example": {
+      "ui_followup_after_global_check": "App.tsx/App.test.tsx initial/active piano messages, PianoPanel.tsx sticky ruler and app/styles.css changed afterward. Final frontend 81, lint, TypeScript/desktop build and actual GUI cover the final UI. Kernel/application/service/Cargo inputs remained unchanged. CLI help text alone was subsequently updated for v4/piano, rebuilt and verified with --help and the portable example exports; no DSP/control behavior changed.",
+      "frontend_log": {
+        "path": "target/stage15/frontend-final.log",
+        "sha256": "9737ef0fa17e489e602bb43d391553809ee3c81f7edfb1ab067c425743fc991f",
+        "bytes": 1540
+      },
+      "lint_log": {
+        "path": "target/stage15/lint-final.log",
+        "sha256": "af7d89ae6a2d946d8e53e942717cfd69146f6b06fc99fac70b41409ba5f701ee",
+        "bytes": 1174
+      },
+      "cli_help_build_log": {
+        "path": "target/stage15/cli-final-build.log",
+        "sha256": "d79156b4be67a9d5c2c52aff0461491f769d261a96a237d5e980def8597fb1a4",
+        "bytes": 960
+      },
+      "example": {
+        "recorded_utc": "2026-11-25T20:37:42.177Z",
+        "example": {
+          "path": "docs/examples/piano-roll.json",
+          "sha256": "4e34f415a65e7d59494c99770ff7769f38039f2e286ffb0451fd0d5eae56fcc5"
+        },
+        "binary": {
+          "path": "target/debug/daw-cli.exe",
+          "sha256": "d5202a4b503560c7943cacacb95e90ebf848dc1d3b4746328edc15c05520f29d"
+        },
+        "export_sha256": "82a6c9942639c63496cf37b3cf101b3aaebd86ff4e0e0fd2d9bcdf42f813c4cc",
+        "runs": [
+          {
+            "args": ["--help"],
+            "exit_code": 0,
+            "stdout": "Usage: daw-cli smoke [--frames N | --seconds N] [--block-size 1..4096]\n       daw-cli export-wav --output PATH --frames N [--block-size 1..4096] [--sample-rate HZ] [--channels 1|2] [--frequency HZ] [--amplitude 0..1]\n       daw-cli devices\n       daw-cli live-smoke [--seconds 1..60] [--device ID]\nExport defaults: 48000 Hz, stereo, 440 Hz sine, peak amplitude 0.1, block 256, float32 WAV; never overwrites.\nNative commands require --features native-audio. Smoke uses 48000 Hz stereo.\nRelease diagnostics (--features rt-diagnostics):\n       daw-cli engine-bench [--block-size 1..4096] [--iterations N]\n       daw-cli tone-check [--seconds 1..60] [--frequency HZ] [--device ID]\nSampler diagnostics (release only):\n       daw-cli sampler-bench [--block-size 1..4096] [--voices 0|1|16] [--iterations 1..1000000] [--channels 1|2]\n       daw-cli sampler-native-check --input PATH --device ID [--sample-rate 100..192000] [--channels 1|2] [--voices 0|1|16] [--seconds 1..5]\nSampler bench defaults: all blocks 1/127/256/4096 and voices 0/1/16, 2000 iterations, 48000 Hz stereo synthetic distinct-channel PCM.\n--features offline-diagnostics enables device-free diagnostics without CPAL; --features rt-diagnostics also enables native audio.\nNative sampler requires an explicit device and WAV lasting seconds+4 through 15 seconds. Processing diagnostics do not prove acoustic continuity.\nMixer diagnostics (release only):\n       daw-cli mixer-bench [--block-size 1..4096] [--voices 0|1|16] [--iterations 1..1000000] [--channels 1|2]\n       daw-cli mixer-native-check --input PATH --device ID [--sample-rate 100..192000] [--channels 1|2] [--voices 0|1|16] [--seconds 1..5]\nMixer bench uses four synthetic assets with separate routes/gain/pan/mute, at 48000 Hz.\nNative mixer loads the WAV into four slots; requires seconds+4 through 15 seconds of PCM. It exercises controls and sound after the initial 0/1/16-voice window.\nRequires offline-diagnostics for bench, rt-diagnostics for native. Native output is explicit; no acoustic loopback claim.\nSequencer diagnostics (release only):\n       daw-cli sequencer-bench [--block-size 1..4096] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--bars 1..8] [--channels 1|2]\n       daw-cli sequencer-native-check --input-dir DIR --device ID [--sample-rate 100..192000] [--channels 1|2] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--bars 1..2]\nBench defaults: blocks 1/127/256/4096, all three patterns, BPM 95.5/127.25/300, two bars, 48000 Hz stereo; independent PCM/event oracle and memory checks. Requires offline-diagnostics.\nNative defaults: beat, 127.25 BPM, one bar, 48000 Hz stereo. Requires rt-diagnostics, explicit device, and kick/snare/hat/accent.wav assets lasting >0 through 2 seconds. Later control/reopen phases generate sound even with an empty initial pattern. Processing observations do not prove listening.\nProject commands (device-free):\n       daw-cli project-check --project PATH\n       daw-cli export-beat --project PATH --output PATH [--scene 0..15] [--bars 1..4096] [--tail cut|finish] [--block-size 1..4096] [--sample-rate 100..192000] [--channels 1|2]\nReads v1/v2/v3 (migrated in memory) and v4 projects. Arrangement and piano-roll exports use full document length with --bars 1. Export uses document mode/initial scene; --scene explicitly selects a scene from silence.\nBeat defaults: one bar, finish tails, 48000 Hz stereo, block 256, float32 WAV. WAV sources must match output sample rate; piano roll uses the built-in sine instrument. No overwrite, live service or device opened.\nLauncher diagnostics (release only):\n       daw-cli launcher-bench [--block-size 1..4096] [--clips empty|beat|dense] [--bpm 20|95.5|127.25|300] [--quantization step|beat|bar] [--bars 1..8] [--channels 1|2]\n       daw-cli launcher-native-check --input-dir DIR --device ID [--sample-rate 100..192000] [--channels 1|2] [--clips empty|beat|dense] [--bpm 20|95.5|127.25|300] [--quantization step|beat|bar] [--bars 1..2]\nBench defaults: 48000 Hz stereo, two bars, all four blocks, three workloads, three BPM and three quantizations. Independent PCM/event/transition/meter oracle; memory and owner teardown checks. Requires offline-diagnostics.\nNative defaults: beat, 127.25 BPM, Bar, one bar, 48000 Hz stereo. Requires rt-diagnostics and an explicit device; uses kick/snare/hat/accent.wav (>0 through 2 seconds), e.g. scripts/sequencer-fixtures.mjs. Later controls/reopen generate sound even for empty clips. Never infers listening from processing metrics.\nArrangement diagnostics (release only):\n       daw-cli arrangement-bench [--block-size 1..4096] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--bars 4..8] [--channels 1|2]\n       daw-cli arrangement-native-check --input-dir DIR --device ID [--sample-rate 100..192000] [--channels 1|2] [--pattern empty|beat|dense] [--bpm 20|95.5|127.25|300] [--sections 1|2]\nBench defaults: four bars, 48000 Hz stereo, all blocks/workloads, BPM 95.5/127.25/300; independent PCM/event/voice oracle, timing and processing-memory checks. Requires offline-diagnostics.\nNative requires rt-diagnostics and an explicit device; sections contain four bars each. Uses kick/snare/hat/accent.wav, tests pause/tempo/completion/tails/Stop and close/reopen. Metrics include stopped warmup. Does not infer listening.\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "project-check",
+              "--project",
+              "docs/examples/piano-roll.json"
+            ],
+            "exit_code": 0,
+            "stdout": "project-check OK: version=4, id=1, title=\"Piano portable\", bpm=127.25, assets=0, path=\\\\?\\C:\\proyectos\\rust\\MOTORUST\\docs\\examples\\piano-roll.json\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-beat",
+              "--project",
+              "docs/examples/piano-roll.json",
+              "--output",
+              "target/stage15/example-1795639061676-127.wav",
+              "--tail",
+              "finish",
+              "--block-size",
+              "127"
+            ],
+            "exit_code": 0,
+            "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=2, tail=Finish, musical_frames=181061, tail_frames=240, frames=181301, notes=SequencerCounters { boundaries: 0, attempted: 7, started: 7, missing_asset: 0, pool_full: 0 }, output=target/stage15/example-1795639061676-127.wav\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-beat",
+              "--project",
+              "docs/examples/piano-roll.json",
+              "--output",
+              "target/stage15/example-1795639061676-4096.wav",
+              "--tail",
+              "finish",
+              "--block-size",
+              "4096"
+            ],
+            "exit_code": 0,
+            "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=2, tail=Finish, musical_frames=181061, tail_frames=240, frames=181301, notes=SequencerCounters { boundaries: 0, attempted: 7, started: 7, missing_asset: 0, pool_full: 0 }, output=target/stage15/example-1795639061676-4096.wav\n",
+            "stderr": ""
+          }
+        ],
+        "scope": "Portable repository example checked and exported by CLI with no audio device; outputs byte-identical to actual GUI."
+      }
+    }
+  },
+  "desktop": {
+    "recorded_utc": "2026-11-25T20:33:18.724Z",
+    "runtime": "Actual bundled debug Windows Tauri/WebView2",
+    "executable_sha256": "3a8d28d66b3f8164cd53dd7cc810e1e8a690722b93682039fcc7c93373255641",
+    "scope": "Actual UI v3 migration, independent piano mode, seven notes across four tracks, edit/delete/recreate/move/resize, v4 save/relocation/open and exact 256/127/4096 float32 exports. Audio not initialized; no physical playback/listening claim.",
+    "case_root": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193",
+    "reopened": {
+      "pianoRoll": {
+        "bars": 2,
+        "rows": [
+          [
+            {
+              "pitch": 60,
+              "velocity": 100,
+              "start": 48,
+              "length": 144
+            },
+            {
+              "pitch": 64,
+              "velocity": 100,
+              "start": 96,
+              "length": 96
+            },
+            {
+              "pitch": 67,
+              "velocity": 100,
+              "start": 192,
+              "length": 96
+            },
+            {
+              "pitch": 72,
+              "velocity": 100,
+              "start": 288,
+              "length": 96
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "pitch": 60,
+              "velocity": 100,
+              "start": 0,
+              "length": 768
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "pitch": 67,
+              "velocity": 100,
+              "start": 192,
+              "length": 576
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            {
+              "pitch": 72,
+              "velocity": 100,
+              "start": 384,
+              "length": 384
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\moved\\song.json",
+      "dirty": false,
+      "summary": {
+        "id": "1",
+        "title": "Piano portable",
+        "tempo": 127.25
+      },
+      "pattern": {
+        "steps": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "slots": [0, 1, 2, 3]
+      },
+      "mixer": {
+        "channels": [
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          },
+          {
+            "gain": 1,
+            "pan": 0,
+            "muted": false
+          }
+        ],
+        "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+      },
+      "assets": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "launcher": {
+        "mode": "pianoRoll",
+        "quantization": "bar",
+        "initialScene": 0,
+        "clips": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "scenes": [
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ],
+          [
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            },
+            {
+              "action": "keep"
+            }
+          ]
+        ]
+      },
+      "arrangement": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "output": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-ui.wav",
+      "sha256": "82a6c9942639c63496cf37b3cf101b3aaebd86ff4e0e0fd2d9bcdf42f813c4cc",
+      "code": 65534,
+      "channels": 2,
+      "rate": 48000,
+      "bits": 32,
+      "frames": 181301,
+      "peak": 0.14763368666172028
+    },
+    "exports": [
+      {
+        "block": 127,
+        "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-127.wav",
+        "report": {
+          "musicalFrames": "181061",
+          "tailFrames": "240",
+          "totalFrames": "181301",
+          "counters": {
+            "boundaries": "0",
+            "attempted": "7",
+            "started": "7",
+            "missingAsset": "0",
+            "poolFull": "0"
+          }
+        }
+      },
+      {
+        "block": 4096,
+        "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage15\\desktop-case-1795638797193\\piano-4096.wav",
+        "report": {
+          "musicalFrames": "181061",
+          "tailFrames": "240",
+          "totalFrames": "181301",
+          "counters": {
+            "boundaries": "0",
+            "attempted": "7",
+            "started": "7",
+            "missingAsset": "0",
+            "poolFull": "0"
+          }
+        }
+      }
+    ],
+    "captures": [
+      {
+        "path": "docs/screenshots/stage15-piano-1000.png",
+        "sha256": "fb5cf9c5973e3fbdb4267f16d570ef374dbc1b72140f0ce837d2eeef71450889",
+        "layout": {
+          "width": 1000,
+          "pageWidth": 985,
+          "top": 3489,
+          "height": 1302
+        },
+        "visible": {
+          "top": 8.5,
+          "bottom": 1294.46875,
+          "height": 1302
+        }
+      },
+      {
+        "path": "docs/screenshots/stage15-piano-360.png",
+        "sha256": "49a3d6b2e36f553e36f7081e037d7cbc0debdfc2c94f5835bf507bdb21967797",
+        "layout": {
+          "width": 360,
+          "pageWidth": 345,
+          "top": 5042,
+          "height": 1882
+        },
+        "visible": {
+          "top": 8.0625,
+          "bottom": 1873.59375,
+          "height": 1882
+        }
+      }
+    ],
+    "errors": [],
+    "metadata": {
+      "path": "docs/screenshots/stage15-piano.json",
+      "sha256": "f543b1b66f8e53d7d8bac3a881de0c1842fb718e0b19cf5793c140ba9e19180e",
+      "bytes": 16679
+    }
+  },
+  "processing_memory": {
+    "source_test": "crates/daw-cli/tests/piano_memory_contract.rs",
+    "processing_allocations": 0,
+    "processing_net_allocations": 0,
+    "processing_allocated_bytes": 0,
+    "processing_net_bytes": 0,
+    "control_owner_drop_net_allocations": -1,
+    "scope": "Instrumented bounded kernel render, controls and snapshots; no hardware callback timing/latency/listening claim."
+  },
+  "compatibility": {
+    "reads": [1, 2, 3, 4],
+    "writes": 4,
+    "migration": "Empty four-bar piano song; old project modes/graphs/settings retained; old versions reject new mode/fields; no rewrite on open.",
+    "lockfiles_changed": false
+  },
+  "pending": {
+    "stage15_5": "Dedicated native diagnostics, physical matrix, listening and exact-revision hosted CI/delivery.",
+    "historical_stage13_14": "Their pending listening/CI observations remain separate and are not inferred from this run.",
+    "automation": "Not implemented; follows piano-roll acceptance."
+  },
+  "limitations": [
+    "Independent piano song mode with built-in sine, not acoustic piano or pitched sample resampling.",
+    "Piano notes are not inserted into existing clip or arrangement regions.",
+    "Actual desktop capture opens no audio device. Manual sessions and PCM export are local acceptance, not physical audition.",
+    "No seeking, looping, tempo maps, MIDI input/output, recording or plugin hosting.",
+    "No automatic commit/push; generated execution logs/binary retained under target."
+  ]
+}

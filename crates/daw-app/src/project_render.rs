@@ -123,7 +123,7 @@ impl BeatRender {
         let scene = match project.playback_mode() {
             PlaybackMode::Pattern => None,
             PlaybackMode::Launcher => Some(project.initial_scene()),
-            PlaybackMode::Arrangement => None,
+            PlaybackMode::Arrangement | PlaybackMode::PianoRoll => None,
         };
         Self::prepare(project, path, options, scene)
     }
@@ -146,6 +146,29 @@ impl BeatRender {
             || !(1..=4096).contains(&options.block_size)
         {
             return Err("Beat output requires mono/stereo and block 1..4096".into());
+        }
+        if scene.is_none() && project.playback_mode() == PlaybackMode::PianoRoll {
+            if options.bars != 1 {
+                return Err("Piano export uses document length; bars must be 1".into());
+            }
+            let musical_frames = musical_frames(
+                options.config.sample_rate(),
+                project.tempo().bpm(),
+                u64::from(project.piano_roll().bars()),
+            )?;
+            return Ok(Self {
+                engine: AudioEngine::with_piano_roll(
+                    options.config,
+                    project.tempo(),
+                    *project.mixer(),
+                    *project.piano_roll(),
+                )?
+                .with_automation(*project.automation())?,
+                scratch: vec![0.0; options.block_size * usize::from(options.config.channels())],
+                musical_frames,
+                tail: options.tail,
+                maximum_tail: u64::from(options.config.sample_rate().div_ceil(200)),
+            });
         }
         let arrangement = if scene.is_none() && project.playback_mode() == PlaybackMode::Arrangement
         {
@@ -239,6 +262,8 @@ impl BeatRender {
                 *project.pattern(),
             )
         };
+        let engine =
+            engine.with_automation_limit(*project.automation(), Some((bars * 384) as u32))?;
         Ok(Self {
             engine,
             scratch: vec![0.0; options.block_size * usize::from(options.config.channels())],
@@ -296,6 +321,42 @@ impl BeatRender {
     ) -> ProjectResult<BeatRenderReport> {
         self.engine.apply_command(EngineCommand::Play);
         self.emit(self.musical_frames, &mut sink)?;
+        if self.engine.snapshot().piano_roll.is_some() {
+            let mut tail_frames = 0;
+            if self.tail == TailPolicy::Finish {
+                while self
+                    .engine
+                    .snapshot()
+                    .piano_roll
+                    .is_some_and(|p| !p.completed || p.active_voices > 0)
+                {
+                    let before = self.engine.snapshot().piano_roll.unwrap();
+                    let channels = usize::from(self.config().channels());
+                    self.engine
+                        .render_interleaved(&mut self.scratch[..channels])?;
+                    let after = self.engine.snapshot().piano_roll.unwrap();
+                    if before.active_voices > 0 || after.started > before.started {
+                        sink(&self.scratch[..channels])?;
+                        tail_frames += 1;
+                    }
+                    if tail_frames > self.maximum_tail {
+                        return Err("Piano tail exceeded its envelope bound".into());
+                    }
+                }
+            }
+            let p = self.engine.snapshot().piano_roll.unwrap();
+            return Ok(BeatRenderReport {
+                musical_frames: self.musical_frames,
+                tail_frames,
+                total_frames: self.musical_frames + tail_frames,
+                counters: SequencerCounters {
+                    attempted: p.attempted,
+                    started: p.started,
+                    pool_full: p.pool_full,
+                    ..Default::default()
+                },
+            });
+        }
         let mut counters = if let Some(arrangement) = self.engine.arrangement_snapshot() {
             arrangement.counters
         } else if let Some(sequencer) = self.engine.sequencer_snapshot() {

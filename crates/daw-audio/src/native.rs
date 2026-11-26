@@ -159,16 +159,13 @@ pub(crate) fn open(device_id: Option<String>, tempo: Tempo, source: Source) -> R
             "Requested output device is unavailable",
         )
     })?;
-    let supported = match &source {
-        Source::Signal(_) => device.default_output_config().map_err(stream_error)?,
-        Source::Sampler(bank)
-        | Source::MixedSampler(bank, _)
-        | Source::SequencedSampler(bank, ..)
-        | Source::ClipLauncher(bank, ..)
-        | Source::ArrangedSampler(bank, ..) => select_sampler_config(
-            bank.config(),
+    let supported = if let Some(config) = source.prepared_config() {
+        select_sampler_config(
+            config,
             device.supported_output_configs().map_err(stream_error)?,
-        )?,
+        )?
+    } else {
+        device.default_output_config().map_err(stream_error)?
     };
     let config = EngineConfig::new(supported.sample_rate(), supported.channels())
         .map_err(|e| AudioError::new(ErrorCode::UnsupportedChannels, e.to_string()))?;
@@ -310,6 +307,9 @@ mod launcher_tests;
 #[cfg(test)]
 #[path = "native_arrangement_tests.rs"]
 mod arrangement_tests;
+#[cfg(test)]
+#[path = "native_automation_tests.rs"]
+mod automation_tests;
 
 #[cfg(test)]
 mod tests {

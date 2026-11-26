@@ -64,12 +64,19 @@ pub fn run(command: &str, args: &[String]) -> ProjectResult<()> {
         tail,
     };
     let (document, project_path, _) = read_project_with_version(&project)?;
-    let effective_bars =
-        if scene.is_none() && document.playback_mode() == daw_app::PlaybackMode::Arrangement {
-            document.arrangement().duration_bars() as u64
+    let effective_bars = if scene.is_none()
+        && matches!(
+            document.playback_mode(),
+            daw_app::PlaybackMode::Arrangement | daw_app::PlaybackMode::PianoRoll
+        ) {
+        if document.playback_mode() == daw_app::PlaybackMode::PianoRoll {
+            u64::from(document.piano_roll().bars())
         } else {
-            bars
-        };
+            document.arrangement().duration_bars() as u64
+        }
+    } else {
+        bars
+    };
     let render = if let Some(scene) = scene {
         BeatRender::from_scene(&document, Some(&project_path), scene, options)?
     } else {

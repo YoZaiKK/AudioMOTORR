@@ -1,4 +1,7 @@
 pub const COMMANDS: &[&str] = &[
+    "automation_edit",
+    "piano_edit",
+    "initialize_piano_roll",
     "arrangement_edit",
     "get_launcher_settings",
     "get_launcher_status",

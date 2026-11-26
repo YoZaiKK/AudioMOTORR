@@ -63,12 +63,14 @@ fn v3_relocation_roundtrip_and_v2_migration_preserve_graph_and_explicit_mode() {
     let bytes = serde_json::to_vec(&ProjectDocument::from_project(&saved)).unwrap();
     assert_eq!(
         serde_json::from_slice::<serde_json::Value>(&bytes).unwrap()["version"],
-        3
+        5
     );
     let mut legacy: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
     legacy["version"] = 2.into();
     legacy["playback_mode"] = "launcher".into();
     legacy.as_object_mut().unwrap().remove("arrangement");
+    legacy.as_object_mut().unwrap().remove("piano_roll");
+    legacy.as_object_mut().unwrap().remove("automation");
     let migrated = decode_project(&serde_json::to_vec(&legacy).unwrap()).unwrap();
     assert_eq!(migrated.playback_mode(), PlaybackMode::Launcher);
     assert_eq!(migrated.arrangement().duration_bars(), 0);

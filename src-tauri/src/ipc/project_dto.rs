@@ -7,6 +7,8 @@ use ts_rs::TS;
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ProjectDocumentDto {
+    pub automation: super::dto::AutomationDocumentDto,
+    pub piano_roll: super::dto::PianoDocumentDto,
     pub path: Option<String>,
     pub dirty: bool,
     pub summary: ProjectSummaryDto,
@@ -30,6 +32,8 @@ impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
         }
         .into();
         Self {
+            automation: doc.automation.into(),
+            piano_roll: doc.piano_roll.into(),
             path: value.path.map(|p| {
                 let path = p.to_string_lossy();
                 if let Some(rest) = path.strip_prefix("\\\\?\\UNC\\") {

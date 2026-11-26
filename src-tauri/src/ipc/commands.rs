@@ -425,3 +425,40 @@ pub async fn trigger_sample(
     })
     .await
 }
+
+#[tauri::command]
+pub async fn piano_edit(
+    state: State<'_, Arc<DesktopState>>,
+    request: PianoEditDto,
+) -> Result<ProjectDocumentDto, ApiError> {
+    with_app(state, move |app| request.apply(app).map(Into::into)).await
+}
+#[tauri::command]
+pub async fn initialize_piano_roll(
+    state: State<'_, Arc<DesktopState>>,
+    device_id: Option<String>,
+    sample_rate: u32,
+    channels: u16,
+) -> Result<ServiceSnapshotDto, ApiError> {
+    with_app(state, move |app| {
+        if !(8000..=192000).contains(&sample_rate) || ![1, 2].contains(&channels) {
+            return Err(daw_app::AudioError::new(
+                daw_app::ErrorCode::InvalidArgument,
+                "Piano output requires 8000..192000 Hz, mono/stereo",
+            ));
+        }
+        let config = daw_app::EngineConfig::new(sample_rate, channels).map_err(|e| {
+            daw_app::AudioError::new(daw_app::ErrorCode::InvalidArgument, e.to_string())
+        })?;
+        app.initialize_piano_roll(config, device_id).map(Into::into)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn automation_edit(
+    state: State<'_, Arc<DesktopState>>,
+    request: AutomationEditDto,
+) -> Result<ProjectDocumentDto, ApiError> {
+    with_app(state, move |app| request.apply(app).map(Into::into)).await
+}

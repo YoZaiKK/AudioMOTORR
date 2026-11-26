@@ -2,6 +2,16 @@
 
 use std::{fmt, num::NonZeroU64};
 
+mod automation;
+pub use automation::{
+    AUTOMATION_LANES, AUTOMATION_MAX_TICKS, AUTOMATION_POINTS, Automation, AutomationError,
+    AutomationPoint, Curve,
+};
+mod piano;
+pub use piano::{
+    NOTES_PER_ROW, PIANO_MAX_BARS, PIANO_ROWS, PianoError, PianoNote, PianoRoll, TICKS_PER_BAR,
+    TICKS_PER_BEAT,
+};
 mod mixer;
 pub use mixer::{MIXER_CHANNELS, MixerChannel, MixerError, MixerSettings, SAMPLE_SLOTS};
 
@@ -92,6 +102,7 @@ pub enum PlaybackMode {
     Pattern,
     Launcher,
     Arrangement,
+    PianoRoll,
 }
 
 /// Documento editable. Su tempo no modifica automáticamente el estado de reproducción.
@@ -103,6 +114,8 @@ pub struct Project {
     mixer: MixerSettings,
     pattern: Pattern,
     launcher: ClipLauncher,
+    automation: Automation,
+    piano_roll: PianoRoll,
     arrangement: Arrangement,
     playback_mode: PlaybackMode,
     launch_quantization: LaunchQuantization,
@@ -123,6 +136,8 @@ impl Project {
             mixer: MixerSettings::default(),
             pattern: Pattern::default(),
             launcher: ClipLauncher::default(),
+            automation: Automation::default(),
+            piano_roll: PianoRoll::default(),
             arrangement: Arrangement::default(),
             playback_mode: PlaybackMode::default(),
             launch_quantization: LaunchQuantization::default(),
@@ -195,6 +210,18 @@ impl Project {
     pub fn launcher_mut(&mut self) -> &mut ClipLauncher {
         &mut self.launcher
     }
+    pub const fn automation(&self) -> &Automation {
+        &self.automation
+    }
+    pub fn set_automation(&mut self, value: Automation) {
+        self.automation = value;
+    }
+    pub const fn piano_roll(&self) -> &PianoRoll {
+        &self.piano_roll
+    }
+    pub fn set_piano_roll(&mut self, value: PianoRoll) {
+        self.piano_roll = value;
+    }
     pub const fn arrangement(&self) -> &Arrangement {
         &self.arrangement
     }
@@ -239,6 +266,8 @@ impl Default for Project {
             mixer: MixerSettings::default(),
             pattern: Pattern::default(),
             launcher: ClipLauncher::default(),
+            automation: Automation::default(),
+            piano_roll: PianoRoll::default(),
             arrangement: Arrangement::default(),
             playback_mode: PlaybackMode::default(),
             launch_quantization: LaunchQuantization::default(),

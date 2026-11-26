@@ -142,7 +142,7 @@ impl Application {
         // A timeout can follow a real installation. Do not fabricate context,
         // compensate or retry when the caller did not observe success.
         let snapshot = initialize(
-            &self.audio.handle(),
+            &self.project_audio_handle(),
             bank,
             installation.initial_tempo,
             installation.initial_mixer,

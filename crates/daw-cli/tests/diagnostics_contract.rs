@@ -21,6 +21,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             && text.contains("launcher-native-check")
             && text.contains("arrangement-bench")
             && text.contains("arrangement-native-check")
+            && text.contains("piano-bench")
+            && text.contains("piano-native-check")
     );
     #[cfg(not(any(feature = "offline-diagnostics", feature = "rt-diagnostics")))]
     for name in [
@@ -34,6 +36,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
         "launcher-native-check",
         "arrangement-bench",
         "arrangement-native-check",
+        "piano-bench",
+        "piano-native-check",
     ] {
         let output = run(&[name]);
         assert!(!output.status.success());
@@ -54,6 +58,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             "launcher-native-check",
             "arrangement-bench",
             "arrangement-native-check",
+            "piano-bench",
+            "piano-native-check",
         ] {
             let output = run(&[name]);
             assert!(!output.status.success());

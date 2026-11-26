@@ -120,6 +120,9 @@ impl Channel {
 }
 
 pub(super) struct Mixer {
+    automation: Option<Box<crate::automation::AutomationPlayer>>,
+    tempo: crate::Tempo,
+    advance_automation: bool,
     settings: MixerSettings,
     channels: [Channel; MIXER_CHANNELS],
     voice_channels: [usize; SAMPLER_VOICES],
@@ -129,6 +132,9 @@ pub(super) struct Mixer {
 impl Mixer {
     pub fn new(rate: u32, channels: u16, settings: MixerSettings) -> Self {
         Self {
+            automation: None,
+            tempo: crate::Tempo::default(),
+            advance_automation: false,
             settings,
             channels: std::array::from_fn(|index| {
                 Channel::new(rate, settings.channel(index).unwrap())
@@ -142,6 +148,28 @@ impl Mixer {
             },
             output_channels: channels,
         }
+    }
+    pub fn install_automation(
+        &mut self,
+        document: daw_domain::Automation,
+        rate: u32,
+        end: Option<u32>,
+    ) {
+        self.automation = Some(Box::new(crate::automation::AutomationPlayer::new(
+            document, rate, end,
+        )));
+    }
+    pub fn reset_automation(&mut self) {
+        if let Some(a) = &mut self.automation {
+            a.reset();
+        }
+    }
+    pub fn automation_context(&mut self, tempo: crate::Tempo, advance: bool) {
+        self.tempo = tempo;
+        self.advance_automation = advance;
+    }
+    pub fn automation_snapshot(&self) -> Option<crate::AutomationSnapshot> {
+        self.automation.as_ref().map(|a| a.snapshot())
     }
     pub fn snapshot(&self, sampler: &Sampler) -> MixerSnapshot {
         let voices = sampler.snapshot().voices;
@@ -194,6 +222,58 @@ impl Mixer {
             master: MixerPeak::zero(self.output_channels),
         };
     }
+    fn mix_frame(&mut self, frame: &mut [f32], sums: [[f32; 2]; 4], master: &mut GainRamp) {
+        let values = self.automation.as_mut().map(|a| a.evaluate());
+        for (index, channel) in self.channels.iter_mut().enumerate() {
+            let mut gain = channel.gain.next() as f32;
+            let mut pan = [channel.left.next() as f32, channel.right.next() as f32];
+            if let Some(values) = values {
+                if let Some(trim) = values[2 * index] {
+                    gain *= trim as f32;
+                }
+                if let Some(position) = values[2 * index + 1] {
+                    pan = [
+                        (1.0 - position.max(0.0)) as f32,
+                        (1.0 + position.min(0.0)) as f32,
+                    ];
+                }
+            }
+            let mut contribution = [0.0; 2];
+            for (side, destination) in frame.iter_mut().enumerate() {
+                let balance = if self.output_channels == 1 {
+                    1.0
+                } else {
+                    pan[side]
+                };
+                contribution[side] = ((sums[index][side] * gain) * balance) * SAMPLER_HEADROOM;
+                *destination += contribution[side];
+            }
+            self.meters.channels[index].observe(&contribution);
+        }
+        let gain = master.next() as f32;
+        for sample in frame.iter_mut() {
+            *sample *= gain;
+        }
+        self.meters.master.observe(frame);
+        if self.advance_automation
+            && let Some(a) = &mut self.automation
+        {
+            a.advance(self.tempo);
+        }
+    }
+    pub fn render_piano(
+        &mut self,
+        player: &mut crate::piano::PianoPlayer,
+        output: &mut [f32],
+        master: &mut GainRamp,
+        tempo: crate::Tempo,
+        schedule: bool,
+    ) {
+        for frame in output.chunks_exact_mut(self.output_channels as usize) {
+            let sums = player.frame(tempo, schedule);
+            self.mix_frame(frame, sums, master);
+        }
+    }
     pub fn render(
         &mut self,
         sampler: &mut Sampler,
@@ -202,26 +282,7 @@ impl Mixer {
     ) -> Result<(), RenderError> {
         let routes = self.voice_channels;
         sampler.render_routed(output, &routes, |frame, sums| {
-            for (index, channel) in self.channels.iter_mut().enumerate() {
-                let gain = channel.gain.next() as f32;
-                let pan = [channel.left.next() as f32, channel.right.next() as f32];
-                let mut contribution = [0.0; 2];
-                for (side, destination) in frame.iter_mut().enumerate() {
-                    let balance = if self.output_channels == 1 {
-                        1.0
-                    } else {
-                        pan[side]
-                    };
-                    contribution[side] = ((sums[index][side] * gain) * balance) * SAMPLER_HEADROOM;
-                    *destination += contribution[side];
-                }
-                self.meters.channels[index].observe(&contribution);
-            }
-            let gain = master.next() as f32;
-            for sample in frame.iter_mut() {
-                *sample *= gain;
-            }
-            self.meters.master.observe(frame);
+            self.mix_frame(frame, sums, master);
         })
     }
 }

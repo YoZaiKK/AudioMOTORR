@@ -19,6 +19,9 @@ import type {
 } from "../shared/api/generated/api";
 
 const client = vi.hoisted(() => ({
+  automationEdit: vi.fn(),
+  pianoEdit: vi.fn(),
+  initializePiano: vi.fn(),
   arrangementEdit: vi.fn(),
   available: vi.fn(),
   appInfo: vi.fn(),
@@ -86,6 +89,8 @@ const ready: ServiceSnapshotDto = {
   state: "ready",
   backend: "native",
   engine: {
+    automation: null,
+    pianoRoll: null,
     sampleRate: 48000,
     channels: 2,
     tempo: 120,
@@ -244,6 +249,18 @@ afterEach(cleanup);
 
 function documentFixture(): ProjectDocumentDto {
   return {
+    automation: {
+      enabled: false,
+      lanes: Array.from({ length: 8 }, () =>
+        Array(32).fill(null),
+      ) as ProjectDocumentDto["automation"]["lanes"],
+    },
+    pianoRoll: {
+      bars: 4,
+      rows: Array.from({ length: 4 }, () =>
+        Array(64).fill(null),
+      ) as ProjectDocumentDto["pianoRoll"]["rows"],
+    },
     arrangement: Array.from({ length: 4 }, () =>
       Array(32).fill(null),
     ) as ProjectDocumentDto["arrangement"],
@@ -299,6 +316,294 @@ function launcherReady(sequence = "1"): ServiceSnapshotDto {
     },
   };
 }
+
+describe("automation curves", () => {
+  it("loads points, edits curves and rejects duplicate ticks and invalid volume", async () => {
+    const doc = documentFixture();
+    doc.automation.lanes[0][0] = { tick: 96, value: 0.75, curve: "hold" };
+    doc.automation.lanes[0][31] = { tick: 384, value: 0.25, curve: "linear" };
+    client.document.mockResolvedValue(doc);
+    client.automationEdit.mockResolvedValue(doc);
+    render(<App />);
+    await connected();
+    expect(
+      (
+        screen.getByLabelText(
+          "Posición del punto en pulsos",
+        ) as HTMLInputElement
+      ).value,
+    ).toBe("1");
+    expect(
+      (screen.getByLabelText("Valor del punto") as HTMLInputElement).value,
+    ).toBe("0.75");
+    fireEvent.change(screen.getByLabelText("Posición del punto en pulsos"), {
+      target: { value: "4" },
+    });
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar punto",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    fireEvent.change(screen.getByLabelText("Posición del punto en pulsos"), {
+      target: { value: "2" },
+    });
+    fireEvent.change(screen.getByLabelText("Valor del punto"), {
+      target: { value: "-0.1" },
+    });
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar punto",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    fireEvent.change(screen.getByLabelText("Valor del punto"), {
+      target: { value: "0.5" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Guardar punto" }));
+    await waitFor(() =>
+      expect(client.automationEdit).toHaveBeenCalledWith({
+        edit: "set",
+        lane: 0,
+        id: 0,
+        point: { tick: 192, value: 0.5, curve: "hold" },
+      }),
+    );
+  });
+  it("observes engine coefficients and disables edits while playing", async () => {
+    const doc = documentFixture();
+    doc.automation.enabled = true;
+    client.document.mockResolvedValue(doc);
+    render(<App />);
+    await connected();
+    emit({
+      ...ready,
+      sequence: "2",
+      engine: {
+        ...ready.engine!,
+        automation: {
+          wholeTicks: 96,
+          phaseNumerator: "0",
+          phaseDenominator: "9007199254740993",
+          endTick: 1536,
+          completed: false,
+          volume: [0.5, null, null, null],
+          pan: [-1, null, null, null],
+        },
+      },
+    });
+    expect(screen.getByTestId("automation-status").textContent).toContain(
+      "pulso 2",
+    );
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar punto",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(
+      screen.getByText(
+        "Canal 1 observado: volumen relativo 0.5 · panorama -1.",
+      ),
+    ).toBeTruthy();
+    emit({ ...empty, sequence: "3" });
+    expect(screen.getByTestId("automation-status").textContent).toContain(
+      "se instala al inicializar",
+    );
+  });
+  it("disables automation in browser mode", () => {
+    client.available.mockReturnValue(false);
+    render(<App />);
+    expect(
+      (screen.getByLabelText("Activar automatización") as HTMLInputElement)
+        .disabled,
+    ).toBe(true);
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar punto",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(client.automationEdit).not.toHaveBeenCalled();
+  });
+});
+
+describe("piano roll", () => {
+  it("loads notes, edits pitch/velocity/timing and rejects invalid duration", async () => {
+    const doc = documentFixture();
+    doc.pianoRoll.rows[0][0] = {
+      pitch: 57,
+      velocity: 80,
+      start: 48,
+      length: 96,
+    };
+    doc.pianoRoll.rows[1][0] = {
+      pitch: 72,
+      velocity: 64,
+      start: 0,
+      length: 192,
+    };
+    client.document.mockResolvedValue(doc);
+    client.pianoEdit.mockResolvedValue(doc);
+    render(<App />);
+    await connected();
+    expect(
+      (screen.getByLabelText("Tono de la nota") as HTMLInputElement).value,
+    ).toBe("57");
+    expect(
+      (screen.getByLabelText("Inicio en pulsos") as HTMLInputElement).value,
+    ).toBe("0.5");
+    fireEvent.change(screen.getByLabelText("Tono de la nota"), {
+      target: { value: "69" },
+    });
+    fireEvent.change(screen.getByLabelText("Inicio en pulsos"), {
+      target: { value: "1.5" },
+    });
+    fireEvent.change(screen.getByLabelText("Duración en pulsos"), {
+      target: { value: "0.5" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Guardar nota" }));
+    await waitFor(() =>
+      expect(client.pianoEdit).toHaveBeenCalledWith({
+        edit: "set",
+        row: 0,
+        id: 0,
+        note: { pitch: 69, velocity: 80, start: 144, length: 48 },
+      }),
+    );
+    await waitFor(() =>
+      expect(
+        (screen.getByLabelText("Pista del piano") as HTMLSelectElement)
+          .disabled,
+      ).toBe(false),
+    );
+    fireEvent.change(screen.getByLabelText("Pista del piano"), {
+      target: { value: "1" },
+    });
+    expect(
+      (screen.getByLabelText("Tono de la nota") as HTMLInputElement).value,
+    ).toBe("72");
+    fireEvent.change(screen.getByLabelText("Duración en pulsos"), {
+      target: { value: "0" },
+    });
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar nota",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    fireEvent.change(screen.getByLabelText("Duración en pulsos"), {
+      target: { value: "1000" },
+    });
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar nota",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+  it("initializes explicitly and displays only observed piano state while preventing live edits", async () => {
+    const doc = documentFixture();
+    doc.launcher.mode = "pianoRoll";
+    client.document.mockResolvedValue(doc);
+    const piano = {
+      durationTicks: 1536,
+      wholeTicks: "96",
+      phaseNumerator: "0",
+      phaseDenominator: "9007199254740993",
+      musicalFrames: "24000",
+      completed: false,
+      activeVoices: 1,
+      attempted: "3",
+      started: "3",
+      poolFull: "0",
+    };
+    const running = {
+      ...ready,
+      sequence: "2",
+      engine: { ...ready.engine!, pianoRoll: piano },
+    };
+    client.initializePiano.mockResolvedValue(running);
+    render(<App />);
+    await connected();
+    expect(
+      screen.getByText(
+        "Crea notas e inicializa el instrumento del piano roll para comenzar",
+      ),
+    ).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Inicializar instrumento de piano" }),
+    );
+    await waitFor(() =>
+      expect(client.initializePiano).toHaveBeenCalledWith(null, 48000, 2),
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId("piano-status").textContent).toContain(
+        "Pulso observado 2",
+      ),
+    );
+    expect(
+      screen.getByText(
+        "Piano roll · instrumento de senoide · 16 voces · cuatro pistas",
+      ),
+    ).toBeTruthy();
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar nota",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(client.prepareSamples).not.toHaveBeenCalled();
+    expect(client.play).not.toHaveBeenCalled();
+    emit({
+      ...running,
+      sequence: "3",
+      engine: {
+        ...running.engine,
+        pianoRoll: {
+          ...piano,
+          wholeTicks: "1536",
+          completed: true,
+          activeVoices: 0,
+        },
+      },
+    });
+    expect(screen.getByTestId("piano-status").textContent).toContain(
+      "Canción finalizada",
+    );
+    emit({ ...empty, sequence: "4" });
+    expect(screen.getByTestId("piano-status").textContent).toContain(
+      "Sin sesión de piano activa",
+    );
+  });
+  it("keeps piano edits and audio unavailable in browser preview", async () => {
+    client.available.mockReturnValue(false);
+    render(<App />);
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Guardar nota",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Inicializar instrumento de piano",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    expect(client.pianoEdit).not.toHaveBeenCalled();
+    expect(client.initializePiano).not.toHaveBeenCalled();
+  });
+});
 
 describe("arrangement timeline", () => {
   it("loads the selected region values on open and when changing tracks", async () => {

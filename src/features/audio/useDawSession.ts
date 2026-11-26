@@ -23,6 +23,8 @@ import type {
   ProjectDocumentDto,
   BeatExportDto,
   BeatExportRequestDto,
+  AutomationEditDto,
+  PianoEditDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherEditDto,
@@ -391,6 +393,31 @@ export function useDawSession() {
     }
   };
   return {
+    editAutomation: (request: AutomationEditDto) =>
+      run(
+        () => {
+          documentGeneration.current += 1;
+          return desktopClient.automationEdit(request);
+        },
+        (next) => applyDocument(next, false),
+      ),
+    editPiano: (request: PianoEditDto) =>
+      run(
+        () => {
+          documentGeneration.current += 1;
+          return desktopClient.pianoEdit(request);
+        },
+        (next) => applyDocument(next, false),
+      ),
+    initializePiano: (
+      deviceId: string | null,
+      sampleRate: number,
+      channels: number,
+    ) =>
+      run(
+        () => desktopClient.initializePiano(deviceId, sampleRate, channels),
+        observe,
+      ),
     editArrangement: (request: ArrangementEditDto) =>
       run(
         () => {

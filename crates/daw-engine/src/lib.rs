@@ -6,6 +6,13 @@
 
 use std::fmt;
 
+mod automation;
+pub use automation::AutomationSnapshot;
+pub use daw_domain::Automation;
+mod piano;
+pub use daw_domain::PianoRoll;
+use piano::PianoPlayer;
+pub use piano::PianoSnapshot;
 mod arrangement;
 mod gain;
 mod launcher;
@@ -133,6 +140,8 @@ pub enum EngineCommand {
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EngineSnapshot {
+    pub automation: Option<AutomationSnapshot>,
+    pub piano_roll: Option<PianoSnapshot>,
     pub config: EngineConfig,
     pub tempo: Tempo,
     pub transport: TransportState,
@@ -164,6 +173,7 @@ impl fmt::Display for RenderError {
 impl std::error::Error for RenderError {}
 
 pub struct AudioEngine {
+    piano_roll: Option<Box<PianoPlayer>>,
     state: EngineSnapshot,
     sine: Option<SineOscillator>,
     ramp: Option<GainRamp>,
@@ -185,7 +195,10 @@ struct RenderProgress {
 impl AudioEngine {
     pub const fn new(config: EngineConfig, tempo: Tempo) -> Self {
         Self {
+            piano_roll: None,
             state: EngineSnapshot {
+                automation: None,
+                piano_roll: None,
                 config,
                 tempo,
                 transport: TransportState::Stopped,
@@ -269,7 +282,13 @@ impl AudioEngine {
         self.mixer
             .as_ref()
             .zip(self.sampler.as_ref())
-            .map(|(mixer, sampler)| mixer.snapshot(sampler))
+            .map(|(mixer, sampler)| {
+                let mut snapshot = mixer.snapshot(sampler);
+                if let Some(piano) = &self.piano_roll {
+                    snapshot.voice_channels = piano.voice_rows();
+                }
+                snapshot
+            })
     }
 
     /// Explicit opt-in sequencing. Bank ownership, voice pool and mixing are shared
@@ -317,6 +336,48 @@ impl AudioEngine {
         engine
     }
 
+    pub fn with_piano_roll(
+        config: EngineConfig,
+        tempo: Tempo,
+        settings: MixerSettings,
+        document: daw_domain::PianoRoll,
+    ) -> Result<Self, daw_domain::PianoError> {
+        let player = PianoPlayer::new(config.sample_rate(), document)?;
+        let bank =
+            SampleBank::new(config, [const { None }; 16]).map_err(|_| daw_domain::PianoError)?;
+        let mut engine = Self::with_mixed_sampler(bank, tempo, settings);
+        engine.piano_roll = Some(Box::new(player));
+        Ok(engine)
+    }
+    pub fn with_automation(self, document: Automation) -> Result<Self, MixerControlError> {
+        self.with_automation_limit(document, None)
+    }
+    pub fn with_automation_limit(
+        mut self,
+        document: Automation,
+        limit: Option<u32>,
+    ) -> Result<Self, MixerControlError> {
+        if !document.enabled() || !document.has_points() {
+            return Ok(self);
+        }
+        let end = self
+            .piano_roll
+            .as_ref()
+            .map(|p| p.snapshot().duration_ticks)
+            .or_else(|| {
+                self.arrangement_snapshot()
+                    .map(|a| (a.duration_steps * 24) as u32)
+            });
+        let end = match (end, limit) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (a, b) => a.or(b),
+        };
+        self.mixer
+            .as_mut()
+            .ok_or(MixerControlError::NoMixer)?
+            .install_automation(document, self.state.config.sample_rate(), end);
+        Ok(self)
+    }
     pub fn arrangement_snapshot(&self) -> Option<ArrangementSnapshot> {
         self.arrangement.as_ref().map(ArrangementPlayer::snapshot)
     }
@@ -440,6 +501,12 @@ impl AudioEngine {
     }
 
     fn reset_sources(&mut self) {
+        if let Some(mixer) = &mut self.mixer {
+            mixer.reset_automation();
+        }
+        if let Some(piano) = &mut self.piano_roll {
+            piano.reset();
+        }
         if let Some(sine) = &mut self.sine {
             sine.reset();
         }
@@ -515,8 +582,11 @@ impl AudioEngine {
         self.snap_silent_mixer();
     }
 
-    pub const fn snapshot(&self) -> EngineSnapshot {
-        self.state
+    pub fn snapshot(&self) -> EngineSnapshot {
+        let mut state = self.state;
+        state.automation = self.mixer.as_ref().and_then(|m| m.automation_snapshot());
+        state.piano_roll = self.piano_roll.as_ref().map(|p| p.snapshot());
+        state
     }
 
     fn render_progress(&self, samples: usize) -> Result<RenderProgress, RenderError> {
@@ -573,6 +643,9 @@ impl AudioEngine {
             && let Some(arrangement) = &self.arrangement
         {
             arrangement.validate_render(playing_frames, self.state.tempo)?;
+        }
+        if let Some(piano) = &self.piano_roll {
+            piano.validate(playing_frames)?;
         }
         Ok(RenderProgress {
             channels,
@@ -743,6 +816,10 @@ impl AudioEngine {
             releasing,
         } = self.render_progress(output.len())?;
         if let Some(mixer) = &mut self.mixer {
+            mixer.automation_context(
+                self.state.tempo,
+                self.state.transport == TransportState::Playing && !releasing,
+            );
             mixer.begin_window((output.len() / channels) as u64);
         }
         // Engine counters/alignment are checked before source advancement. The
@@ -750,7 +827,15 @@ impl AudioEngine {
         // failure leaves the full output silent and the engine envelope unchanged.
         if self.state.transport == TransportState::Playing {
             let playing_output = &mut output[..playing_frames as usize * channels];
-            if self.arrangement.is_some() && !releasing {
+            if let Some(piano) = &mut self.piano_roll {
+                self.mixer.as_mut().unwrap().render_piano(
+                    piano,
+                    playing_output,
+                    self.ramp.as_mut().unwrap(),
+                    self.state.tempo,
+                    !releasing,
+                );
+            } else if self.arrangement.is_some() && !releasing {
                 self.render_arrangement(playing_output)?;
             } else if self.launcher.is_some() && !releasing {
                 self.render_launcher(playing_output)?;

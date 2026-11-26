@@ -1,5 +1,14 @@
 # Etapas de implementación
 
+**15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
+Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
+Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.
+
+**15.1–15.4 implementadas localmente:** [piano roll, instrumento y proyecto v4](etapa-15-piano-roll.md).
+Cuatro pistas de notas, edición visual, senoide polifónica, sesiones y exportación.
+15.5 dispone de diagnósticos/medición/entrega local en el reporte nuevo; sigue **16.4** de automatización.
+Los pendientes de escucha/CI de 13/14 se conservan separados.
+
 **Estado vigente (2026-11-25 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
 [corrección de precisión JSON](correccion-12-precision-json.md) verificada en
@@ -24,6 +33,24 @@ documentación y evidencia incluidos en el commit local solicitado.
 Check/build y aceptación WebView2 correctos; 72 casos offline, seis casos nativos y seis reaperturas medidos. Paquete local extraído/verificado; escucha y CI del SHA pendientes, según el [plan](plan-etapa-14.md). La escucha de 13.4.b y el cierre formal
 de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 
+## Etapa 16 — Automatización
+
+- [x] 16.1: contrato y modelo fijo de puntos/curvas.
+- [x] 16.2: evaluación por frame, reloj/transporte y mezcla.
+- [x] 16.3: proyectos v5/migraciones, exportación, IPC/ACL y editor observado.
+- [ ] 16.4: diagnósticos/matriz física y entrega/CI propios de automatización.
+
+## Etapa 15 — Piano roll
+
+- [x] 15.1: contrato de notas, tiempo, instrumento y compatibilidad.
+- [x] 15.2: modelo acotado, identidades y edición atómica.
+- [x] 15.3: instrumento/scheduler, mixer, transporte y referencias PCM/memoria.
+- [x] 15.4: sesiones, v4/migraciones, exportación, IPC/ACL y editor visual.
+- [x] 15.5: benchmark y runner nativo propios con referencias/memoria y pruebas manuales.
+- [x] 15.5: 72 casos offline, nueve casos físicos y nueve reaperturas con memoria/plazos correctos.
+- [x] 15.5: ZIP extraído, GUI empaquetada y ejemplos/exportaciones CLI verificados.
+- [ ] 15.5: confirmación explícita de escucha y CI de la revisión para cierre formal.
+
 ## Etapa 14 — Arreglo en línea de tiempo
 
 - [x] 14.1: contrato y modelo independiente, regiones acotadas, validación y snapshots.
@@ -38,8 +65,9 @@ de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 - [x] 14.4: entrega de código, pruebas, documentación y evidencia en el commit local solicitado el 2026-11-25.
 - [ ] 14.4: publicación y CI del SHA exacto; cierre formal tras escucha/CI.
 
-Siguiente producto: piano roll, con [desglose propuesto 15.1–15.5](plan-etapa-14.md#siguientes-pasos--actualización-2026-11-25);
-automatización después. El cierre de escucha/CI se registra por separado.
+Piano roll 15.1–15.5 y automatización 16.1–16.3 implementados dentro del alcance
+local descrito arriba. Sigue [16.4: diagnósticos, matriz nativa, aceptación y entrega](plan-siguientes-pasos.md#próxima-entrega-164--verificación-y-cierre-de-automatización).
+El cierre de escucha/CI se registra por separado.
 
 Fuente de requisitos: [documento original](rust-daw-bootstrap-prompt.md).
 Registro de decisiones, comandos y limitaciones: [detalles](detalles.md).

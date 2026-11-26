@@ -1,5 +1,26 @@
 # Detalles de implementación
 
+## Diagnósticos del piano y automatización — 2026-11-25 (México)
+
+Se conserva 15.1–15.4 sin commit sobre `29df030`; sus hashes se verificaron al
+iniciar. Se implementan benchmark/runner nativo del piano y automatización de
+volumen relativo/panorama en dominio, motor, sesiones, proyectos v5, exportación
+e IPC/editor. Check completo, 86 frontend, release y memoria correctos; 72
+casos offline y 18 sesiones físicas del piano correctos, WebView2 y ZIP extraído
+verificados. [Reporte](etapas-15.5-16.3.md). Escucha/CI y cierre formal siguen
+separados de la implementación y medición local.
+
+## Piano roll 15.1–15.4 — 2026-11-25 (México)
+
+Sobre `29df030`, canción de notas independiente con instrumento de senoide
+polifónica y cuatro pistas, sin alterar samples ni clips/arreglo. Dominio, motor,
+sesiones, proyecto v4/migraciones, exportación e IPC/ACL/editor implementados.
+[Reporte y verificación](etapa-15-piano-roll.md) y [contrato](../docs/piano-roll-contract.md).
+81 frontend y check completo correctos; ocho contratos release y memoria release
+correctos; build y WebView2 real con v3/v4, siete notas y exportaciones idénticas.
+Capturas y ejemplo portable incluidos. 15.5 y los pendientes históricos de
+escucha/CI permanecen separados.
+
 ## Commit y próximos pasos del arreglo — 2026-11-25 (México)
 
 Entrega local solicitada de 14.3.b–14.4: código, pruebas, documentación,

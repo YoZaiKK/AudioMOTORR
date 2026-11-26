@@ -1,5 +1,10 @@
 # Etapa 14 — Arreglo de clips en línea de tiempo
 
+**Actualización de continuidad:** 15.1–15.4 del desglose inferior ya están
+implementadas localmente; ver [piano roll](etapa-15-piano-roll.md). Sigue 15.5;
+los pendientes de cierre de 14 no se atribuyen a esta implementación. El
+desglose inicial se conserva como historial del plan.
+
 Fecha: 2026-11-16 (México). Base revisada: `f5f7ded`; árbol limpio al iniciar.
 El usuario volvió a pedir continuar con la siguiente etapa. Se avanza con el
 siguiente hito del roadmap, timeline, conservando **la escucha de 13.4.b pendiente**
@@ -62,7 +67,7 @@ mantiene su estado histórico de captura y no se reescribe para atribuirle CI.
    Cerrar 14 cuando sus criterios estén completos; «Perfecto» no confirma escucha.
 3. **Piano roll: concretar el contrato de la siguiente etapa de producto.**
    El roadmap fija el orden, pero todavía no fija su implementación. El desglose
-   siguiente es una propuesta de trabajo; no describe capacidades ya presentes.
+   siguiente fue la propuesta inicial; su avance actual está en el reporte de 15.
 
 | Entrega propuesta           | Trabajo                                                                                                                                                                                                               | Criterio de aceptación                                                                                                                        |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |

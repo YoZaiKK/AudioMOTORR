@@ -1,7 +1,9 @@
 mod arrangement_dto;
+mod automation_dto;
 pub mod commands;
 pub mod dto;
 mod launcher_dto;
+mod piano_dto;
 mod project_dto;
 pub mod state;
 
@@ -16,6 +18,9 @@ pub fn configure<R: tauri::Runtime>(
         .manage(state)
         .invoke_handler(tauri::generate_handler![
             commands::get_app_info,
+            commands::automation_edit,
+            commands::piano_edit,
+            commands::initialize_piano_roll,
             commands::arrangement_edit,
             commands::get_launcher_settings,
             commands::get_launcher_status,

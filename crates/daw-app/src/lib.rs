@@ -1,6 +1,10 @@
 //! Application use cases shared by desktop and CLI, independent of Tauri.
 
 mod arrangement;
+mod automation;
+mod piano;
+mod project_automation_document;
+mod project_piano_document;
 pub use arrangement::{ArrangementInstallation, ArrangementStatus};
 mod launcher;
 mod mixer;
@@ -13,8 +17,9 @@ pub mod sample_loading;
 pub mod sampler_session;
 mod sequencer;
 pub use daw_domain::{
-    Arrangement, Clip, ClipLauncher, ClipRegion, LaunchQuantization, MixerChannel, MixerSettings,
-    Pattern, PlaybackMode, Scene, SceneAction, Tempo,
+    Arrangement, Automation, AutomationError, AutomationPoint, Clip, ClipLauncher, ClipRegion,
+    Curve, LaunchQuantization, MixerChannel, MixerSettings, Pattern, PianoError, PianoNote,
+    PianoRoll, PlaybackMode, Scene, SceneAction, Tempo,
 };
 pub use launcher::{
     LauncherLaunch, LauncherProgress, LauncherSettings, LauncherStatus, LauncherTarget, TempoEdit,
@@ -29,8 +34,8 @@ pub use daw_audio::{
 };
 use daw_domain::{Project, ProjectId};
 pub use daw_engine::{
-    ArrangementSnapshot, EngineConfig, SamplerTriggerError, SequencerBoundary, SequencerCounters,
-    SequencerEvent, SequencerSnapshot, TransportState,
+    ArrangementSnapshot, AutomationSnapshot, EngineConfig, PianoSnapshot, SamplerTriggerError,
+    SequencerBoundary, SequencerCounters, SequencerEvent, SequencerSnapshot, TransportState,
 };
 use daw_engine::{EngineCommand, Gain};
 

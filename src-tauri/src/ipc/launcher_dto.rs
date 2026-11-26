@@ -15,6 +15,7 @@ pub enum PlaybackModeDto {
     Pattern,
     Launcher,
     Arrangement,
+    PianoRoll,
 }
 impl From<daw_app::PlaybackMode> for PlaybackModeDto {
     fn from(v: daw_app::PlaybackMode) -> Self {
@@ -22,6 +23,7 @@ impl From<daw_app::PlaybackMode> for PlaybackModeDto {
             daw_app::PlaybackMode::Pattern => Self::Pattern,
             daw_app::PlaybackMode::Launcher => Self::Launcher,
             daw_app::PlaybackMode::Arrangement => Self::Arrangement,
+            daw_app::PlaybackMode::PianoRoll => Self::PianoRoll,
         }
     }
 }
@@ -31,6 +33,7 @@ impl From<PlaybackModeDto> for daw_app::PlaybackMode {
             PlaybackModeDto::Pattern => Self::Pattern,
             PlaybackModeDto::Launcher => Self::Launcher,
             PlaybackModeDto::Arrangement => Self::Arrangement,
+            PlaybackModeDto::PianoRoll => Self::PianoRoll,
         }
     }
 }

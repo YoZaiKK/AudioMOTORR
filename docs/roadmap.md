@@ -1,5 +1,19 @@
 # Roadmap after the silence foundation
 
+**Current automation increment 16.1–16.3:** [contract](automation-contract.md),
+[editor walkthrough](../howToRunThis/15-automatizacion.md) and
+[combined report with piano diagnostics 15.5](../progress/etapas-15.5-16.3.md).
+Volume trim/pan curves, engine evaluation and v5 desktop/project integration are
+implemented. Next: 16.4 dedicated automation verification and delivery; see the
+[four-step execution plan](../progress/plan-siguientes-pasos.md#próxima-entrega-164--verificación-y-cierre-de-automatización).
+
+**Current piano-roll increment (15.1–15.4):** [contract](piano-roll-contract.md)
+and [local verification](../progress/etapa-15-piano-roll.md). Note domain, sine
+instrument, sessions, v4 persistence/export and visual editor are implemented.
+Stage 15.5 diagnostics, physical matrix and local delivery are verified in the
+combined report above; explicit listening and exact-revision hosted CI remain
+pending for formal closure.
+
 **Current update:** [stage 11 is closed](../progress/cierre-etapa-11.md) after
 user-confirmed sequencer audibility. Stage 12 portable save/open and beat export
 are delivered. Its additional [JSON precision correction](../progress/correccion-12-precision-json.md)

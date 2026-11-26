@@ -163,6 +163,8 @@ impl SamplerTelemetry {
 }
 
 pub(crate) enum Source {
+    Automated(Box<Source>, Box<daw_engine::Automation>),
+    PianoRoll(EngineConfig, MixerSettings, Box<daw_engine::PianoRoll>),
     Signal(Option<f64>),
     Sampler(Box<SampleBank>),
     MixedSampler(Box<SampleBank>, MixerSettings),
@@ -171,8 +173,42 @@ pub(crate) enum Source {
     ArrangedSampler(Box<SampleBank>, MixerSettings, Box<ResolvedArrangement>),
 }
 impl Source {
+    pub(crate) fn automated(self, automation: Option<daw_engine::Automation>) -> Self {
+        match automation.filter(|a| a.enabled() && a.has_points()) {
+            Some(a) => Self::Automated(Box::new(self), Box::new(a)),
+            None => self,
+        }
+    }
+    #[cfg(feature = "native-audio")]
+    pub(crate) fn prepared_config(&self) -> Option<EngineConfig> {
+        match self {
+            Self::Automated(source, ..) => source.prepared_config(),
+            Self::Signal(_) => None,
+            Self::PianoRoll(config, ..) => Some(*config),
+            Self::Sampler(bank)
+            | Self::MixedSampler(bank, ..)
+            | Self::SequencedSampler(bank, ..)
+            | Self::ClipLauncher(bank, ..)
+            | Self::ArrangedSampler(bank, ..) => Some(bank.config()),
+        }
+    }
+
     pub(crate) fn engine(self, config: EngineConfig, tempo: Tempo) -> Result<AudioEngine> {
         match self {
+            Self::Automated(source, automation) => source
+                .engine(config, tempo)?
+                .with_automation(*automation)
+                .map_err(|e| AudioError::new(ErrorCode::InvalidArgument, e.to_string())),
+            Self::PianoRoll(expected, settings, notes) => {
+                if config != expected {
+                    return Err(AudioError::new(
+                        ErrorCode::InvalidArgument,
+                        "Piano configuration mismatch",
+                    ));
+                }
+                AudioEngine::with_piano_roll(config, tempo, settings, *notes)
+                    .map_err(|e| AudioError::new(ErrorCode::InvalidArgument, e.to_string()))
+            }
             Self::Signal(frequency) => engine_for_signal(config, tempo, frequency),
             Self::Sampler(bank) if bank.config() == config => {
                 Ok(AudioEngine::with_sampler(*bank, tempo))

@@ -306,14 +306,12 @@ impl Application {
         device_id: Option<String>,
     ) -> Result<ServiceSnapshot> {
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio
-            .handle()
+        self.project_audio_handle()
             .initialize_native_sampler(device_id, bank, self.project.tempo())
     }
     pub fn initialize_manual_sampler(&mut self, preparation_id: u64) -> Result<ServiceSnapshot> {
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio
-            .handle()
+        self.project_audio_handle()
             .initialize_manual_sampler(bank, self.project.tempo())
     }
     /// Installs the latest selected document settings, not a preparation-time copy.
@@ -324,7 +322,7 @@ impl Application {
         device_id: Option<String>,
     ) -> Result<ServiceSnapshot> {
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio.handle().initialize_native_mixed_sampler(
+        self.project_audio_handle().initialize_native_mixed_sampler(
             device_id,
             bank,
             self.project.tempo(),
@@ -336,7 +334,7 @@ impl Application {
         preparation_id: u64,
     ) -> Result<ServiceSnapshot> {
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio.handle().initialize_manual_mixed_sampler(
+        self.project_audio_handle().initialize_manual_mixed_sampler(
             bank,
             self.project.tempo(),
             *self.project.mixer(),
@@ -351,13 +349,14 @@ impl Application {
     ) -> Result<ServiceSnapshot> {
         self.require_project_mode(crate::PlaybackMode::Pattern)?;
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio.handle().initialize_native_sequenced_sampler(
-            device_id,
-            bank,
-            self.project.tempo(),
-            *self.project.mixer(),
-            *self.project.pattern(),
-        )
+        self.project_audio_handle()
+            .initialize_native_sequenced_sampler(
+                device_id,
+                bank,
+                self.project.tempo(),
+                *self.project.mixer(),
+                *self.project.pattern(),
+            )
     }
 
     pub fn initialize_manual_sequenced_sampler(
@@ -366,12 +365,13 @@ impl Application {
     ) -> Result<ServiceSnapshot> {
         self.require_project_mode(crate::PlaybackMode::Pattern)?;
         let bank = self.take_sample_bank(preparation_id)?;
-        self.audio.handle().initialize_manual_sequenced_sampler(
-            bank,
-            self.project.tempo(),
-            *self.project.mixer(),
-            *self.project.pattern(),
-        )
+        self.project_audio_handle()
+            .initialize_manual_sequenced_sampler(
+                bank,
+                self.project.tempo(),
+                *self.project.mixer(),
+                *self.project.pattern(),
+            )
     }
 
     pub fn initialize_clip_launcher(
@@ -382,7 +382,7 @@ impl Application {
         self.require_project_mode(crate::PlaybackMode::Launcher)?;
         let bank = self.take_sample_bank(preparation_id)?;
         self.launcher_intent.set(None);
-        self.audio.handle().initialize_native_clip_launcher(
+        self.project_audio_handle().initialize_native_clip_launcher(
             device_id,
             bank,
             self.project.tempo(),
@@ -396,7 +396,7 @@ impl Application {
         self.require_project_mode(crate::PlaybackMode::Launcher)?;
         let bank = self.take_sample_bank(preparation_id)?;
         self.launcher_intent.set(None);
-        self.audio.handle().initialize_manual_clip_launcher(
+        self.project_audio_handle().initialize_manual_clip_launcher(
             bank,
             self.project.tempo(),
             *self.project.mixer(),
@@ -408,6 +408,9 @@ impl Application {
         device_id: Option<String>,
     ) -> Result<ServiceSnapshot> {
         match self.project.playback_mode() {
+            crate::PlaybackMode::PianoRoll => Err(invalid(
+                "Use the piano-roll initializer; no WAV preparation is needed",
+            )),
             crate::PlaybackMode::Pattern => {
                 self.initialize_sequenced_sampler(preparation_id, device_id)
             }
@@ -424,6 +427,9 @@ impl Application {
         preparation_id: u64,
     ) -> Result<ServiceSnapshot> {
         match self.project.playback_mode() {
+            crate::PlaybackMode::PianoRoll => Err(invalid(
+                "Use the piano-roll initializer; no WAV preparation is needed",
+            )),
             crate::PlaybackMode::Pattern => {
                 self.initialize_manual_sequenced_sampler(preparation_id)
             }
@@ -436,7 +442,7 @@ impl Application {
 
     pub fn trigger_sample(&self, slot: usize, gain: f64) -> Result<crate::CommandAccepted> {
         let gain = Gain::new(gain).map_err(|error| invalid(error.to_string()))?;
-        self.audio.handle().trigger_sample(slot, gain)
+        self.project_audio_handle().trigger_sample(slot, gain)
     }
 }
 

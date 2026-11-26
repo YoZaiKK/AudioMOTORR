@@ -1,4 +1,6 @@
-﻿import { AudioPanel } from "../features/audio/AudioPanel";
+import { AutomationPanel } from "../features/audio/AutomationPanel";
+import { PianoPanel } from "../features/audio/PianoPanel";
+import { AudioPanel } from "../features/audio/AudioPanel";
 import { useDawSession } from "../features/audio/useDawSession";
 import { TransportBar } from "../features/transport/TransportBar";
 import { EngineStatusPanel } from "../features/engine-status/EngineStatusPanel";
@@ -14,7 +16,7 @@ export function App() {
   return (
     <main className="workspace">
       <header>
-        <span className="eyebrow">AudioMOTORR · Etapa 13</span>
+        <span className="eyebrow">AudioMOTORR · Piano roll</span>
         <h1>
           {session.info?.name ?? "Rust DAW"}{" "}
           <small>{session.info?.version}</small>
@@ -22,18 +24,22 @@ export function App() {
         <p>{session.project?.title ?? "Proyecto"}</p>
         <p className="notice">
           {session.snapshot?.state === "uninitialized"
-            ? "Crea un patrón y carga un banco WAV para comenzar"
-            : session.snapshot?.launcher != null
-              ? "Clips y escenas · transiciones cuantizadas · mezcla de cuatro canales"
-              : session.snapshot?.sequencer != null
-                ? "Secuenciador · 4 filas × 16 pasos · mezcla de cuatro canales"
-                : session.snapshot?.mixer != null
-                  ? "Sampler · mezcla de cuatro canales · 16 voces"
-                  : session.snapshot?.sampler != null
-                    ? "Sampler one-shot · 16 voces · rampas de 5 ms"
-                    : session.snapshot?.engine?.sineFrequencyHz != null
-                      ? `Senoide: ${session.snapshot.engine.sineFrequencyHz} Hz · rampas de 5 ms`
-                      : "Salida de silencio · selecciona senoide para generar señal"}
+            ? session.launcherSettings?.mode === "pianoRoll"
+              ? "Crea notas e inicializa el instrumento del piano roll para comenzar"
+              : "Crea un patrón y carga un banco WAV para comenzar"
+            : session.snapshot?.engine?.pianoRoll
+              ? "Piano roll · instrumento de senoide · 16 voces · cuatro pistas"
+              : session.snapshot?.launcher != null
+                ? "Clips y escenas · transiciones cuantizadas · mezcla de cuatro canales"
+                : session.snapshot?.sequencer != null
+                  ? "Secuenciador · 4 filas × 16 pasos · mezcla de cuatro canales"
+                  : session.snapshot?.mixer != null
+                    ? "Sampler · mezcla de cuatro canales · 16 voces"
+                    : session.snapshot?.sampler != null
+                      ? "Sampler one-shot · 16 voces · rampas de 5 ms"
+                      : session.snapshot?.engine?.sineFrequencyHz != null
+                        ? `Senoide: ${session.snapshot.engine.sineFrequencyHz} Hz · rampas de 5 ms`
+                        : "Salida de silencio · selecciona senoide para generar señal"}
         </p>
       </header>
       {!session.native && (
@@ -56,6 +62,11 @@ export function App() {
       <SequencerPanel session={session} />
       <ArrangementPanel
         key={`arrangement-${session.documentVersion}`}
+        session={session}
+      />
+      <PianoPanel key={`piano-${session.documentVersion}`} session={session} />
+      <AutomationPanel
+        key={`automation-${session.documentVersion}`}
         session={session}
       />
       <ProjectPanel key={session.documentVersion} session={session} />

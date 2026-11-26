@@ -1,5 +1,14 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
+Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
+Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.
+
+**15.1–15.4 implementadas localmente:** [piano roll, instrumento y proyecto v4](etapa-15-piano-roll.md).
+Cuatro pistas de notas, edición visual, senoide polifónica, sesiones y exportación.
+15.5 dispone de diagnósticos/medición/entrega local en el reporte nuevo; sigue **16.4** de automatización.
+Los pendientes de escucha/CI de 13/14 se conservan separados.
+
 **Estado vigente (2026-11-18 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
 [corrección de precisión JSON](correccion-12-precision-json.md) verificada en
@@ -80,15 +89,17 @@ los hitos se conserva en el [documento inicial](rust-daw-bootstrap-prompt.md).
 
 ## Objetivos y estado real
 
-| Objetivo                               | Qué está hecho                                                                                                     | Qué falta                                                                                                      |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Fundamento de escritorio/audio         | Etapas 1–6: workspace, motor separado, backend manual/CPAL, aplicación, IPC/DTO, UI, cierre, documentación y CI.   | Validaciones físicas/plataformas adicionales, registradas como límites.                                        |
-| Generar una señal verificable          | Etapas 7–8: senoide offline/WAV, salida nativa explícita, volumen y rampas.                                        | Loopback acústico, unplug físico, estrés prolongado y otras configuraciones físicas.                           |
-| Reproducir samples en motor            | PCM/banco/preparación, AudioEngine, sesiones manual/CPAL, aplicación/IPC/UI y diagnósticos.                        | Etapa 9 cerrada: mediciones, auditoría, CI de 4dc2c6c y audibilidad confirmada; límites físicos conservados.   |
-| Groovebox de cuatro canales y 16 pasos | Secuenciador 4 × 16 y mezclador integrados con UI.                                                                 | Etapas 10–11 cerradas dentro de su alcance; clips/escenas siguen en 13.                                        |
-| Guardar, reabrir y exportar un beat    | JSON v1 portable y exportación del beat desde CLI/desktop.                                                         | Corrección JSON publicada y CI Linux/Windows correcta; cierre de 12 registrado.                                |
-| Clips y escenas                        | Modelo, motor, sesiones, proyectos v2, UI, exportación de escena y mediciones nativas implementados.               | Escucha de 13.4.b pendiente; entrega/CI verificadas para ca37f74.                                              |
-| Arreglo en línea de tiempo             | Modelo, motor, sesiones, JSON v3, editor y exportación implementados; aceptación integrada y diagnósticos propios. | Medición y paquete local verificados; faltan escucha y CI de 14.4. Piano roll y automatización siguen después. |
+| Objetivo                               | Qué está hecho                                                                                                                      | Qué falta                                                                                                                                                        |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fundamento de escritorio/audio         | Etapas 1–6: workspace, motor separado, backend manual/CPAL, aplicación, IPC/DTO, UI, cierre, documentación y CI.                    | Validaciones físicas/plataformas adicionales, registradas como límites.                                                                                          |
+| Generar una señal verificable          | Etapas 7–8: senoide offline/WAV, salida nativa explícita, volumen y rampas.                                                         | Loopback acústico, unplug físico, estrés prolongado y otras configuraciones físicas.                                                                             |
+| Reproducir samples en motor            | PCM/banco/preparación, AudioEngine, sesiones manual/CPAL, aplicación/IPC/UI y diagnósticos.                                         | Etapa 9 cerrada: mediciones, auditoría, CI de 4dc2c6c y audibilidad confirmada; límites físicos conservados.                                                     |
+| Groovebox de cuatro canales y 16 pasos | Secuenciador 4 × 16 y mezclador integrados con UI.                                                                                  | Etapas 10–11 cerradas dentro de su alcance; clips/escenas siguen en 13.                                                                                          |
+| Guardar, reabrir y exportar un beat    | JSON v1 portable y exportación del beat desde CLI/desktop.                                                                          | Corrección JSON publicada y CI Linux/Windows correcta; cierre de 12 registrado.                                                                                  |
+| Clips y escenas                        | Modelo, motor, sesiones, proyectos v2, UI, exportación de escena y mediciones nativas implementados.                                | Escucha de 13.4.b pendiente; entrega/CI verificadas para ca37f74.                                                                                                |
+| Arreglo en línea de tiempo             | Modelo, motor, sesiones, JSON v3, editor y exportación implementados; aceptación integrada y diagnósticos propios.                  | Medición y paquete local verificados; faltan escucha y CI de 14.4. Piano roll 15.1–15.4 implementado; su aceptación física 15.5 y automatización siguen después. |
+| Piano roll                             | Cuatro pistas de notas, instrumento de senoide de 16 voces, proyecto v4, sesiones, exportación y editor implementados en 15.1–15.4. | 15.5: diagnóstico/matriz y entrega local verificados; faltan escucha/CI.                                                                                         |
+| Automatización                         | Modelo de volumen/pan, motor, sesiones, proyectos v5, exportación y editor implementados en 16.1–16.3.                              | 16.4: diagnósticos físicos y entrega/CI propios.                                                                                                                 |
 
 El objetivo de groovebox capaz de ejecutar un patrón se alcanza al cerrar 11; guardar,
 reabrir y exportar ese beat corresponde a 12. Ambos flujos y el launcher de 13
@@ -170,6 +181,8 @@ mediciones físicas no realizadas siguen como limitaciones explícitas.
 | 12      | Guardar/abrir y exportar el beat.                    | Cerrada dentro de su alcance; versionado, assets relativos, round-trip y WAV consistente.                                                                                                                                                                                        |
 | 13      | Clips y escenas.                                     | Implementada, con mediciones nativas y entrega/CI verificadas; escucha pendiente para cierre formal.                                                                                                                                                                             |
 | 14      | Arreglo en línea de tiempo.                          | Implementado y medido hasta editor/exportación, aceptación, diagnósticos y paquete local. Cierre 14.4 conserva escucha y CI pendientes.                                                                                                                                          |
+| 15      | Piano roll e instrumento polifónico.                 | 15.1–15.4 implementadas y verificadas localmente; sigue 15.5.                                                                                                                                                                                                                    |
+| 16      | Automatización de volumen y panorama.                | 16.1–16.3 verificadas localmente; sigue 16.4.                                                                                                                                                                                                                                    |
 
 No se empieza mezclador/secuenciador antes de cerrar sampler. Las mediciones
 de senoide y las pruebas con mock no sustituyen las pruebas nativas del sampler.

@@ -1,5 +1,14 @@
 # Plan de progreso — Etapas 7 a 13
 
+**15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
+Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
+Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.
+
+**15.1–15.4 implementadas localmente:** [piano roll, instrumento y proyecto v4](etapa-15-piano-roll.md).
+Cuatro pistas de notas, edición visual, senoide polifónica, sesiones y exportación.
+15.5 dispone de diagnósticos/medición/entrega local en el reporte nuevo; sigue **16.4** de automatización.
+Los pendientes de escucha/CI de 13/14 se conservan separados.
+
 **Estado vigente (2026-11-18 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
 [corrección de precisión JSON](correccion-12-precision-json.md) verificada en

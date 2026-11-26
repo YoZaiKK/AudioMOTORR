@@ -9,6 +9,7 @@ pub enum PlaybackModeDocument {
     Pattern,
     Launcher,
     Arrangement,
+    PianoRoll,
 }
 impl From<PlaybackMode> for PlaybackModeDocument {
     fn from(mode: PlaybackMode) -> Self {
@@ -16,6 +17,7 @@ impl From<PlaybackMode> for PlaybackModeDocument {
             PlaybackMode::Pattern => Self::Pattern,
             PlaybackMode::Launcher => Self::Launcher,
             PlaybackMode::Arrangement => Self::Arrangement,
+            PlaybackMode::PianoRoll => Self::PianoRoll,
         }
     }
 }
@@ -25,6 +27,7 @@ impl From<PlaybackModeDocument> for PlaybackMode {
             PlaybackModeDocument::Pattern => Self::Pattern,
             PlaybackModeDocument::Launcher => Self::Launcher,
             PlaybackModeDocument::Arrangement => Self::Arrangement,
+            PlaybackModeDocument::PianoRoll => Self::PianoRoll,
         }
     }
 }

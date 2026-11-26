@@ -1,4 +1,37 @@
-# Plan de ejecución — Cierre del sampler y etapas 10–14
+# Plan de ejecución — Automatización 16.4 e historial de entregas
+
+## Próxima entrega: 16.4 — Verificación y cierre de automatización
+
+Desglose actualizado tras implementar 15.5 y 16.1–16.3. Los puntos siguientes
+están pendientes; describen el trabajo por ejecutar y sus criterios de salida.
+
+| Paso                                | Trabajo                                                                                                                                                                                                             | Criterio de salida                                                                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 16.4.a — Diagnósticos reproducibles | Agregar benchmark y runner de automatización con curvas activas de volumen/pan, lineal/hold y carga de ocho curvas × 32 puntos. Contrastar PCM, reloj, límites, mute y transporte con una referencia independiente. | Resultados por caso, equivalencia entre particiones, medición release y ausencia de asignaciones/liberaciones en procesamiento. Los tests de motor existentes son la base; falta el diagnóstico dedicado.    |
+| 16.4.b — Matriz nativa              | Ejecutar los casos en un dispositivo/configuración identificados, incluyendo Play/Pause, tempo, Stop, final y reapertura. Solicitar observación de escucha durante la prueba.                                       | Logs y hashes de binario/fuentes, callbacks/carga/plazos y memoria registrados, y respuesta de escucha explícita o pendiente documentado. La matriz del piano con curvas desactivadas no cubre este paso.    |
+| 16.4.c — Aceptación y paquete       | Revalidar edición, guardado v5, migraciones v1–v4, traslado/reapertura y exportación con curvas. Preparar y extraer un paquete con el build final y ejemplos portables.                                             | GUI/CLI extraídas verificadas, exportaciones deterministas y capturas/manifiesto correspondientes a la revisión final. Ya existe un preview local de 16.3; se actualizará si cambian fuentes o diagnósticos. |
+| 16.4.d — Entrega y cierre           | Consolidar documentación/evidencia, crear la revisión de entrega y, cuando se publique, verificar CI Linux/Windows de ese SHA exacto.                                                                               | Cierre basado en los resultados propios de automatización; escucha y CI pendientes continúan abiertos hasta disponer de evidencia.                                                                           |
+
+El commit local solicitado incluye piano 15.1–15.5 y automatización 16.1–16.3,
+con documentación, pruebas, capturas y ejemplos. Los manifiestos existentes son
+registros previos al commit: sus hashes y resultados históricos se conservan.
+Crear este commit no publica el repositorio ni ejecuta CI remota.
+
+Siguen separados los pendientes de escucha de clips/arreglo/piano y la CI de
+las entregas que aún no se han publicado. Después de 16.4 se definirá el
+siguiente hito de producto; todavía no hay una etapa 17 acordada. Seeking,
+bucles, MIDI externo, grabación y plugins permanecen fuera del alcance actual.
+
+## Historial del plan
+
+**15.5 y 16.1–16.3:** [diagnósticos del piano y automatización](etapas-15.5-16.3.md).
+Modelo/motor/editor de volumen y panorama, proyecto v5 y migraciones v1–v4 implementados.
+Check/build y entrega local verificados: 72 casos offline, nueve casos físicos y nueve reaperturas del piano, GUI/CLI extraídas y curvas comprobadas. Escucha/CI separadas; sigue 16.4.
+
+**15.1–15.4 implementadas localmente:** [piano roll, instrumento y proyecto v4](etapa-15-piano-roll.md).
+Cuatro pistas de notas, edición visual, senoide polifónica, sesiones y exportación.
+15.5 dispone de diagnósticos/medición/entrega local en el reporte nuevo; sigue **16.4** de automatización.
+Los pendientes de escucha/CI de 13/14 se conservan separados.
 
 **Estado vigente (2026-11-18 México):** [etapa 11 cerrada](cierre-etapa-11.md)
 tras «Si se escucha». Persistencia y exportación de etapa 12 implementadas;
