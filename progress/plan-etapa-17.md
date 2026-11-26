@@ -5,7 +5,7 @@ en canciones de piano y arreglos. El [reporte](etapas-17.1-17.4.md) registra su
 verificación local; el [contrato](../docs/navigation-contract.md) fija el alcance.
 El usuario pidió consolidar esta entrega en un commit y desglosar lo siguiente.
 
-## Siguientes cuatro pasos: 17.5.a–d
+## Cuatro pasos ejecutados localmente: 17.5.a–d
 
 | Paso                          | Trabajo                                                                                                                                                                   | Criterio de salida                                                                                                                                               |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,7 +14,10 @@ El usuario pidió consolidar esta entrega en un commit y desglosar lo siguiente.
 | 17.5.c — Paquete portable     | Actualizar GUI/CLI compiladas y ejemplos v6, instrucciones, capturas y checksums con la revisión final. Extraer en una ruta con espacios.                                 | GUI y CLI extraídas operativas, proyectos anteriores/v6 y exportación de una pasada comprobados, hashes consistentes.                                            |
 | 17.5.d — Entrega y cierre     | Consolidar evidencia final, crear la revisión de entrega y, cuando se publique, verificar CI Linux/Windows de ese SHA exacto.                                             | Cierre basado en resultados propios de navegación, conservando pendientes de escucha/publicación hasta tener evidencia.                                          |
 
-Los cuatro pasos están **planificados**, no implementados por enumerarlos aquí.
+Los cuatro pasos tienen **implementación y evidencia local** en el
+[reporte 17.5](etapa-17.5-navegacion.md). El cierre formal continúa pendiente de
+escucha explícita y CI Linux/Windows del SHA publicado. La tabla conserva el
+alcance acordado; no atribuye resultados remotos a la revisión local.
 Los tests de dominio/motor/servicio/IPC/UI, la prueba del adaptador nativo y la
 aceptación desktop de 17.4 constituyen su base. El ciclo de exportación ignora
 los bucles de ensayo para generar la canción completa una sola vez.

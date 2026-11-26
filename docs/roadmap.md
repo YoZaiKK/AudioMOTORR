@@ -1,9 +1,15 @@
 # Roadmap after the silence foundation
 
+**Navigation 17.5.a–d locally verified:** [dedicated diagnostics](navigation-diagnostics.md),
+[physical matrix and portable acceptance](../progress/etapa-17.5-navegacion.md).
+144 offline cases and 36 physical sessions (18 cases plus 18 reopenings) passed;
+actual GUI/exports and extracted package verified. Explicit hearing and hosted CI
+remain pending. The next product milestone needs an agreed scope.
+
 **Navigation 17.1–17.4 locally verified:** [contract](navigation-contract.md),
 [walkthrough](../howToRunThis/16-navegacion-y-bucles.md) and [report](../progress/etapas-17.1-17.4.md).
 Finite piano/arrangement cursor and audition loops, aligned automation, v6 migrations
-and observed UI commands. Next: [17.5.a–d dedicated diagnostics/physical matrix/delivery](../progress/plan-etapa-17.md).
+and observed UI commands. Dedicated verification/delivery is recorded above and in the [17.5 plan](../progress/plan-etapa-17.md).
 
 **Stage 16.4 locally verified:** [dedicated automation diagnostics](automation-diagnostics.md),
 [measurements/acceptance report](../progress/etapa-16.4-automatizacion.md).

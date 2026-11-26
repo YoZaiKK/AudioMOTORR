@@ -25,6 +25,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             && text.contains("piano-native-check")
             && text.contains("automation-bench")
             && text.contains("automation-native-check")
+            && text.contains("navigation-bench")
+            && text.contains("navigation-native-check")
     );
     #[cfg(not(any(feature = "offline-diagnostics", feature = "rt-diagnostics")))]
     for name in [
@@ -42,6 +44,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
         "piano-native-check",
         "automation-bench",
         "automation-native-check",
+        "navigation-bench",
+        "navigation-native-check",
     ] {
         let output = run(&[name]);
         assert!(!output.status.success());
@@ -66,6 +70,8 @@ fn diagnostic_help_and_feature_or_profile_gates_do_not_open_hardware() {
             "piano-native-check",
             "automation-bench",
             "automation-native-check",
+            "navigation-bench",
+            "navigation-native-check",
         ] {
             let output = run(&[name]);
             assert!(!output.status.success());
@@ -507,5 +513,64 @@ fn release_automation_commands_verify_active_curves_and_gate_native_io() {
         let output = run(&["automation-native-check", "--device", "absent"]);
         assert!(!output.status.success());
         assert!(String::from_utf8_lossy(&output.stderr).contains("NativeAudioDisabled"));
+    }
+}
+
+#[cfg(all(not(debug_assertions), feature = "offline-diagnostics"))]
+#[test]
+fn release_navigation_commands_check_pcm_events_ranges_and_gate_io() {
+    for channels in ["1", "2"] {
+        let r = run(&[
+            "navigation-bench",
+            "--channels",
+            channels,
+            "--seconds",
+            "1",
+            "--bpm",
+            "300",
+            "--block-size",
+            "4096",
+        ]);
+        assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+        let text = String::from_utf8_lossy(&r.stdout);
+        assert_eq!(
+            text.lines()
+                .filter(|l| l.starts_with("navigation-bench OK:"))
+                .count(),
+            6
+        );
+        for item in [
+            "source=Piano",
+            "source=Arrangement",
+            "range=Beat",
+            "range=Offset",
+            "range=Short",
+            "allocations=0, frees=0, bytes=0",
+            "owner_frees=2",
+            "owner_frees=5",
+        ] {
+            assert!(text.contains(item), "{item}: {text}");
+        }
+    }
+    for a in [
+        vec!["navigation-bench", "--source", "other"],
+        vec!["navigation-bench", "--seconds", "0"],
+        vec!["navigation-bench", "--range", "offset", "--range", "short"],
+        vec!["navigation-native-check"],
+        vec![
+            "navigation-native-check",
+            "--device",
+            "x",
+            "--source",
+            "arrangement",
+        ],
+    ] {
+        assert!(!run(&a).status.success());
+    }
+    #[cfg(not(feature = "native-audio"))]
+    {
+        let r = run(&["navigation-native-check", "--device", "absent"]);
+        assert!(!r.status.success());
+        assert!(String::from_utf8_lossy(&r.stderr).contains("NativeAudioDisabled"));
     }
 }

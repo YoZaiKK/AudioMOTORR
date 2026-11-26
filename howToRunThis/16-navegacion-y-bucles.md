@@ -32,5 +32,13 @@ crea un WAV infinito ni recorta silenciosamente el archivo al rango seleccionado
 El [contrato técnico](../docs/navigation-contract.md) describe el reloj exacto,
 la política de notas, los fades y los límites. El
 [reporte de implementación](../progress/etapas-17.1-17.4.md) conserva la evidencia
-de esta entrega. Diagnósticos físicos instrumentados de bucles y CI publicada
-se registrarán por separado.
+de esta entrega. La [verificación 17.5](../progress/etapa-17.5-navegacion.md) añade
+diagnósticos físicos instrumentados, capturas actuales y paquete portable local.
+Escucha explícita y CI publicada siguen pendientes.
+
+Para reproducir las comprobaciones offline usa `navigation-bench --channels 2`
+con la CLI release instrumentada. `navigation-native-check` requiere seleccionar
+un dispositivo exacto y produce audio real; el
+[protocolo](../docs/navigation-diagnostics.md) explica los rangos y opciones.
+El paquete contiene ejemplos v4/v5/v6 y un arreglo v6 con cuatro WAV relativos
+en `demo/drums`; conserva esa carpeta junto al proyecto al trasladarlo.

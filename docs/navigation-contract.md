@@ -55,3 +55,7 @@ remain distinct. Position and wrap count come from snapshots, not extrapolated
 browser timers. Browser mode disables native operations. Verification covers
 independent event/PCM timing, partitions, tempo/pause/stop, wrapped automation,
 strict migrations and actual desktop save/open/export workflows.
+
+Dedicated release diagnostics, the identified physical matrix and extracted
+portable delivery are described in the [protocol](navigation-diagnostics.md) and
+[stage 17.5 report](../progress/etapa-17.5-navegacion.md).

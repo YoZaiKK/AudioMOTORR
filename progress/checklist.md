@@ -1,10 +1,15 @@
 # Etapas de implementación
 
+**17.5.a–d implementadas y verificadas localmente:** [diagnósticos y entrega de navegación](etapa-17.5-navegacion.md).
+144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
+rangos fuera de rejilla y automatización activa. GUI/exports y ZIP extraído verificados;
+gates release en CI Linux/Windows. Escucha explícita y CI publicada siguen pendientes.
+El siguiente hito de producto requiere acordar alcance; véase el [plan](plan-etapa-17.md).
+
 **17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
 Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
 observados y editor. Check completo, 92 frontend, contratos release/memoria y
-aceptación WebView2/native piano correctos. Siguen [17.5.a–d](plan-etapa-17.md):
-diagnósticos, matriz instrumentada, paquete y entrega/CI; escucha histórica separada.
+aceptación WebView2/native piano correctos. La verificación propia de 17.5 se registra arriba; la escucha histórica se conserva separada.
 
 **16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
 72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports
@@ -50,7 +55,11 @@ de 13 siguen pendientes; se continúa el desarrollo por indicación del usuario.
 - [x] 17.2: motor piano/arreglo, fades, overshoot exacto y automatización alineada.
 - [x] 17.3: sesiones, recibos/resultados, v6 y migraciones v1–v5.
 - [x] 17.4: editor/validaciones, aceptación IPC/GUI, release/memoria y capturas.
-- [ ] 17.5.a–d: diagnósticos y matriz instrumentada propios, paquete y entrega/CI.
+- [x] 17.5.a: benchmark/oracle y runner nativo dedicados, contratos release.
+- [x] 17.5.b: 144 casos offline, 18 casos físicos y 18 reaperturas identificadas.
+- [x] 17.5.c: GUI/exports y paquete portable extraído con GUI/CLI verificados.
+- [x] 17.5.d: evidencia, documentación, gates CI y revisión local de entrega.
+- [ ] Cierre formal: escucha explícita y CI Linux/Windows del SHA publicado.
 
 ## Etapa 16 — Automatización
 

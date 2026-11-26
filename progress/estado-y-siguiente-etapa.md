@@ -1,10 +1,15 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**17.5.a–d implementadas y verificadas localmente:** [diagnósticos y entrega de navegación](etapa-17.5-navegacion.md).
+144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
+rangos fuera de rejilla y automatización activa. GUI/exports y ZIP extraído verificados;
+gates release en CI Linux/Windows. Escucha explícita y CI publicada siguen pendientes.
+El siguiente hito de producto requiere acordar alcance; véase el [plan](plan-etapa-17.md).
+
 **17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
 Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
 observados y editor. Check completo, 92 frontend, contratos release/memoria y
-aceptación WebView2/native piano correctos. Siguen [17.5.a–d](plan-etapa-17.md):
-diagnósticos, matriz instrumentada, paquete y entrega/CI; escucha histórica separada.
+aceptación WebView2/native piano correctos. La verificación propia de 17.5 se registra arriba; la escucha histórica se conserva separada.
 
 **16.4 verificada localmente:** [diagnósticos y aceptación de automatización](etapa-16.4-automatizacion.md).
 72 casos offline y 18 sesiones Realtek/WASAPI con curvas activas correctos; GUI/exports

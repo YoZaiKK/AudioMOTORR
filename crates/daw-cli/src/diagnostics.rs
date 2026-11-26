@@ -14,6 +14,9 @@ mod launcher_bench;
 mod launcher_native;
 mod mixer_bench;
 mod mixer_native;
+mod navigation_bench;
+mod navigation_fixture;
+mod navigation_native;
 mod piano_bench;
 mod piano_native;
 mod sampler;
@@ -26,6 +29,12 @@ pub fn run(command: &str, args: &[String]) -> Result<(), Box<dyn Error>> {
         return Err(
             "Diagnostics require cargo run --release with --features rt-diagnostics".into(),
         );
+    }
+    if command == "navigation-bench" {
+        return navigation_bench::run(args);
+    }
+    if command == "navigation-native-check" {
+        return navigation_native::run(args);
     }
     if command == "piano-bench" {
         return piano_bench::run(args);
