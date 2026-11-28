@@ -1,5 +1,8 @@
 # Cómo ejecutar y comprobar AudioMOTORR
 
+Actualización de intercambio de notas: [exportar el piano a MIDI](18-exportacion-midi.md),
+con ejemplo de reimportación que conserva pistas vacías y silencio final.
+
 Estado actual 2026-11-16: sampler de 16 slots/voces, mezcla de cuatro canales,
 patrón 4 × 16 y editor/lanzador de clips y escenas implementados. Los proyectos
 v2 guardan assets portátiles y exportan WAV con colas; migración v1 explícita.

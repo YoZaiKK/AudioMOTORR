@@ -2,6 +2,7 @@ pub use super::arrangement_dto::*;
 pub use super::automation_dto::*;
 pub use super::launcher_dto::*;
 pub use super::midi_dto::*;
+pub use super::midi_export_dto::*;
 pub use super::navigation_dto::*;
 pub use super::piano_dto::*;
 pub use super::project_dto::*;
@@ -338,6 +339,9 @@ pub fn bindings_text() -> String {
         MidiPartDto::decl(&cfg),
         MidiPreviewDto::decl(&cfg),
         MidiImportDto::decl(&cfg),
+        MidiExportPreviewDto::decl(&cfg),
+        MidiExportReportDto::decl(&cfg),
+        MidiExportRequestDto::decl(&cfg),
         PianoEditDto::decl(&cfg),
         PianoSnapshotDto::decl(&cfg),
         ErrorCodeDto::decl(&cfg),

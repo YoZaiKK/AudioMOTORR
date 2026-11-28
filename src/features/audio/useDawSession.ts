@@ -28,6 +28,7 @@ import type {
   LoopSettingsDto,
   PianoEditDto,
   MidiImportDto,
+  MidiExportRequestDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherEditDto,
@@ -409,6 +410,12 @@ export function useDawSession() {
   };
   return {
     seekObservation,
+    previewMidiExport: () => run(desktopClient.midiExportPreview, () => {}),
+    exportMidi: (request: MidiExportRequestDto) =>
+      run(
+        () => desktopClient.midiExport(request),
+        () => {},
+      ),
     previewMidi: (path: string) =>
       run(
         () => desktopClient.midiPreview(path),

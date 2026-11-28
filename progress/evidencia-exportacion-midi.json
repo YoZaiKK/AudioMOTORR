@@ -1,0 +1,1081 @@
+{
+  "recorded_utc": "2026-11-28T21:50:32.728Z",
+  "base_commit": "560d965d10511d90c9ccbe6316ce963035c78bec",
+  "delivery_state": "Local working tree; no commit, push or hosted CI claimed for this increment.",
+  "scope": "Piano MIDI SMF1 export, roundtrip including silent rows, app/CLI/typed IPC/UI, actual Windows GUI and extracted portable delivery.",
+  "runs": [
+    {
+      "exit_code": 0,
+      "command": "npm run check",
+      "started_utc": "2026-11-28T21:32:03.7728800Z",
+      "finished_utc": "2026-11-28T21:40:04.4733716Z",
+      "log": "target/midi-export/check-final.log",
+      "log_sha256": "d47aa9096bbe8e6780a0f97bcf49b34c8582fe71ff09c7d89c4824031bbfcf24"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo test -p daw-app -p daw-cli --no-default-features --release --locked --target-dir target/midi-export/release-core --test midi_contract --test midi_export_contract",
+      "started_utc": "2026-11-28T21:34:02.5006078Z",
+      "finished_utc": "2026-11-28T21:36:12.5054682Z",
+      "log": "target/midi-export/release.log",
+      "log_sha256": "074a986bb52135c0d20420bcec86c608fe3cda69590104095e64d229cbb60a18"
+    },
+    {
+      "exit_code": 0,
+      "command": "npm run desktop:build -- --debug --no-bundle",
+      "started_utc": "2026-11-28T21:35:28.2379775Z",
+      "finished_utc": "2026-11-28T21:37:29.3898834Z",
+      "log": "target/midi-export/build.log",
+      "log_sha256": "0247b67a5f8c961264f08b5da1ee8904d73e674ffd1be02c4f81c0320cc8f597"
+    },
+    {
+      "exit_code": 0,
+      "command": "npm run lint; npm run format:check; git diff --check",
+      "started_utc": "2026-11-28T21:50:06.7468072Z",
+      "finished_utc": "2026-11-28T21:50:21.4769562Z",
+      "log": "target/midi-export/final-gates.log",
+      "log_sha256": "423b3412cdb5f97c0933560fd557ad13983503e88dd67eb76772e53d84d43eff"
+    }
+  ],
+  "frontend_tests": 110,
+  "release_midi_tests": 16,
+  "midi": {
+    "bytes": 200,
+    "sha256": "c9e05b0b215091b62f926066872b56c9213eae65e5b37d33afefe9745ba71e6f"
+  },
+  "wav_after_normalizing_documented_midi_omissions": {
+    "bytes": 965732,
+    "sha256": "4c0d0311399f1f3da8d687e7601870b65a1cecf6a77ce1eb240d0d343f33a396"
+  },
+  "desktop": {
+    "evidence": "target/midi-export/desktop/latest.json",
+    "sha256": "34b3b100e3ac9829acec75db9f8e7b979c620a1400b0a7882307a5a68c101553",
+    "executable_sha256": "e53d2b6a89a7c0872c10ef081f138a9f93c8fe4f7d8c13ebf4834ebbb71c8b03",
+    "cli_sha256": "f89b2a596988bddf257db86e7858cedee03681e8370391004b7f944d2c347628",
+    "native_output": {
+      "id": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "isDefault": true,
+      "configs": [
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 8000,
+          "maxSampleRate": 8000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 11025,
+          "maxSampleRate": 11025,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 12000,
+          "maxSampleRate": 12000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 16000,
+          "maxSampleRate": 16000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 22050,
+          "maxSampleRate": 22050,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 24000,
+          "maxSampleRate": 24000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 32000,
+          "maxSampleRate": 32000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 44100,
+          "maxSampleRate": 44100,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 64000,
+          "maxSampleRate": 64000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 88200,
+          "maxSampleRate": 88200,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 96000,
+          "maxSampleRate": 96000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 176400,
+          "maxSampleRate": 176400,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 192000,
+          "maxSampleRate": 192000,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 352800,
+          "maxSampleRate": 352800,
+          "sampleFormat": "f64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "i64"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "f32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 384000,
+          "maxSampleRate": 384000,
+          "sampleFormat": "f64"
+        }
+      ]
+    },
+    "native_before": "playing",
+    "native_after": "playing",
+    "js_exceptions": 0,
+    "captures": [
+      {
+        "path": "docs/screenshots/midi-export-1000.png",
+        "sha256": "2df1e113a9cf710def90a67895fc07c3525c1a4d3905bae480bb599f8b808ce3",
+        "layout": {
+          "top": 5105,
+          "height": 574,
+          "width": 1000,
+          "pageWidth": 985
+        }
+      },
+      {
+        "path": "docs/screenshots/midi-export-360.png",
+        "sha256": "3876666bbfe78e20036738cdf16aea08efc17e7f598e94ccfc2e18120786120d",
+        "layout": {
+          "top": 7297,
+          "height": 834,
+          "width": 360,
+          "pageWidth": 345
+        }
+      }
+    ]
+  },
+  "package": {
+    "extracted_path": "C:\\proyectos\\rust\\MOTORUST\\target\\midi-export\\package extracted with spaces",
+    "archive_sha256": "efb45a1a1df7910b72f6f46e370b38527d85c84b72da5ea683769446ccc3737a",
+    "files": [
+      {
+        "path": "daw-cli.exe",
+        "sha256": "f89b2a596988bddf257db86e7858cedee03681e8370391004b7f944d2c347628",
+        "bytes": 1237504
+      },
+      {
+        "path": "docs/examples/midi-export.json",
+        "sha256": "2c7b14b35f662ae39a7f2ac0998d39aee854566f72d8f808dba8dc68a69d1b63",
+        "bytes": 16788
+      },
+      {
+        "path": "docs/examples/midi-export.mid",
+        "sha256": "c9e05b0b215091b62f926066872b56c9213eae65e5b37d33afefe9745ba71e6f",
+        "bytes": 200
+      },
+      {
+        "path": "docs/midi-export-contract.md",
+        "sha256": "e923e0c4e188830e39004ffa8516ad5d35c4f1914fb9b35cf1d6968a980ee7c3",
+        "bytes": 5290
+      },
+      {
+        "path": "docs/midi-import-contract.md",
+        "sha256": "2453ce4d84ecbf2ba36a571fada940e958b49b8bd466c09b6a87646ff4a59727",
+        "bytes": 6255
+      },
+      {
+        "path": "docs/screenshots/midi-export-1000.png",
+        "sha256": "2df1e113a9cf710def90a67895fc07c3525c1a4d3905bae480bb599f8b808ce3",
+        "bytes": 39882
+      },
+      {
+        "path": "docs/screenshots/midi-export-360.png",
+        "sha256": "3876666bbfe78e20036738cdf16aea08efc17e7f598e94ccfc2e18120786120d",
+        "bytes": 38498
+      },
+      {
+        "path": "howToRunThis/18-exportacion-midi.md",
+        "sha256": "2d0b7dc62f55cef8ca33345d0ed006ba11b33a6c964d3915f60820a247b80d8a",
+        "bytes": 2462
+      },
+      {
+        "path": "LEEME.txt",
+        "sha256": "e2951b8169a35eab307c6a0d006f150e590fafe558fdc86fc007bda75792f293",
+        "bytes": 970
+      },
+      {
+        "path": "progress/exportacion-midi.md",
+        "sha256": "272d898506b611c1a73d5ef77b73253bc4d2a6b1b46d8fa7925eda16c0796140",
+        "bytes": 6485
+      },
+      {
+        "path": "rust-daw-desktop.exe",
+        "sha256": "e53d2b6a89a7c0872c10ef081f138a9f93c8fe4f7d8c13ebf4834ebbb71c8b03",
+        "bytes": 17041408
+      },
+      {
+        "path": "verification/build-result.json",
+        "sha256": "eeefd4c0f64506acd0b96eb0efe9c79e5ce7d1fe08d7b1998390b3de98acc6fd",
+        "bytes": 202
+      },
+      {
+        "path": "verification/check-final-result.json",
+        "sha256": "4b8af9365b97ceb55b79b65cee055985c1e09a053edeabbae7d6c2da468f8e55",
+        "bytes": 171
+      },
+      {
+        "path": "verification/desktop.json",
+        "sha256": "34b3b100e3ac9829acec75db9f8e7b979c620a1400b0a7882307a5a68c101553",
+        "bytes": 68184
+      },
+      {
+        "path": "verification/release-result.json",
+        "sha256": "8fb3d2e72b0fd98236a09ceb839edd53a5c1ef6633f04b68eb52f011c3f98fe8",
+        "bytes": 325
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "sha256": "795481a2362a4617ba97b74520d3ec023eef983d31e958760ffa98d94c0f6c3f",
+        "bytes": 1437
+      }
+    ],
+    "archive": "C:\\proyectos\\rust\\MOTORUST\\target\\midi-export\\AudioMOTORR-midi-export-preview-win-x64.zip",
+    "recorded_utc": "2026-11-28T21:46:43.9195294Z",
+    "verified_files": 16,
+    "archive_bytes": 5646636,
+    "extracted_acceptance": "target/midi-export/extracted-desktop/latest.json",
+    "extracted_acceptance_sha256": "1a0c185846c82461ffa2186a946e95172b61febce1dbbc0231efe30a3daec5ac",
+    "extracted_gui_and_cli_verified": true
+  },
+  "unchanged_lockfiles": true,
+  "sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4914,
+      "sha256": "0a75174c3dfc1a5e88d4aa844394053a3fe0dcfe8571995cee008a221399630c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 60230,
+      "sha256": "7a35873a741ccd6b277ef325f0963983fffaee9385c18d00906caaed591772fe"
+    },
+    {
+      "path": "crates/daw-app/src/midi.rs",
+      "bytes": 6288,
+      "sha256": "75fa1e5be255eade22a380352fc72006d161bdf637722ce52d5f62242ea15ef0"
+    },
+    {
+      "path": "crates/daw-app/src/midi/export.rs",
+      "bytes": 7106,
+      "sha256": "131e1a2f940bed2986a71c5e7498a732fc598a60a771a90f00625afc3adf27a8"
+    },
+    {
+      "path": "crates/daw-app/src/midi/reader.rs",
+      "bytes": 12120,
+      "sha256": "792bcbca9f8183c792921dd147f6b1d32ac763c037a5a0af0c8046d0cd119d53"
+    },
+    {
+      "path": "crates/daw-app/tests/midi_contract.rs",
+      "bytes": 8249,
+      "sha256": "adaab2793b7ba7329f475a3e16bdac575dc1cd558c4e6a3200c849f49f4c1a22"
+    },
+    {
+      "path": "crates/daw-app/tests/midi_export_contract.rs",
+      "bytes": 7995,
+      "sha256": "027f21f1cc92ca0932e83e91380439ac3e8fb3fe39ef3831949471fa5ea8ae70"
+    },
+    {
+      "path": "crates/daw-cli/src/main.rs",
+      "bytes": 18898,
+      "sha256": "3249c98009b12c3b625e4772577bc2a7923bd6946d55bafe98e6879f2e95afbe"
+    },
+    {
+      "path": "crates/daw-cli/src/midi_export.rs",
+      "bytes": 2015,
+      "sha256": "73884ed74cbf33f51b02db60cca7adaffc5691c5af1c0ddaa82f8008ff593337"
+    },
+    {
+      "path": "crates/daw-cli/tests/midi_export_contract.rs",
+      "bytes": 5662,
+      "sha256": "d29a3552bab5f5d7b814027b1b2a3a6c9dc185ff351ae5196031330ba86dd07d"
+    },
+    {
+      "path": "docs/examples/midi-export.json",
+      "bytes": 16788,
+      "sha256": "2c7b14b35f662ae39a7f2ac0998d39aee854566f72d8f808dba8dc68a69d1b63"
+    },
+    {
+      "path": "docs/examples/midi-export.mid",
+      "bytes": 200,
+      "sha256": "c9e05b0b215091b62f926066872b56c9213eae65e5b37d33afefe9745ba71e6f"
+    },
+    {
+      "path": "docs/midi-export-contract.md",
+      "bytes": 5290,
+      "sha256": "e923e0c4e188830e39004ffa8516ad5d35c4f1914fb9b35cf1d6968a980ee7c3"
+    },
+    {
+      "path": "docs/midi-import-contract.md",
+      "bytes": 6255,
+      "sha256": "2453ce4d84ecbf2ba36a571fada940e958b49b8bd466c09b6a87646ff4a59727"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 35214,
+      "sha256": "5d17228890eb93b5db000068c08f2b61c0de8fed549391dc5659d7f736d1afcc"
+    },
+    {
+      "path": "docs/screenshots/midi-export-1000.png",
+      "bytes": 39882,
+      "sha256": "2df1e113a9cf710def90a67895fc07c3525c1a4d3905bae480bb599f8b808ce3"
+    },
+    {
+      "path": "docs/screenshots/midi-export-360.png",
+      "bytes": 38498,
+      "sha256": "3876666bbfe78e20036738cdf16aea08efc17e7f598e94ccfc2e18120786120d"
+    },
+    {
+      "path": "docs/screenshots/midi-export.json",
+      "bytes": 1188,
+      "sha256": "0037e32771384e48bc611c5822c5af09031c5846d58ec978db7f23060cfda547"
+    },
+    {
+      "path": "howToRunThis/18-exportacion-midi.md",
+      "bytes": 2462,
+      "sha256": "2d0b7dc62f55cef8ca33345d0ed006ba11b33a6c964d3915f60820a247b80d8a"
+    },
+    {
+      "path": "howToRunThis/README.md",
+      "bytes": 7821,
+      "sha256": "c7ccebdecf7f3f47cd2bd82ca9b757c206ca83df62e7b5effe540f97a6e969a9"
+    },
+    {
+      "path": "progress/checklist.md",
+      "bytes": 30416,
+      "sha256": "781966c7574896ad4baff2095aeddfec2a928fb65f8ed13a9d701de028194318"
+    },
+    {
+      "path": "progress/estado-y-siguiente-etapa.md",
+      "bytes": 31375,
+      "sha256": "c07ba199fdd77c341f804dfc42efa04016fb8f55edc9f195a0d04d0052a65822"
+    },
+    {
+      "path": "progress/exportacion-midi.md",
+      "bytes": 6485,
+      "sha256": "272d898506b611c1a73d5ef77b73253bc4d2a6b1b46d8fa7925eda16c0796140"
+    },
+    {
+      "path": "scripts/midi-export-desktop.mjs",
+      "bytes": 16059,
+      "sha256": "66f17f1e05fcc181937e6bb3ed856ae17521bc12fe49832c2e9b765328c440ae"
+    },
+    {
+      "path": "scripts/midi-export-desktop.ps1",
+      "bytes": 2010,
+      "sha256": "c296da121b15092f3c76af3a15a3fcea8c8e562e224ef2cada9a8de9b083366d"
+    },
+    {
+      "path": "scripts/midi-export-fixture.mjs",
+      "bytes": 923,
+      "sha256": "7cabb66bec5aa6c439548005955ba1444297794b539fe2a099ff55b197193216"
+    },
+    {
+      "path": "scripts/package-midi-export.ps1",
+      "bytes": 5179,
+      "sha256": "d81f7f28b0969cd5908b2dfde0580f81202485243034784c0dcf20546e8c68e1"
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "bytes": 1806,
+      "sha256": "6357dfc646a3e84707d40020706ff2741486e55b84fd5726a71f0e668be332fe"
+    },
+    {
+      "path": "src-tauri/src/ipc/command_names.rs",
+      "bytes": 1262,
+      "sha256": "3c7603f31322e6b5a3a8133950eeb329d09c5b096b3bf859251166df2de82222"
+    },
+    {
+      "path": "src-tauri/src/ipc/commands.rs",
+      "bytes": 15731,
+      "sha256": "22117885e1d9dc1f0054eb3a744708ce4fbe43b3c2958c31c70e46c98696dce8"
+    },
+    {
+      "path": "src-tauri/src/ipc/dto.rs",
+      "bytes": 25542,
+      "sha256": "a58894108969add3f33dd1650b35fe98e1f5eec8cc35a2e59e98415b9f7295ab"
+    },
+    {
+      "path": "src-tauri/src/ipc/midi_export_dto.rs",
+      "bytes": 1709,
+      "sha256": "aa14903d6544d246647db4b9e76ea542c65357b467a1a9cdc55055afdf2bfc15"
+    },
+    {
+      "path": "src-tauri/src/ipc/mod.rs",
+      "bytes": 2480,
+      "sha256": "4cb3b0ca8d2d98ce7e9a0e2f2b9e9114ba10e7059f5db880dd11c4700573d0eb"
+    },
+    {
+      "path": "src-tauri/tests/ipc_contract.rs",
+      "bytes": 19490,
+      "sha256": "65b380e9c852ef3ea386f7f0c1500b164537cc5f8225c82f1d498d77273e2ed1"
+    },
+    {
+      "path": "src-tauri/tests/midi_export_ipc_contract.rs",
+      "bytes": 4373,
+      "sha256": "4f454784172fdaea1eb3faabd640dca052b34295febb6e296cb77e3eccccf8b0"
+    },
+    {
+      "path": "src/app/App.test.tsx",
+      "bytes": 104915,
+      "sha256": "cb0a0a4d83cd86ced450c7d49adf6913a1ae937975cfedd102c3242e5bcab2a4"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "bytes": 4039,
+      "sha256": "308624362bfc90fccf64f6fae8173971b6a691e915c6c8c7e6c70fbec448092e"
+    },
+    {
+      "path": "src/features/audio/MidiExportPanel.test.tsx",
+      "bytes": 5163,
+      "sha256": "a22a84b247a443e0bffb5b8f60834b046bc2688f9be802df873ded7937449f98"
+    },
+    {
+      "path": "src/features/audio/MidiExportPanel.tsx",
+      "bytes": 4309,
+      "sha256": "08582ffbfa641f7c957aeee27fe1deaf4035d520fa864715a5a967a2b2f8a791"
+    },
+    {
+      "path": "src/features/audio/MidiImportPanel.test.tsx",
+      "bytes": 6089,
+      "sha256": "a362bc61a5d63dc243fc13dc25ae3143d1839f161923193b108c4ec8c3ffd49d"
+    },
+    {
+      "path": "src/features/audio/MidiImportPanel.tsx",
+      "bytes": 7361,
+      "sha256": "f9611807757c902352e20c2b21860ffc649dff924d039ca6ed145abe6900d1a1"
+    },
+    {
+      "path": "src/features/audio/useDawSession.ts",
+      "bytes": 23810,
+      "sha256": "8edde55e5660b021bd213083842c95426d213e22837b0692e28353eff4ac85cf"
+    },
+    {
+      "path": "src/shared/api/desktop-client.test.ts",
+      "bytes": 11224,
+      "sha256": "6b1e30ebc934784186c654e116f2c7474175cd157b3875628cb4206021a0dea8"
+    },
+    {
+      "path": "src/shared/api/desktop-client.ts",
+      "bytes": 7198,
+      "sha256": "4f23c93af9c3e2c3dd5fc861c3d90386bddb344f6747cba00913e77135d0fa9d"
+    },
+    {
+      "path": "src/shared/api/generated/api.ts",
+      "bytes": 25009,
+      "sha256": "78fb878743dfadf05f1156b4e399b6d116c842898b5d1e61cafbc780fa8478b4"
+    }
+  ]
+}

@@ -320,6 +320,8 @@ fn app_acl_does_not_grant_commands_to_other_windows() {
         .build()
         .unwrap();
     for command in [
+        "midi_export_preview",
+        "midi_export",
         "get_app_info",
         "prepare_samples",
         "get_sample_preparation",

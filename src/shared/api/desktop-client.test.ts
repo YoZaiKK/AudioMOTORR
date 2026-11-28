@@ -10,6 +10,16 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: transport.listen }));
 import { desktopClient } from "./desktop-client";
+it("routes MIDI export preview and explicit rounding through scoped commands", async () => {
+  await desktopClient.midiExportPreview();
+  expect(transport.invoke).toHaveBeenLastCalledWith(
+    "midi_export_preview",
+    undefined,
+  );
+  const request = { path: "C:/music/new.mid", allowTempoRounding: true };
+  await desktopClient.midiExport(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("midi_export", { request });
+});
 it("routes MIDI preview and explicit import selection with decimal preview identity", async () => {
   await desktopClient.midiPreview("C:/song.mid");
   expect(transport.invoke).toHaveBeenLastCalledWith("midi_preview", {

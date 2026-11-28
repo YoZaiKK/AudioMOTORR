@@ -23,9 +23,7 @@ export function MidiImportPanel({ session }: { session: DawSession }) {
     preview.issues.length === 0 &&
     parts.length > 0 &&
     parts.length <= 4 &&
-    parts.every(
-      (p) => p.issues.length === 0 && p.noteCount > 0 && p.noteCount <= 64,
-    ) &&
+    parts.every((p) => p.issues.length === 0 && p.noteCount <= 64) &&
     (!lossy || allowLossy);
   async function analyze() {
     const current = ++generation.current;

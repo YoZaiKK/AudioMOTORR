@@ -113,6 +113,8 @@ pub(super) fn parse(bytes: &[u8]) -> MidiResult<MidiPreview> {
         let mut notes: Vec<Vec<RawNote>> = (0..16).map(|_| Vec::new()).collect();
         let mut name = String::new();
         let mut ended = false;
+        let mut empty_channel = None;
+        let mut channel_events = false;
         while t.at < t.bytes.len() {
             event_count += 1;
             if event_count > MAX_MIDI_EVENTS {
@@ -130,6 +132,7 @@ pub(super) fn parse(bytes: &[u8]) -> MidiResult<MidiPreview> {
             };
             match status {
                 0x80..=0xef => {
+                    channel_events = true;
                     running = Some(status);
                     let a = t.byte()?;
                     let b = if status & 0xe0 == 0xc0 { 0 } else { t.byte()? };
@@ -172,6 +175,18 @@ pub(super) fn parse(bytes: &[u8]) -> MidiResult<MidiPreview> {
                     let len = t.vlq()? as usize;
                     let data = t.take(len)?;
                     match kind {
+                        0x20 => {
+                            if data.len() != 1 || data[0] > 15 {
+                                return Err(invalid("Invalid MIDI channel prefix"));
+                            }
+                            // Only a single initial prefix identifies a silent SMF1
+                            // track. Normal track/channel splitting stays unchanged.
+                            if tick == 0 && empty_channel.is_none() {
+                                empty_channel = Some(data[0]);
+                            } else {
+                                channel_events = true;
+                            }
+                        }
                         0x2f => {
                             if !data.is_empty() || t.at != t.bytes.len() {
                                 return Err(invalid("MIDI end-of-track must be empty and last"));
@@ -209,6 +224,7 @@ pub(super) fn parse(bytes: &[u8]) -> MidiResult<MidiPreview> {
                     }
                 }
                 0xf0 | 0xf7 => {
+                    channel_events = true;
                     running = None;
                     let len = t.vlq()? as usize;
                     t.take(len)?;
@@ -220,7 +236,14 @@ pub(super) fn parse(bytes: &[u8]) -> MidiResult<MidiPreview> {
         if !ended || active.iter().flatten().any(Option::is_some) {
             return Err(invalid("MIDI requires end-of-track and matched note-offs"));
         }
-        for (channel, mut raw) in notes.into_iter().enumerate().filter(|(_, n)| !n.is_empty()) {
+        for (channel, mut raw) in notes.into_iter().enumerate().filter(|(channel, n)| {
+            !n.is_empty()
+                || (format == 1
+                    && track > 0
+                    && tick > 0
+                    && !channel_events
+                    && empty_channel == Some(*channel as u8))
+        }) {
             raw.sort_by_key(|n| (n.start, n.pitch, n.end, n.velocity));
             let (duration, rounded_end) = scaled(tick, ppqn);
             let mut part = MidiPart {

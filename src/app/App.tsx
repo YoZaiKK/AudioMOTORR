@@ -2,6 +2,7 @@ import { AutomationPanel } from "../features/audio/AutomationPanel";
 import { NavigationPanel } from "../features/audio/NavigationPanel";
 import { PianoPanel } from "../features/audio/PianoPanel";
 import { MidiImportPanel } from "../features/audio/MidiImportPanel";
+import { MidiExportPanel } from "../features/audio/MidiExportPanel";
 import { AudioPanel } from "../features/audio/AudioPanel";
 import { useDawSession } from "../features/audio/useDawSession";
 import { TransportBar } from "../features/transport/TransportBar";
@@ -68,6 +69,7 @@ export function App() {
       />
       <MidiImportPanel session={session} />
       <PianoPanel key={`piano-${session.documentVersion}`} session={session} />
+      <MidiExportPanel session={session} />
       <AutomationPanel
         key={`automation-${session.documentVersion}`}
         session={session}

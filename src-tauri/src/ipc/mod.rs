@@ -4,6 +4,7 @@ pub mod commands;
 pub mod dto;
 mod launcher_dto;
 mod midi_dto;
+mod midi_export_dto;
 mod navigation_dto;
 mod piano_dto;
 mod project_dto;
@@ -19,6 +20,8 @@ pub fn configure<R: tauri::Runtime>(
     builder
         .manage(state)
         .invoke_handler(tauri::generate_handler![
+            commands::midi_export_preview,
+            commands::midi_export,
             commands::midi_preview,
             commands::midi_import,
             commands::navigation_edit,

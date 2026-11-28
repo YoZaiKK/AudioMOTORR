@@ -1,5 +1,15 @@
 # Roadmap after the silence foundation
 
+**Piano MIDI export:** shared application/CLI/desktop SMF1 exchange, full song
+duration, explicit tempo rounding and silent-row preservation. [Contract](midi-export-contract.md),
+[delivery and verification](../progress/exportacion-midi.md).
+
+**Proposed next milestones:** 19 live MIDI input, 20 transport-aligned MIDI
+recording, then 21 finite WAV audio capture. None has started. The
+[current execution plan](../progress/plan-siguientes-pasos.md) defines their
+phases, bounds and acceptance criteria. Audio timeline editing, effects/routing,
+tempo maps, plugin hosting and time stretching follow later scope decisions.
+
 **MIDI import 18.1–18.4:** [bounded SMF contract](midi-import-contract.md),
 [walkthrough](../howToRunThis/17-importacion-midi.md) and
 [implementation/verification/publication report](../progress/etapas-18.1-18.4.md).

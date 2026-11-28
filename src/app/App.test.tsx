@@ -19,6 +19,8 @@ import type {
 } from "../shared/api/generated/api";
 
 const client = vi.hoisted(() => ({
+  midiExportPreview: vi.fn(),
+  midiExport: vi.fn(),
   navigationEdit: vi.fn(),
   seek: vi.fn(),
   automationEdit: vi.fn(),
@@ -249,6 +251,69 @@ beforeEach(() => {
   });
 });
 afterEach(cleanup);
+
+it("serializes MIDI export, shows backend failures and preserves the document and transport", async () => {
+  const doc = documentFixture();
+  doc.launcher.mode = "pianoRoll";
+  doc.dirty = false;
+  client.document.mockResolvedValue(doc);
+  client.snapshot.mockResolvedValue({
+    ...ready,
+    engine: { ...ready.engine!, transport: "playing" },
+  });
+  const preview = {
+    format: 1,
+    ppqn: 96,
+    tracks: 5,
+    notes: 3,
+    bars: 4,
+    durationTicks: 1536,
+    sourceBpm: 120,
+    encodedBpm: 120,
+    microsecondsPerQuarter: 500000,
+    tempoRounded: false,
+    issues: [],
+  };
+  client.midiExportPreview.mockResolvedValue(preview);
+  let reject!: (e: unknown) => void;
+  client.midiExport.mockImplementationOnce(
+    () =>
+      new Promise((_, r) => {
+        reject = r;
+      }),
+  );
+  render(<App />);
+  await connected();
+  fireEvent.click(screen.getByText("Revisar exportación MIDI"));
+  await screen.findByTestId("midi-export-preview");
+  fireEvent.click(screen.getByText("Guardar MIDI del piano"));
+  expect(
+    (screen.getByText("Guardar MIDI del piano") as HTMLButtonElement).disabled,
+  ).toBe(true);
+  await act(async () =>
+    reject({ code: "invalidArgument", message: "Destination already exists" }),
+  );
+  await waitFor(() =>
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Destination already exists",
+    ),
+  );
+  expect(screen.queryByTestId("midi-export-result")).toBeNull();
+  client.midiExport.mockResolvedValue({
+    path: "piano.mid",
+    bytes: 256,
+    preview,
+  });
+  fireEvent.click(screen.getByText("Guardar MIDI del piano"));
+  await screen.findByTestId("midi-export-result");
+  expect(client.document).toHaveBeenCalledTimes(1);
+  expect(client.play).not.toHaveBeenCalled();
+  expect(client.stop).not.toHaveBeenCalled();
+  expect(client.saveProject).not.toHaveBeenCalled();
+  expect(screen.getByTestId("transport-state").textContent).toContain(
+    "Reproduciendo",
+  );
+});
 
 it("observes a seek applied before its receipt and ignores older out-of-order snapshots", async () => {
   const doc = documentFixture();

@@ -1,5 +1,16 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**Exportación MIDI del piano implementada y verificada localmente:** SMF1,
+CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.
+[Reporte de entrega](exportacion-midi.md), [manifiesto](evidencia-exportacion-midi.json).
+El incremento conserva JSON v6 y el motor de audio.
+
+**Estado actual, 2026-11-28:** check completo, 110 frontend, 16 pruebas MIDI release,
+GUI nativa y paquete extraído correctos. El usuario solicitó documentación,
+imágenes, commit y push: [registro de entrega](entrega-exportacion-midi.md).
+El [plan vigente](plan-siguientes-pasos.md) propone entrada MIDI en vivo (19),
+grabación MIDI (20) y captura de audio (21), sin implementación iniciada.
+
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica
 y persistencia v6 con el instrumento existente. El reporte registra comprobaciones,
@@ -9,7 +20,7 @@ paquete y publicación. Grabación, puertos MIDI y mapas de tempo siguen pendien
 144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
 rangos fuera de rejilla y automatización activa. GUI/exports y ZIP extraído verificados;
 gates release en CI Linux/Windows. Escucha explícita y CI publicada siguen pendientes.
-El siguiente hito aprobado es la importación MIDI 18.1–18.4, registrada arriba.
+En esa entrega se acordó importación MIDI 18.1–18.4, ya implementada y entregada.
 
 **17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
 Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos

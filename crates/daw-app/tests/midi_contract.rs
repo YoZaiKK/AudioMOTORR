@@ -39,6 +39,39 @@ fn midi_format_one_tracks_channels_durations_and_selection_order_are_exact() {
     }
 }
 #[test]
+fn midi_silent_tracks_require_an_unambiguous_initial_channel_prefix() {
+    let conductor = vec![0, 255, 47, 0];
+    let empty = vec![0, 255, 32, 1, 2, 0x83, 0, 255, 47, 0];
+    let p = parse_midi(&smf(1, 96, &[conductor.clone(), empty])).unwrap();
+    assert!(p.issues.is_empty());
+    assert_eq!(
+        (p.parts[0].track, p.parts[0].channel, p.parts[0].note_count),
+        (1, 3, 0)
+    );
+    assert_eq!(
+        build_piano(&p, &options(&p, vec![0], false))
+            .unwrap()
+            .bars(),
+        1
+    );
+    for silent in [
+        vec![0x83, 0, 255, 47, 0],                      // No channel identity.
+        vec![1, 255, 32, 1, 2, 0x82, 0x7f, 255, 47, 0], // Late prefix.
+        vec![0, 255, 32, 1, 2, 0, 255, 32, 1, 3, 0x83, 0, 255, 47, 0], // Multiple prefixes.
+        vec![0, 255, 32, 1, 2, 0, 0xc2, 10, 0x83, 0, 255, 47, 0], // Performance events.
+    ] {
+        assert!(
+            parse_midi(&smf(1, 96, &[conductor.clone(), silent]))
+                .unwrap()
+                .parts
+                .is_empty()
+        );
+    }
+    for invalid in [vec![0, 255, 32, 0], vec![0, 255, 32, 1, 16]] {
+        assert!(parse_midi(&smf(1, 96, &[conductor.clone(), invalid])).is_err());
+    }
+}
+#[test]
 fn midi_running_status_velocity_zero_rounding_and_discard_acknowledgement() {
     let mut t = vec![0, 0xc0, 5, 0, 0x90, 60, 100];
     event(&mut t, 1, &[64, 90]); // running note-on

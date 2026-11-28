@@ -21,6 +21,9 @@ import type {
   PianoEditDto,
   MidiPreviewDto,
   MidiImportDto,
+  MidiExportPreviewDto,
+  MidiExportReportDto,
+  MidiExportRequestDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherStatusDto,
@@ -67,6 +70,9 @@ export const desktopClient = {
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),
   document: () => call<ProjectDocumentDto>("get_project_document"),
+  midiExportPreview: () => call<MidiExportPreviewDto>("midi_export_preview"),
+  midiExport: (request: MidiExportRequestDto) =>
+    call<MidiExportReportDto>("midi_export", { request }),
   midiPreview: (path: string) => call<MidiPreviewDto>("midi_preview", { path }),
   midiImport: (request: MidiImportDto) =>
     call<ProjectDocumentDto>("midi_import", { request }),

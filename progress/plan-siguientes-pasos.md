@@ -1,4 +1,86 @@
-# Plan de ejecución — Navegación 17.5 e historial de entregas
+# Plan de ejecución — Estado actual y siguientes etapas
+
+Actualización: 2026-11-28. Importación MIDI 18.1–18.4 entregada en `560d965`;
+exportación SMF1 del piano implementada y verificada localmente, junto con CLI,
+IPC/panel y reimportación de pistas vacías. El usuario solicitó actualizar la
+documentación con imágenes y consolidar los cambios mediante commit y push.
+
+## Entrega actual — Intercambio de archivos MIDI
+
+- [x] Exportar notas, velocidad, tempo y duración completa en SMF1 a 96 PPQN.
+- [x] Mantener cuatro pistas/canales y silencio final; reimportar filas vacías.
+- [x] Validar solapamientos, aceptar redondeo explícito y evitar sobreescrituras.
+- [x] CLI, DTOs/bindings, permisos IPC y panel con revisión vigente.
+- [x] Check completo, 110 frontend y 16 pruebas MIDI release; GUI nativa y ZIP extraído.
+- [x] Guía, contrato, ejemplo JSON/MIDI, capturas 1000/360 y manifiesto.
+
+[Reporte](exportacion-midi.md), [evidencia local](evidencia-exportacion-midi.json)
+y [registro de entrega](entrega-exportacion-midi.md). Los resultados remotos
+se atribuyen únicamente al SHA comprobado después del push. El paquete portable
+es un artefacto local, independiente de la publicación del código en Git.
+
+## Orden propuesto después del intercambio MIDI
+
+Las etapas 19–21 son propuestas de planificación. Esta solicitud actualiza el
+plan y publica la entrega existente; no inicia esas implementaciones.
+
+| Etapa                     | Alcance                                                                                                     | Resultado esperado                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 19 — Entrada MIDI en vivo | Enumerar/seleccionar puertos de entrada y monitorizar note-on/off con el instrumento de piano existente.    | Tocar desde un controlador, observar recepción y recuperarse de desconexiones sin notas atascadas. |
+| 20 — Grabación MIDI       | Armar una pista y capturar una toma vinculada al transporte; aceptar o descartar antes de reemplazar notas. | Una interpretación editable, guardable en JSON y exportable como MIDI/WAV.                         |
+| 21 — Captura de audio     | Seleccionar una entrada y grabar una toma WAV finita, con formato y duración explícitos.                    | Archivo reproducible y recuperable sin escritura de disco dentro del callback.                     |
+
+### Etapa 19 — Entrada MIDI en vivo
+
+1. **19.1 — Contrato:** puertos, canales, note-on/off y note-on de velocidad cero;
+   política explícita para sustain, controles/programas no soportados y desconexión.
+2. **19.2 — Adaptador y motor:** recibir fuera del callback, transferir eventos con
+   marcas de tiempo mediante una cola acotada y programar el piano sin depender de
+   temporizadores de UI. Definir conversión temporal y recuperación ante saturación.
+3. **19.3 — Aplicación/UI:** seleccionar puerto y pista de destino, activar/cerrar
+   monitorización y mostrar recepción, pérdidas y errores observados.
+4. **19.4 — Aceptación:** fixtures sin hardware, límites/memoria, note-offs y cierre;
+   luego teclado o puerto virtual identificado, desconexión/reapertura, GUI y CI.
+
+**Criterio de salida:** entrada de notas/velocidades funcional sin bloqueos, I/O
+ni asignaciones en render; cierre y fallo liberan las voces. La disponibilidad
+de un controlador físico se registra como condición de la aceptación física.
+
+### Etapa 20 — Grabación MIDI
+
+1. **20.1 — Contrato de toma:** armado, inicio/final, conteo previo, modo de reemplazo,
+   conversión a 96 ticks por negra y límites actuales de cuatro filas × 64 notas.
+2. **20.2 — Captura:** registrar con el reloj de audio/transporte y datos acotados;
+   definir Pausa/Stop, notas sostenidas al final, bucles y saturación sin truncar
+   silenciosamente ni sobrescribir el piano existente.
+3. **20.3 — Edición/persistencia:** revisar y aceptar/descartar atómicamente la toma;
+   cuantización como opción explícita y conservación del contenido previo al fallar.
+4. **20.4 — Aceptación:** referencias de notas/ticks entre particiones y tempos,
+   guardado/reapertura, exportación/reimportación MIDI y WAV, GUI y prueba física.
+
+**Criterio de salida:** una toma queda editable y portable, con las pérdidas o
+limitaciones visibles. Si hace falta ampliar capacidad o formato, se define la
+migración antes de cambiar el documento; la grabación no añade un mapa de tempo.
+
+### Etapa 21 — Captura de audio
+
+1. **21.1 — Contrato:** entrada mono/estéreo, frecuencia de sesión, duración y tamaño
+   máximos, monitorización y significado de latencia/compensación medible.
+2. **21.2 — Servicio:** buffers preasignados entre captura y trabajador de disco,
+   WAV finalizable, contadores de desbordamiento y cierre/cancelación recuperables.
+3. **21.3 — Aplicación/UI:** dispositivo/canales, armado, controles de toma, medidores
+   y resultado guardado; incorporar el WAV al flujo de assets admitidos.
+4. **21.4 — Aceptación:** señal sintética/loopback, integridad del archivo y formato,
+   fallos de disco/dispositivo, reapertura, pruebas release/memoria y GUI/paquete.
+
+**Criterio de salida:** toma WAV completa con errores observables y archivos
+preexistentes protegidos. No se asume resampling, pistas de audio en la línea de
+tiempo ni compensación de latencia sin sus contratos y pruebas propios.
+
+Después: pistas de audio y edición de regiones, efectos/ruteo, mapas de tempo,
+plugins VST/CLAP y time stretching, con alcance y prioridades por definir.
+
+## Historial de planes y entregas
 
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica
@@ -9,14 +91,14 @@ paquete y publicación. Grabación, puertos MIDI y mapas de tempo siguen pendien
 144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
 rangos fuera de rejilla y automatización activa. GUI/exports y ZIP extraído verificados;
 gates release en CI Linux/Windows. Escucha explícita y CI publicada siguen pendientes.
-El siguiente hito aprobado es la importación MIDI 18.1–18.4, registrada arriba.
+En ese incremento se acordó continuar con importación MIDI 18.1–18.4, ya entregada.
 
 **17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
 Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos
 observados y editor. Check completo, 92 frontend, contratos release/memoria y
 aceptación WebView2/native piano correctos. La verificación propia de 17.5 se registra arriba; la escucha histórica se conserva separada.
 
-## Próxima entrega: 16.4 — Verificación y cierre de automatización
+## Plan histórico: 16.4 — Verificación y cierre de automatización
 
 **Estado actualizado:** los cuatro pasos tienen implementación y evidencia local en
 el [reporte 16.4](etapa-16.4-automatizacion.md). Diagnósticos, matriz activa,

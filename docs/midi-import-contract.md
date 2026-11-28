@@ -33,8 +33,11 @@ This iteration does not flatten a tempo map or change note durations to hide it.
 
 Every note-containing track/channel pair becomes a selectable part with stable
 zero-based part ID, track index, display channel 1..16, sanitized name, note
-count, timeline duration, timing adjustments, notes and issues. Note-free tracks
-still contribute tempo/meter and discarded-message information. Display-only
+count, timeline duration, timing adjustments, notes and issues. Silent SMF1 tracks
+after the conductor can also become selectable empty parts when they have exactly
+one initial channel prefix, positive duration and no channel/SysEx events; this
+preserves empty rows from [piano MIDI export](midi-export-contract.md). Other
+note-free tracks still contribute tempo/meter and discarded-message information. Display-only
 track names are decoded with UTF-8 replacement, control characters removed and
 limited to 80 characters.
 

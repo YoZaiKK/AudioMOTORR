@@ -6,6 +6,7 @@ use std::{error::Error, process::ExitCode};
 mod diagnostics;
 mod export;
 mod midi_commands;
+mod midi_export;
 mod project_commands;
 
 const HELP: &str = "Usage: daw-cli smoke [--frames N | --seconds N] [--block-size 1..4096]\n       daw-cli export-wav --output PATH --frames N [--block-size 1..4096] [--sample-rate HZ] [--channels 1|2] [--frequency HZ] [--amplitude 0..1]\n       daw-cli devices\n       daw-cli live-smoke [--seconds 1..60] [--device ID]\nExport defaults: 48000 Hz, stereo, 440 Hz sine, peak amplitude 0.1, block 256, float32 WAV; never overwrites.\nNative commands require --features native-audio. Smoke uses 48000 Hz stereo.\nRelease diagnostics (--features rt-diagnostics):\n       daw-cli engine-bench [--block-size 1..4096] [--iterations N]\n       daw-cli tone-check [--seconds 1..60] [--frequency HZ] [--device ID]";
@@ -44,6 +45,9 @@ fn run(args: Vec<String>) -> std::result::Result<(), Box<dyn Error>> {
             "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{MIDI_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}\n{NAVIGATION_HELP}"
         );
         return Ok(());
+    }
+    if matches!(command.as_str(), "export-midi" | "midi-export-preview") {
+        return midi_export::run(command, &args[1..]).map_err(|e| e as Box<dyn Error>);
     }
     if matches!(command.as_str(), "midi-preview" | "import-midi") {
         return midi_commands::run(command, &args[1..]).map_err(|e| e as Box<dyn Error>);
@@ -251,4 +255,4 @@ const AUTOMATION_HELP: &str = "Automation diagnostics (release only):\n       da
 
 const NAVIGATION_HELP: &str = "Navigation diagnostics (release only):\n       daw-cli navigation-bench [--source piano|arrangement] [--range beat|offset|short] [--channels 1|2] [--bpm 20|95.5|127.25|300] [--block-size 1..4096] [--seconds 1..4]\n       daw-cli navigation-native-check --device ID [--source piano|arrangement] [--input-dir DIR] [--range beat|offset|short] [--channels 1|2] [--sample-rate 8000..192000] [--bpm 20|95.5|127.25|300]\nBench defaults: both sources, ranges 0..96/13..157/97..103 ticks, BPM 95.5/127.25/300, blocks 1/127/256/4096, two seconds, 48000 Hz stereo. Independent sample/event/phase/fade reference and processing-memory/owner cleanup checks. Native defaults: piano, offset range,127.25 BPM; requires rt-diagnostics and exact device. Arrangement additionally requires kick/snare/hat/accent.wav in --input-dir (matching format/rate, >0 through2sec). Both sessions verify loops, seek rejection/application, pause/tempo/Stop and fresh reopen; metrics never imply listening.";
 
-const MIDI_HELP: &str = "MIDI files (device-free):\n       daw-cli midi-preview --input PATH.mid\n       daw-cli import-midi --input PATH.mid --output NEW_PROJECT.json --parts ID[,ID...] [--allow-lossy]\nAnalyze SMF0/1 PPQN; select 1..4 part IDs from preview (track/channel pairs). Import replaces the piano with up to64 notes/row, pitch24..84 and64bars, fixed20..300BPM/4-4. Preview IDs are source part IDs, not track numbers. Timing rounds endpoints to96ticks/quarter; discarded controllers/program/bend/SysEx and rounding require --allow-lossy. Variable tempo/meter, ambiguous/unmatched notes and capacity overflow are rejected. No MIDI hardware or audio device opens; writes exclusive portable v6 project.";
+const MIDI_HELP: &str = "MIDI files (device-free):\n       daw-cli midi-preview --input PATH.mid\n       daw-cli import-midi --input PATH.mid --output NEW_PROJECT.json --parts ID[,ID...] [--allow-lossy]\n       daw-cli midi-export-preview --project PATH.json\n       daw-cli export-midi --project PATH.json --output NEW.mid [--allow-tempo-rounding]\nAnalyze SMF0/1 PPQN; select 1..4 part IDs from preview (track/channel pairs). Import replaces the piano with up to64 notes/row, pitch24..84 and64bars, fixed20..300BPM/4-4. Preview IDs are source part IDs, not track numbers. Timing rounds endpoints to96ticks/quarter; discarded controllers/program/bend/SysEx and rounding require --allow-lossy. Variable tempo/meter, ambiguous/unmatched notes and capacity overflow are rejected. Silent SMF1 tracks with an initial channel prefix can preserve empty rows.\nExport requires Piano roll mode and writes SMF1 at96PPQN: conductor plus four tracks/channels, full song including final silence. Same-pitch overlaps within a row are rejected. Tempo rounding to integer microseconds requires --allow-tempo-rounding. Mixer, automation, instrument, audition loops and note slot identities are not encoded. No MIDI hardware or audio device opens; destinations must be new files.";

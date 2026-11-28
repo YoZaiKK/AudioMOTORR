@@ -3,6 +3,27 @@ use std::sync::Arc;
 use tauri::State;
 
 #[tauri::command]
+pub async fn midi_export_preview(
+    state: State<'_, Arc<DesktopState>>,
+) -> Result<MidiExportPreviewDto, ApiError> {
+    with_app(state, |app| Ok(app.midi_export_preview().into())).await
+}
+#[tauri::command]
+pub async fn midi_export(
+    state: State<'_, Arc<DesktopState>>,
+    request: MidiExportRequestDto,
+) -> Result<MidiExportReportDto, ApiError> {
+    with_app(state, move |app| {
+        app.export_midi(
+            std::path::Path::new(&request.path),
+            request.allow_tempo_rounding,
+        )
+        .map(Into::into)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn midi_preview(
     state: State<'_, Arc<DesktopState>>,
     path: String,

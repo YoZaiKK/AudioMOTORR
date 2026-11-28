@@ -1,4 +1,5 @@
-//! Bounded Standard MIDI File import on the control thread, never in render.
+//! Bounded Standard MIDI File exchange on the control thread, never in render.
+pub mod export;
 mod reader;
 use crate::{Application, AudioError, AudioServiceState, ErrorCode, PianoNote, PianoRoll};
 use daw_domain::{Automation, LoopSettings, PlaybackMode, Tempo};
@@ -90,11 +91,7 @@ pub fn build_piano(preview: &MidiPreview, options: &MidiImportOptions) -> MidiRe
             .iter()
             .find(|p| p.id == *id)
             .ok_or_else(|| invalid("Unknown MIDI part"))?;
-        if !p.issues.is_empty()
-            || p.notes.is_empty()
-            || p.note_count as usize != p.notes.len()
-            || p.notes.len() > 64
-        {
+        if !p.issues.is_empty() || p.note_count as usize != p.notes.len() || p.notes.len() > 64 {
             return Err(invalid(format!(
                 "Track {} channel {}: {}",
                 p.track + 1,

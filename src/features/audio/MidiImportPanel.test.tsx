@@ -53,6 +53,24 @@ async function analyze(s: DawSession) {
   fireEvent.click(screen.getByText("Analizar MIDI"));
   await screen.findByTestId("midi-summary");
 }
+it("allows explicit silent parts to preserve empty exported piano rows", async () => {
+  const p = preview();
+  p.parts = p.parts.slice(0, 4);
+  p.parts[1] = { ...p.parts[1], noteCount: 0, notes: [] };
+  const s = fixture(p);
+  await analyze(s);
+  for (let row = 0; row < 4; row++)
+    fireEvent.click(
+      screen.getByLabelText(`Importar pista ${row + 1} canal ${row + 1}`),
+    );
+  fireEvent.click(screen.getByText("Reemplazar piano con selección MIDI"));
+  await screen.findByTestId("midi-applied");
+  expect(s.importMidi).toHaveBeenCalledWith({
+    previewId: p.id,
+    parts: [0, 1, 2, 3],
+    allowLossy: false,
+  });
+});
 it("previews without import, maps explicit selection order and caps four rows", async () => {
   const s = fixture();
   await analyze(s);

@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-11-28T21:45:08.602Z",
+  "runtime": "Bundled Tauri/WebView2 debug",
+  "executable_sha256": "e53d2b6a89a7c0872c10ef081f138a9f93c8fe4f7d8c13ebf4834ebbb71c8b03",
+  "cli_sha256": "f89b2a596988bddf257db86e7858cedee03681e8370391004b7f944d2c347628",
+  "fixture_sha256": "2c7b14b35f662ae39a7f2ac0998d39aee854566f72d8f808dba8dc68a69d1b63",
+  "scope": "Actual compiled WebView2 export panel at desktop and narrow widths. Inspected visually; no overflow or panel clipping. Full workflow includes CLI byte equality, independent SMF decoding, native active export and GUI reimport. Not acoustic/RT timing evidence.",
+  "captures": [
+    {
+      "path": "docs/screenshots/midi-export-1000.png",
+      "sha256": "2df1e113a9cf710def90a67895fc07c3525c1a4d3905bae480bb599f8b808ce3",
+      "layout": {
+        "top": 5105,
+        "height": 574,
+        "width": 1000,
+        "pageWidth": 985
+      }
+    },
+    {
+      "path": "docs/screenshots/midi-export-360.png",
+      "sha256": "3876666bbfe78e20036738cdf16aea08efc17e7f598e94ccfc2e18120786120d",
+      "layout": {
+        "top": 7297,
+        "height": 834,
+        "width": 360,
+        "pageWidth": 345
+      }
+    }
+  ]
+}
