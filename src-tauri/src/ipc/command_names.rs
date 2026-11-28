@@ -1,4 +1,6 @@
 pub const COMMANDS: &[&str] = &[
+    "midi_preview",
+    "midi_import",
     "navigation_edit",
     "transport_seek",
     "automation_edit",

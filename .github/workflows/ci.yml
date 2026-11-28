@@ -38,6 +38,8 @@ jobs:
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
       - name: Verify release navigation contracts and processing memory
         run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
+      - name: Verify release MIDI import, portable projects and export
+        run: cargo test -p daw-app -p daw-cli --release --locked --test midi_contract
       - name: Verify release navigation diagnostics and native manual protocol
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract navigation
       - name: Verify unchanged lockfiles
@@ -80,6 +82,8 @@ jobs:
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract --test automation_memory_contract automation
       - name: Verify release navigation contracts and processing memory
         run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
+      - name: Verify release MIDI import, portable projects and export
+        run: cargo test -p daw-app -p daw-cli --release --locked --test midi_contract
       - name: Verify release navigation diagnostics and native manual protocol
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract navigation
       - name: Build desktop debug without installer

@@ -91,3 +91,7 @@ from `engine.pianoRoll` snapshots; u64/u128 telemetry uses decimal strings.
 The [implementation report](../progress/etapa-15-piano-roll.md) records local
 checks and the distinction between these four deliveries and later 15.5 native
 diagnostics/listening/hosted-CI closure. Automation remains a later stage.
+
+Stage18 adds [bounded MIDI file import](midi-import-contract.md) into this same
+note model and v6 format, with explicit part selection and no MIDI render/device
+dependency. Existing voice, pitch and storage limits continue to apply.

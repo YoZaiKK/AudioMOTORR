@@ -19,6 +19,8 @@ import type {
   AutomationEditDto,
   LoopSettingsDto,
   PianoEditDto,
+  MidiPreviewDto,
+  MidiImportDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherStatusDto,
@@ -65,6 +67,9 @@ export const desktopClient = {
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),
   document: () => call<ProjectDocumentDto>("get_project_document"),
+  midiPreview: (path: string) => call<MidiPreviewDto>("midi_preview", { path }),
+  midiImport: (request: MidiImportDto) =>
+    call<ProjectDocumentDto>("midi_import", { request }),
   navigationEdit: (request: LoopSettingsDto) =>
     call<ProjectDocumentDto>("navigation_edit", { request }),
   seek: (tick: number) =>

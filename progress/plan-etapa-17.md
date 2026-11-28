@@ -22,7 +22,7 @@ Los tests de dominio/motor/servicio/IPC/UI, la prueba del adaptador nativo y la
 aceptación desktop de 17.4 constituyen su base. El ciclo de exportación ignora
 los bucles de ensayo para generar la canción completa una sola vez.
 
-Después de 17.5 habrá que acordar el siguiente hito de producto, por ejemplo
-importación MIDI. No se considera implementado MIDI externo, grabación,
+Después de 17.5 el usuario autorizó la [importación de archivos MIDI 18.1–18.4](plan-etapa-18.md),
+cuyo reporte registra implementación y publicación. No se considera implementado MIDI en vivo, grabación,
 time-stretching ni hosting de plugins. Los pendientes anteriores de escucha/CI
 se mantienen separados y no se cierran por una aprobación general del trabajo.

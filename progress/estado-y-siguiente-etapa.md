@@ -1,10 +1,15 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
+SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica
+y persistencia v6 con el instrumento existente. El reporte registra comprobaciones,
+paquete y publicación. Grabación, puertos MIDI y mapas de tempo siguen pendientes.
+
 **17.5.a–d implementadas y verificadas localmente:** [diagnósticos y entrega de navegación](etapa-17.5-navegacion.md).
 144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
 rangos fuera de rejilla y automatización activa. GUI/exports y ZIP extraído verificados;
 gates release en CI Linux/Windows. Escucha explícita y CI publicada siguen pendientes.
-El siguiente hito de producto requiere acordar alcance; véase el [plan](plan-etapa-17.md).
+El siguiente hito aprobado es la importación MIDI 18.1–18.4, registrada arriba.
 
 **17.1–17.4 implementadas y verificadas localmente:** [posición y bucles](etapas-17.1-17.4.md).
 Piano/arreglo, automatización alineada, proyecto v6/migración v1–v5, comandos

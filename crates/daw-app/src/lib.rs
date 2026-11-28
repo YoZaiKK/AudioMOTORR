@@ -2,6 +2,7 @@
 
 mod arrangement;
 mod automation;
+pub mod midi;
 mod navigation;
 mod piano;
 pub use daw_domain::{LoopSettings, NavigationError};
@@ -49,6 +50,8 @@ pub struct ProjectSummary {
 }
 
 pub struct Application {
+    midi_preview: Option<midi::MidiPreview>,
+    next_midi_preview: u64,
     project: Project,
     audio: daw_audio::AudioService,
     samples: sampler_session::SamplePreparation,
@@ -61,6 +64,8 @@ pub struct Application {
 impl Application {
     pub fn new() -> Result<Self> {
         Ok(Self {
+            midi_preview: None,
+            next_midi_preview: 0,
             project: Project::default(),
             audio: daw_audio::AudioService::new()?,
             samples: sampler_session::SamplePreparation::default(),

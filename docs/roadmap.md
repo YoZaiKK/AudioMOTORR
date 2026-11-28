@@ -1,10 +1,16 @@
 # Roadmap after the silence foundation
 
+**MIDI import 18.1–18.4:** [bounded SMF contract](midi-import-contract.md),
+[walkthrough](../howToRunThis/17-importacion-midi.md) and
+[implementation/verification/publication report](../progress/etapas-18.1-18.4.md).
+Track/channel selection, note previews and atomic conversion into the existing
+v6 piano song. MIDI hardware, recording and variable tempo/meter remain future work.
+
 **Navigation 17.5.a–d locally verified:** [dedicated diagnostics](navigation-diagnostics.md),
 [physical matrix and portable acceptance](../progress/etapa-17.5-navegacion.md).
 144 offline cases and 36 physical sessions (18 cases plus 18 reopenings) passed;
 actual GUI/exports and extracted package verified. Explicit hearing and hosted CI
-remain pending. The next product milestone needs an agreed scope.
+remain pending. MIDI file import follows in stage18 above.
 
 **Navigation 17.1–17.4 locally verified:** [contract](navigation-contract.md),
 [walkthrough](../howToRunThis/16-navegacion-y-bucles.md) and [report](../progress/etapas-17.1-17.4.md).

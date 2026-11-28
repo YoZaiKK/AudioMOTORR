@@ -1,0 +1,3649 @@
+{
+  "recorded_utc": "2026-11-28T02:57:55.644Z",
+  "scope": "18.1 MIDI contract/models,18.2 bounded SMF0/1 parser/conversion,18.3 atomic cached app/CLI/typed IPC/v6 integration,18.4 preview/selection UI, local actual GUI/native song/export/extracted delivery. User authorized commit and push; hosted exact-SHA verification follows capture.",
+  "git": {
+    "base_revision": "bc2fc169c59977fa4cb95948afd9520858a74793",
+    "branch": "main",
+    "initial_tree": "clean bc2fc169c59977fa4cb95948afd9520858a74793",
+    "delivery_revision": "the commit containing this report/manifest",
+    "push_requested": true,
+    "publication_status_at_capture": "pre-commit; push/hosted CI not claimed ahead of execution"
+  },
+  "source_snapshot": {
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "600ffa9eba16df919e865ab78c7f5ff43360c98270719716760717c9b74c7f9e",
+        "bytes": 4850
+      },
+      {
+        "path": ".prettierignore",
+        "sha256": "3ac9d97959754bf4b450f231e7f94395d8340e674c36481768405f10023e171a",
+        "bytes": 179
+      },
+      {
+        "path": "Cargo.lock",
+        "sha256": "5fc08c9c488170e2fc28791ddf759113abbbf50e64cf494b407ff026d1951cad",
+        "bytes": 110300
+      },
+      {
+        "path": "Cargo.toml",
+        "sha256": "e9a6cf01bca5fb39a4db573b8a90372aafb225a7fa724492a01d0a86f52157b5",
+        "bytes": 946
+      },
+      {
+        "path": "crates/daw-app/Cargo.toml",
+        "sha256": "0399c89d832c2bf7729d72cfd63893f6818b31e0d827c54078d5abc33cbe3ef1",
+        "bytes": 476
+      },
+      {
+        "path": "crates/daw-app/src/arrangement.rs",
+        "sha256": "493065fe626af6664e36de7276f3f3e36f529913629d567c664a3adedf760f8f",
+        "bytes": 6944
+      },
+      {
+        "path": "crates/daw-app/src/arrangement_preparation_tests.rs",
+        "sha256": "3da77cb29c24c7b63ee79ce6ff4a11dc308a0ffb6eebf20cd4553b7e641c3015",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-app/src/automation.rs",
+        "sha256": "ddb22036f171a2d4b3e1e659c3c70784840a2154969c76c7d55da50f2b9b2828",
+        "bytes": 926
+      },
+      {
+        "path": "crates/daw-app/src/launcher.rs",
+        "sha256": "b1784b64fb8edc8cc11c102cf7f899aeb7094ac16bf145be25343613c2f7c8d8",
+        "bytes": 13079
+      },
+      {
+        "path": "crates/daw-app/src/launcher_preparation_tests.rs",
+        "sha256": "a82e3ab13f614230436acbd58b66988dc1f72beff212df5bb3fffc85845496ba",
+        "bytes": 3054
+      },
+      {
+        "path": "crates/daw-app/src/launcher_tests.rs",
+        "sha256": "4a709362caf71fefc06b8b7479e90239df118d8c8e17bf363625cc8d14b5e9b4",
+        "bytes": 6416
+      },
+      {
+        "path": "crates/daw-app/src/lib.rs",
+        "sha256": "efe4197367a7541b1478294b0609aad5cadd1db87b74aa491e89c7cfd1c5d956",
+        "bytes": 6367
+      },
+      {
+        "path": "crates/daw-app/src/midi.rs",
+        "sha256": "9a724a5f65594a2544c0e5f339d12b85aeaa578eb0b07df999515b5ede70ac74",
+        "bytes": 6336
+      },
+      {
+        "path": "crates/daw-app/src/midi/reader.rs",
+        "sha256": "d8b8ea89c50b6bfccd206bb91fb578da39372aa5fbb13c8689c29bf8c9dcb934",
+        "bytes": 11063
+      },
+      {
+        "path": "crates/daw-app/src/mixer.rs",
+        "sha256": "b399870ca5d44ad1bb345f8b490948eb15644086e9acab9b286182d71c18a4ee",
+        "bytes": 4506
+      },
+      {
+        "path": "crates/daw-app/src/navigation.rs",
+        "sha256": "f797f5c9916580223dd346407d626dfe43ae064191b469d287771c0f4171fcf9",
+        "bytes": 1285
+      },
+      {
+        "path": "crates/daw-app/src/offline.rs",
+        "sha256": "b2e8b8463f739dd82ce607b93501948383e36b99555e6b0103bd7b2adf818f44",
+        "bytes": 3762
+      },
+      {
+        "path": "crates/daw-app/src/piano.rs",
+        "sha256": "b84cfec361d89b096197968e78609148446967b735902b33f01cefc0448b3663",
+        "bytes": 1856
+      },
+      {
+        "path": "crates/daw-app/src/project_arrangement_document.rs",
+        "sha256": "0eb1b63507507930e10bd591caf652ac20dc3e948b47221bc446cbdd581ff2a0",
+        "bytes": 1795
+      },
+      {
+        "path": "crates/daw-app/src/project_automation_document.rs",
+        "sha256": "843f4cc7ae1449f3cb467ccf5aa2ab5901493f43507a7a859372a1c7f348e729",
+        "bytes": 2186
+      },
+      {
+        "path": "crates/daw-app/src/project_file.rs",
+        "sha256": "8ef89ff131292c32e9bc430d5750c81ad00311ea81c7dcbc2030f1feef678830",
+        "bytes": 26666
+      },
+      {
+        "path": "crates/daw-app/src/project_launcher_document.rs",
+        "sha256": "bac9aba8c48e80a087b79cd3e2a6793e0340943d187569290133f5992388d65a",
+        "bytes": 5008
+      },
+      {
+        "path": "crates/daw-app/src/project_piano_document.rs",
+        "sha256": "c7e5db20790ba431923d19538eefda911957c73b000ade2b53d4172f88e5dccc",
+        "bytes": 1781
+      },
+      {
+        "path": "crates/daw-app/src/project_render.rs",
+        "sha256": "4e218dd4d5bd772f0c02c6084225d525aae879362fd694319cbf1606ead6e958",
+        "bytes": 15519
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading.rs",
+        "sha256": "375439fa9e2813f3ee41a9e69e306b4864e5955e8f14ec6606221ab1c2f14c76",
+        "bytes": 18167
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank.rs",
+        "sha256": "e391e0c14dafe12149e25630b7c04df7fff45c9f40ab3c337b67ceb7ad7db941",
+        "bytes": 13628
+      },
+      {
+        "path": "crates/daw-app/src/sample_loading/bank/failure_tests.rs",
+        "sha256": "9a9a4dd6620c8ab53a427b14c2df4b94e7c9f9c05f6ab25f0ce5d211fdd9bdc8",
+        "bytes": 19770
+      },
+      {
+        "path": "crates/daw-app/src/sampler_session.rs",
+        "sha256": "e1b12dcf1bb362e697d66574d9b36746c8efa5001bfa371b5d9e87c3a9863c53",
+        "bytes": 18967
+      },
+      {
+        "path": "crates/daw-app/src/sequencer.rs",
+        "sha256": "d12eca9fe4afb503ac87d5ce9664a335ebe6c02b7af9da7734342135d5425924",
+        "bytes": 6793
+      },
+      {
+        "path": "crates/daw-app/src/sequencer_preparation_tests.rs",
+        "sha256": "9cecd6e135454e52d896688c00b9a6ab86d5f65aedc95da8b0c40972017f0f3d",
+        "bytes": 3367
+      },
+      {
+        "path": "crates/daw-app/tests/application_contract.rs",
+        "sha256": "3c7d52d72dfc376cb18da7325e0ef82e550751b292f4ee083c152d4e63d6ceae",
+        "bytes": 2679
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_application_contract.rs",
+        "sha256": "bf4f7fb632cacb59070953f5d5f6fa7b1a7d4b16222ec7d66e8c3a017d2c85a4",
+        "bytes": 7555
+      },
+      {
+        "path": "crates/daw-app/tests/arrangement_project_contract.rs",
+        "sha256": "0381489af5e9bd60c83a2d59af5cca7055002b1b41f32e1bcc3354eba20574f3",
+        "bytes": 9274
+      },
+      {
+        "path": "crates/daw-app/tests/automation_project_contract.rs",
+        "sha256": "67e98442fce438c870bce070be7dc3843d288bb04fc5a3af901cf8a00f299d45",
+        "bytes": 6004
+      },
+      {
+        "path": "crates/daw-app/tests/bank_preparation_contract.rs",
+        "sha256": "a0614bf81887ac3b5800ab9ab64d1e16165deed90b57081256a39f8e083fbd0e",
+        "bytes": 9217
+      },
+      {
+        "path": "crates/daw-app/tests/launcher_application_contract.rs",
+        "sha256": "cbf5bcf8bc5f3d8a19e049b4e24716c50ad30c9da75926723a60f0a93f6800db",
+        "bytes": 19778
+      },
+      {
+        "path": "crates/daw-app/tests/loaded_sampler_contract.rs",
+        "sha256": "26c1a96ba3dad02bcc74bd1dbbc977bd093856a0fb8351438e67ccaadb5ce130",
+        "bytes": 18117
+      },
+      {
+        "path": "crates/daw-app/tests/midi_contract.rs",
+        "sha256": "ded81dcd78bf9b7c0b6076f10e6b6821762200507a21fe9efde7480e5a771479",
+        "bytes": 7019
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_acceptance_contract.rs",
+        "sha256": "8f98abf4dc230fec80a1d537eb1d45cd18115119d92bd6f4a2cd2645719c5d81",
+        "bytes": 13168
+      },
+      {
+        "path": "crates/daw-app/tests/mixer_application_contract.rs",
+        "sha256": "0b787dec605e64c84a77f81af6bc5c98c2f707b1a331dedf489b9222198e86cc",
+        "bytes": 15479
+      },
+      {
+        "path": "crates/daw-app/tests/navigation_project_contract.rs",
+        "sha256": "005492d554c7de302bcad15256b872bdb98e0e571722b43ec4f77f537e95ebf0",
+        "bytes": 8686
+      },
+      {
+        "path": "crates/daw-app/tests/offline_contract.rs",
+        "sha256": "f909c10520fa999034e942cdd1a956d7c4e83a2f48a6ed2ddf0b8fb6dc57b12d",
+        "bytes": 4303
+      },
+      {
+        "path": "crates/daw-app/tests/piano_project_contract.rs",
+        "sha256": "8402395c2c753992856e835968396d0fdd28abea7a987d28f4aa31a76092520d",
+        "bytes": 8079
+      },
+      {
+        "path": "crates/daw-app/tests/project_persistence_contract.rs",
+        "sha256": "b12658ce39c3a0d9fcc72f2d8cf0d12c77da81e3e4cf913eb8a3aaaaef5bfac8",
+        "bytes": 15092
+      },
+      {
+        "path": "crates/daw-app/tests/project_v2_contract.rs",
+        "sha256": "f90a18c9ed611f3bf6466e2c96d292a5d183d277f566df975397081d1d92b002",
+        "bytes": 10214
+      },
+      {
+        "path": "crates/daw-app/tests/sample_loading_contract.rs",
+        "sha256": "daea66f330a8cae5cfbc6defa3462dae4007f2627375abcd2657fdb3939e92a7",
+        "bytes": 16160
+      },
+      {
+        "path": "crates/daw-app/tests/sampler_application_contract.rs",
+        "sha256": "28008a5e167051980a4da407a44f99f82b671d17985664e5874548a87c8b0738",
+        "bytes": 7335
+      },
+      {
+        "path": "crates/daw-app/tests/scene_export_contract.rs",
+        "sha256": "0fc19abf4c50fb3860bc6f5619dc77a0ef3241361b6a43f3f20cd93608396b4b",
+        "bytes": 12447
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_acceptance_contract.rs",
+        "sha256": "1e613e69bac071991f61c5af9f81a6c6039ebf0c9b3f4b7ddf3f29be7b5b56f3",
+        "bytes": 14278
+      },
+      {
+        "path": "crates/daw-app/tests/sequencer_application_contract.rs",
+        "sha256": "ecb1554382a212b6436c63cf9e1a7319d85d2474b7080bc4b02e1af558288cc1",
+        "bytes": 21416
+      },
+      {
+        "path": "crates/daw-app/tests/support/launcher_projects.rs",
+        "sha256": "86579683fc55a46c8ac93f1449376d008d42ccad149df673ffae1d71edd5cc81",
+        "bytes": 2702
+      },
+      {
+        "path": "crates/daw-app/tests/support/midi_files.rs",
+        "sha256": "3f25b8653d4596c7fb7a64dd729046403c38b4b6791a523c5bc5c6cb185e8fc3",
+        "bytes": 1458
+      },
+      {
+        "path": "crates/daw-app/tests/support/sample_files.rs",
+        "sha256": "d9d80251e3cf326fd397077c4d421740dd2271d2c1685e3fd76c51819ec18e4d",
+        "bytes": 981
+      },
+      {
+        "path": "crates/daw-app/tests/support/wav_fixtures.rs",
+        "sha256": "2dff6a038bdbe48978ea985e190e4845aa4c33cf4f97294c365c969528bd13dc",
+        "bytes": 1544
+      },
+      {
+        "path": "crates/daw-audio/Cargo.toml",
+        "sha256": "f043888200744edb2b52195a434b1df9bd4dd2d53420dd6ecbca7d6f5fdbb391",
+        "bytes": 475
+      },
+      {
+        "path": "crates/daw-audio/src/arrangement_test_support.rs",
+        "sha256": "34125f1abcb04aa9bd827f1ba3b1d65fa2eecff0c5d97385d3f4f72a120392a4",
+        "bytes": 2012
+      },
+      {
+        "path": "crates/daw-audio/src/launcher_test_support.rs",
+        "sha256": "50efa68a7bc9faebb10742c643ef6ae7a26abe0e7640e0050b99ec34d96900db",
+        "bytes": 1669
+      },
+      {
+        "path": "crates/daw-audio/src/lib.rs",
+        "sha256": "d50b64e760d323ebbd176790037d05c0e01ed6f743f4276dbfe59a615d23981a",
+        "bytes": 10076
+      },
+      {
+        "path": "crates/daw-audio/src/metrics.rs",
+        "sha256": "e417d7c79ca1ad71da8e308bb14d5ef638e430962e28d284d5bff76873594421",
+        "bytes": 4943
+      },
+      {
+        "path": "crates/daw-audio/src/native.rs",
+        "sha256": "28e545338ab9aa29cf9376c83901f9dc485a8bc1e2f870a275fa20eb2ce04111",
+        "bytes": 20999
+      },
+      {
+        "path": "crates/daw-audio/src/native_arrangement_tests.rs",
+        "sha256": "f72de489c0e0c65b38c5a07681d11c44480aa9ac20a12d8e0b46d3c3481c0ce3",
+        "bytes": 8246
+      },
+      {
+        "path": "crates/daw-audio/src/native_automation_tests.rs",
+        "sha256": "926e079d31519d354e1cd2a1ab3166ede87386d82fdbf6be133eea69abbdf44c",
+        "bytes": 4128
+      },
+      {
+        "path": "crates/daw-audio/src/native_launcher_tests.rs",
+        "sha256": "fbdd0505d4d3e3c39437e939f6bc47a97214971548e879240d52890b5521a929",
+        "bytes": 10935
+      },
+      {
+        "path": "crates/daw-audio/src/native_mixer_tests.rs",
+        "sha256": "1b1850481631e3b3906d353bd127b85267c861ed7274599d3866530802c3a02d",
+        "bytes": 6727
+      },
+      {
+        "path": "crates/daw-audio/src/native_sequencer_tests.rs",
+        "sha256": "42a2c68e4862833f7bea9ce908b9f619224c0522b7584495b00586af17534baf",
+        "bytes": 8996
+      },
+      {
+        "path": "crates/daw-audio/src/realtime.rs",
+        "sha256": "6eaadb1cc6a36e62963667d3dc5740dd0cfc914117340fe0471257a729db5c0c",
+        "bytes": 21772
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_arrangement_tests.rs",
+        "sha256": "1bb7942a2b041f083fac6e815d1f1dd55c3a8cecbcd8f39f03a1dcd56e52d11b",
+        "bytes": 4622
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_launcher_tests.rs",
+        "sha256": "51bf3b7dcfc5dd95695b5d44684dc230b4bf567a09ebc7c24fa4edc64f5a2a86",
+        "bytes": 6614
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_mixer_tests.rs",
+        "sha256": "e1707bfa6497668e2d3be124c2c777625221df328dc997b58d17a72e8cfaa89e",
+        "bytes": 5385
+      },
+      {
+        "path": "crates/daw-audio/src/realtime_sequencer_tests.rs",
+        "sha256": "0cf53c609f959d6e77871bb0f0bee2cc84acdbc432390d758a19aae4b87c986a",
+        "bytes": 4981
+      },
+      {
+        "path": "crates/daw-audio/src/service.rs",
+        "sha256": "60de25e7a610df684f525f218f5356fbb875dcdcb5bd2a25fa9908347ed0e20a",
+        "bytes": 47821
+      },
+      {
+        "path": "crates/daw-audio/src/service_arrangement_tests.rs",
+        "sha256": "b529fb8e35d749fae31dfcafcdcbdc8e8ad72de32226e99b8401eca2edd00030",
+        "bytes": 3578
+      },
+      {
+        "path": "crates/daw-audio/src/service_launcher_tests.rs",
+        "sha256": "d710668f8ad198f729cf35df602763640ef00fb6ba6d77c5e21ca97a3b445a34",
+        "bytes": 4977
+      },
+      {
+        "path": "crates/daw-audio/src/service_mixer_tests.rs",
+        "sha256": "d52fbafb9267bf35110b97452dc29aeb8074e4070c9be9f00887ba92128db8ea",
+        "bytes": 4337
+      },
+      {
+        "path": "crates/daw-audio/src/service_sequencer_tests.rs",
+        "sha256": "a226dac4cae0a8929f1921af64f08ca190be9afe1e4c29a4771d3add9478ed1f",
+        "bytes": 4121
+      },
+      {
+        "path": "crates/daw-audio/tests/arrangement_service_contract.rs",
+        "sha256": "82898ccccd9d9a3e29786393b947fdc51602aaa041d7cee9da0b9f96a9a6be0e",
+        "bytes": 6252
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_memory_contract.rs",
+        "sha256": "6057954e15c8a8c91e1b8c92bc23609b4d71d879b199026968a159f33489e738",
+        "bytes": 4728
+      },
+      {
+        "path": "crates/daw-audio/tests/launcher_service_contract.rs",
+        "sha256": "15b3136f60e7f54262c92e2396672d6308ee34bf2756f3247412cd623895a61a",
+        "bytes": 12553
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_memory_contract.rs",
+        "sha256": "43636bd029e9bc145460bd80e2a2da0a359873a5e0540ac139bb677059d1eeb1",
+        "bytes": 3458
+      },
+      {
+        "path": "crates/daw-audio/tests/mixer_service_contract.rs",
+        "sha256": "471edbf3f23caf7727ad8e2b264bf809f3a3df8a8b27ae1da2ca623ca9ce2de8",
+        "bytes": 11144
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_memory_contract.rs",
+        "sha256": "bee7b3d06773bcd49ba2544ddf86a333178fce7437c98d5db6ba7b0df3021709",
+        "bytes": 6179
+      },
+      {
+        "path": "crates/daw-audio/tests/sampler_service_contract.rs",
+        "sha256": "b79e73085700406f32e7660b9c6f3213b2886bc98ef099593f49ebf257ae37fd",
+        "bytes": 7027
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_memory_contract.rs",
+        "sha256": "421739a46f7ab8ecd20cbba274513e1d8040a34c711c9db06b16fdc184de5e1e",
+        "bytes": 4176
+      },
+      {
+        "path": "crates/daw-audio/tests/sequencer_service_contract.rs",
+        "sha256": "b1cba41210058731c0e0a3dcaaa2834f7d2a9d36f2d83ae1cc260d3f22d2d12a",
+        "bytes": 12012
+      },
+      {
+        "path": "crates/daw-audio/tests/service_contract.rs",
+        "sha256": "3409db181e2409dd055087096e6f495ac08aae61eff86a47ff73ea45bc4ac257",
+        "bytes": 9213
+      },
+      {
+        "path": "crates/daw-audio/tests/sine_service_contract.rs",
+        "sha256": "175e3a34a205cfbdd2d097cf28b9d8fcb156a27341131f0bcfeae21dd1a1eadc",
+        "bytes": 2680
+      },
+      {
+        "path": "crates/daw-cli/Cargo.toml",
+        "sha256": "3418bac2122ac267e0dfc3fb80f7ee3827bd4522d95a5a39f08788df5bc63fed",
+        "bytes": 614
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics.rs",
+        "sha256": "928fb2bc919202ccb1aa4821791d9ad2d04e073134428fe42954e3bdd376606a",
+        "bytes": 9511
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_bench.rs",
+        "sha256": "7d8d1c8aa3c9c37e1b7bcbe82d622b9a838b961e7761ba6421509548af436466",
+        "bytes": 11732
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/arrangement_native.rs",
+        "sha256": "f52ee7be9421b588039463bbc552b76e2ac765b1efe937f0baac7a67ef8ec42f",
+        "bytes": 12699
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/automation_bench.rs",
+        "sha256": "58e24df7300d37dae5849bb095c15fe02304b9c3b9bdc1144aa51016da712a4b",
+        "bytes": 9812
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/automation_native.rs",
+        "sha256": "8791db102e325e501cf73dc91ba55c0002fb009a55faaf24e69dbda510938744",
+        "bytes": 9011
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_bench.rs",
+        "sha256": "acc693f0ed995f6b67ffbd165ca9576727d0a0f1cad0ca61d59749b62af06c48",
+        "bytes": 19620
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/launcher_native.rs",
+        "sha256": "a6db57d7a61b6325de74dec213a17ea6161252cf4529c6d85c6afafbe3899236",
+        "bytes": 21755
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_bench.rs",
+        "sha256": "719811104850cd5df5a66969ec796a68dffdd88a5f60366ec2612fa9076815f1",
+        "bytes": 10565
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/mixer_native.rs",
+        "sha256": "5f8d3a8a83f748619763661cf535b96da93de91c9e7e64cc0f8e8c1e7b681f86",
+        "bytes": 19735
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/navigation_bench.rs",
+        "sha256": "ba3ce3b90b86ff283180f7f4e3e0b7179fd1a41b1c54eb3da342dc0a05be0083",
+        "bytes": 12884
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/navigation_fixture.rs",
+        "sha256": "06647550ab5dfa0ad8bee5633bcd800abb15ee7e6219ecd4a0ffeceebfb934ce",
+        "bytes": 7785
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/navigation_native.rs",
+        "sha256": "73bee5d32dc15a3a954643526f9f66997486215de886e8d929a9d9917848e8f9",
+        "bytes": 14797
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/piano_bench.rs",
+        "sha256": "7838aa4fe531806020030699d1a2d65ebf3fdeeb331cf6dc16ba38fd977bf5dd",
+        "bytes": 12294
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/piano_native.rs",
+        "sha256": "71be4f0717256fa4457496b8a1522e032500dd39a683141290c4462e66812de5",
+        "bytes": 9654
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler.rs",
+        "sha256": "a122bb1a1b44f7199dc89955f9cb742bc6f851ca7d30da321da9eb966a9ba2ae",
+        "bytes": 11066
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sampler_native.rs",
+        "sha256": "e1716fa5ccf40fab6e1a50cd752499719b06925fb5d0e2cc5dcc594b0c7d1ce4",
+        "bytes": 19210
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_bench.rs",
+        "sha256": "ca84a847395883f3378d0ac1b058e59908851084e9c4fef513e2aad196f5462a",
+        "bytes": 15317
+      },
+      {
+        "path": "crates/daw-cli/src/diagnostics/sequencer_native.rs",
+        "sha256": "e8fcfa05d65f98e4b4de98f5e6e1d3916686d519cd059725218949abd32a4de2",
+        "bytes": 22082
+      },
+      {
+        "path": "crates/daw-cli/src/export.rs",
+        "sha256": "0f6a6f2a460a21ac45d62b07d04bb39946fbeb4c3464a4e4d679d3ab58c79e19",
+        "bytes": 6808
+      },
+      {
+        "path": "crates/daw-cli/src/main.rs",
+        "sha256": "9326a337fccb0cb87684401c7d692ece9e8c652c88b74e6c657c1c256253794c",
+        "bytes": 18160
+      },
+      {
+        "path": "crates/daw-cli/src/midi_commands.rs",
+        "sha256": "3cc7015fbe517989a6db9150dc34787a5efbb40d4623759074f6392dfa89e89c",
+        "bytes": 2420
+      },
+      {
+        "path": "crates/daw-cli/src/project_commands.rs",
+        "sha256": "a23760da44ee342f6c3365993d4c3b99a1458c9d7874ac1351081822272790ae",
+        "bytes": 3896
+      },
+      {
+        "path": "crates/daw-cli/tests/arrangement_memory_contract.rs",
+        "sha256": "fffec6c8236e59320dcea6f82276151753f49ccabe13bb59d1aa2349ee0b6e3c",
+        "bytes": 4518
+      },
+      {
+        "path": "crates/daw-cli/tests/automation_memory_contract.rs",
+        "sha256": "4928c5d5b6d5b09cf483dc27411dd0d2b291ef57f63aba5d043ed2ae9e2dde68",
+        "bytes": 2229
+      },
+      {
+        "path": "crates/daw-cli/tests/diagnostics_contract.rs",
+        "sha256": "c765852eb462c2000914c7580317496aa940bd47d371b43c76335716c1116ee2",
+        "bytes": 17402
+      },
+      {
+        "path": "crates/daw-cli/tests/export_contract.rs",
+        "sha256": "b918dcd509fe6854a3645bc8d19bb004cf4675298179a12871d92e805b1a70d4",
+        "bytes": 9034
+      },
+      {
+        "path": "crates/daw-cli/tests/midi_contract.rs",
+        "sha256": "3aa48d4bd0687e23897a7c09d0958b0dfec9e2e54fe00dcabb01ee0c2a051486",
+        "bytes": 2866
+      },
+      {
+        "path": "crates/daw-cli/tests/navigation_memory_contract.rs",
+        "sha256": "7ab1d9e56b940a90e70d1537ca8cc775bc1632214111338d6e5834c597b3efe4",
+        "bytes": 2434
+      },
+      {
+        "path": "crates/daw-cli/tests/piano_memory_contract.rs",
+        "sha256": "4be2d73cbf0b84ce04479829f47ab63cc1bd037987fcf8d92219388863e11544",
+        "bytes": 1824
+      },
+      {
+        "path": "crates/daw-cli/tests/project_contract.rs",
+        "sha256": "6714fbe5c467e289ccd9a690c66c03e0682212c8e7c4bf9284dba49ceed2b499",
+        "bytes": 4587
+      },
+      {
+        "path": "crates/daw-cli/tests/sample_loading_memory_contract.rs",
+        "sha256": "7ee8262016ceb40d917d5213eafa7e209a195368c22aff4e3ebcff23b85411aa",
+        "bytes": 15710
+      },
+      {
+        "path": "crates/daw-cli/tests/scene_project_contract.rs",
+        "sha256": "569b875d189e688aa91b7f923ed50b3d5bac21d76f0e50b8d36ec778710ae6d0",
+        "bytes": 6133
+      },
+      {
+        "path": "crates/daw-cli/tests/smoke.rs",
+        "sha256": "0ae14c1f6b3698ba65518ca1d6cfeba60c037566ab7b3e47cdb5e828557337ae",
+        "bytes": 1425
+      },
+      {
+        "path": "crates/daw-domain/Cargo.toml",
+        "sha256": "ee430a859653e5d533c5537415dbe1dec141f129b194d7e48181c12f8a7aedfe",
+        "bytes": 161
+      },
+      {
+        "path": "crates/daw-domain/src/arrangement.rs",
+        "sha256": "bb4d481b46d8f4bc31491b96925e6b87b1100ddfb8dc4e2da4de55223fcb743c",
+        "bytes": 7848
+      },
+      {
+        "path": "crates/daw-domain/src/automation.rs",
+        "sha256": "3b68edebc658d0b9f2088450109af6f4ce67a039f1245d40c52f025888638afc",
+        "bytes": 3038
+      },
+      {
+        "path": "crates/daw-domain/src/clips.rs",
+        "sha256": "38f945daa675293d018ac743680b5ead2ac71cf42174af4f57009a9e5030d644",
+        "bytes": 7605
+      },
+      {
+        "path": "crates/daw-domain/src/lib.rs",
+        "sha256": "d105b9fb9eb2ec1572cc974a2ed57966ecf5437797908ff1fdbd28c36ec0eaa7",
+        "bytes": 10242
+      },
+      {
+        "path": "crates/daw-domain/src/mixer.rs",
+        "sha256": "8af6bc0d9fa94bd2ab99aed85672d268e7efc918b6459789f5e7cdc45f5f6572",
+        "bytes": 3194
+      },
+      {
+        "path": "crates/daw-domain/src/navigation.rs",
+        "sha256": "61814b752896a2d76f4bed48910e0e720e030c1e59ae92463cc7d2a06e6a03ff",
+        "bytes": 1771
+      },
+      {
+        "path": "crates/daw-domain/src/pattern.rs",
+        "sha256": "30a155566c84f1cce93ce57727a209056351e98769274a5160432d7289b9e85d",
+        "bytes": 3689
+      },
+      {
+        "path": "crates/daw-domain/src/piano.rs",
+        "sha256": "b6fc7cb601bcbb3926f5766212c201875fc94453ba390d1d6c5342b45846885f",
+        "bytes": 3320
+      },
+      {
+        "path": "crates/daw-domain/tests/arrangement_contract.rs",
+        "sha256": "8258f7057e8f6d75a00debbf2c9fb2b5f55ff663ac591299aef66c6261e5c0be",
+        "bytes": 11486
+      },
+      {
+        "path": "crates/daw-domain/tests/automation_contract.rs",
+        "sha256": "46158e792f268d0115c0cf36e4516ece3e469388fe06ebeb877f1e28c5601df6",
+        "bytes": 1528
+      },
+      {
+        "path": "crates/daw-domain/tests/clips_contract.rs",
+        "sha256": "bc7114e7cc9749d8c6bd6541b7dbdb8799b0af3efa674a9e0f5d48d06abe9454",
+        "bytes": 8859
+      },
+      {
+        "path": "crates/daw-domain/tests/mixer_contract.rs",
+        "sha256": "beef4708becc2239001062f6d115428c8e9f7370a058ab1baa86ff871475b796",
+        "bytes": 2584
+      },
+      {
+        "path": "crates/daw-domain/tests/navigation_contract.rs",
+        "sha256": "00d104efd47537b1f82d01116cccf65ede52b380ca87349c6859cd2a76d25863",
+        "bytes": 806
+      },
+      {
+        "path": "crates/daw-domain/tests/pattern_contract.rs",
+        "sha256": "aa00f8b7338940e7c6203dd064e2462549df693582a0a1278b3967690dd4ebb7",
+        "bytes": 6712
+      },
+      {
+        "path": "crates/daw-domain/tests/piano_contract.rs",
+        "sha256": "9f89d622fbfb5a67653371cdafe5670f3396bb1422d268cf59eea37c25f2c8e2",
+        "bytes": 1801
+      },
+      {
+        "path": "crates/daw-domain/tests/project_arrangement_contract.rs",
+        "sha256": "5e6209dd53ec9b0fc851e3b6be3f08e13a2b901477b566e33d4dee057f6aae67",
+        "bytes": 1269
+      },
+      {
+        "path": "crates/daw-domain/tests/project_launcher_contract.rs",
+        "sha256": "c026fe6b1b5dc0f4b9484fb807a32f39ac7c0b4e7d795b27c777210cf98d11ce",
+        "bytes": 2187
+      },
+      {
+        "path": "crates/daw-engine/Cargo.toml",
+        "sha256": "4466ec2df843ae6dcb4ad415cac9cb93eb3211da070fe259f4710a7d4666c7d1",
+        "bytes": 205
+      },
+      {
+        "path": "crates/daw-engine/src/arrangement.rs",
+        "sha256": "f603950184bd7f2e7d3257de2f0ec11de5790f991ef1400bc2ff0217c7fc3f84",
+        "bytes": 12574
+      },
+      {
+        "path": "crates/daw-engine/src/automation.rs",
+        "sha256": "d1414ac0edb0c879a9195de18d7729a7a65d7142a47fa836981c1868f594de90",
+        "bytes": 3681
+      },
+      {
+        "path": "crates/daw-engine/src/gain.rs",
+        "sha256": "c5a1ff6fb10b8ca492b399e024c65bf0ccefd54c661399bd5195fe8822cfcded",
+        "bytes": 1862
+      },
+      {
+        "path": "crates/daw-engine/src/launcher.rs",
+        "sha256": "667c5f489cd52de4565c9786f47260b6be5fbb28b6d57060913fd7822d98f672",
+        "bytes": 13088
+      },
+      {
+        "path": "crates/daw-engine/src/launcher_tests.rs",
+        "sha256": "3945429c8a51ce4d76201ae6221bc10b9dbf06450b6a3f9159a95190cd927a68",
+        "bytes": 14188
+      },
+      {
+        "path": "crates/daw-engine/src/lib.rs",
+        "sha256": "bacde6d597282534b189996283589382b2215326154aae17b426b85aa5586605",
+        "bytes": 39146
+      },
+      {
+        "path": "crates/daw-engine/src/mixer.rs",
+        "sha256": "8f93e269e74cfb993cb7f88f15b2c7307f5b20e19d02afb95d5a34d65227cbb4",
+        "bytes": 11640
+      },
+      {
+        "path": "crates/daw-engine/src/navigation.rs",
+        "sha256": "10130d63bd2c3befc8f18245c4dcd41701b06941033812c05bb4a21bbd2a3255",
+        "bytes": 10081
+      },
+      {
+        "path": "crates/daw-engine/src/oscillator.rs",
+        "sha256": "3c67065e00abbd72d561bd454912c74987d8cbb440351c9101c5d4c686097712",
+        "bytes": 1688
+      },
+      {
+        "path": "crates/daw-engine/src/piano.rs",
+        "sha256": "7c7b4d2dc14500e1b22ae2a4e25f2f6b25088060c64bbc48f378cb1a035d454f",
+        "bytes": 7665
+      },
+      {
+        "path": "crates/daw-engine/src/sample.rs",
+        "sha256": "4702ba1b2e0175590004483c728141d8f721ea2e1893aaad2c58de99da60a430",
+        "bytes": 4105
+      },
+      {
+        "path": "crates/daw-engine/src/sampler.rs",
+        "sha256": "1450b3f34e1505d2f619f2b7e63ba4549ae5feb206bf049ff7d1d077c812eaf7",
+        "bytes": 11621
+      },
+      {
+        "path": "crates/daw-engine/src/sequencer.rs",
+        "sha256": "726c5c72b9b763014d2d0e45b515b526e12231265571af6441f053d4c790982b",
+        "bytes": 23821
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_contract.rs",
+        "sha256": "299932a180ce3ab5c8588dc969016d7492fc114ac32f3fb80220919360829edf",
+        "bytes": 9896
+      },
+      {
+        "path": "crates/daw-engine/tests/arrangement_reference.rs",
+        "sha256": "d82f4190ff08e161e796e518f9d161861456b83e6ddaf36703e007356c09408f",
+        "bytes": 11299
+      },
+      {
+        "path": "crates/daw-engine/tests/automation_contract.rs",
+        "sha256": "e1dd719f503ebeddd0173f73773e7fd0e8a17e3d9eb2112f45186666a972bcbe",
+        "bytes": 5463
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_contract.rs",
+        "sha256": "7a1a8e1c3976cf45afc958f7cba55ae1b664b0271bfc4c39a31412d680c1b133",
+        "bytes": 14592
+      },
+      {
+        "path": "crates/daw-engine/tests/launcher_reference.rs",
+        "sha256": "57a7b9277dce789364546103383aae65bf3960ca7106d4fc1d3d203cbe83b9d5",
+        "bytes": 12729
+      },
+      {
+        "path": "crates/daw-engine/tests/mixer_contract.rs",
+        "sha256": "cfff7c53327461ca4beab3a3a7e82328dcf405964adcec2cf68ff7622f97a388",
+        "bytes": 19698
+      },
+      {
+        "path": "crates/daw-engine/tests/navigation_contract.rs",
+        "sha256": "0e48bf2b21ae16596e1929850c298331aad4a166be7d602e71896604d3d91a26",
+        "bytes": 9218
+      },
+      {
+        "path": "crates/daw-engine/tests/oscillator_contract.rs",
+        "sha256": "396130c3cb4bf5be5d87e13e15da00863aedb4cc941a883e0c37bbd905fecfed",
+        "bytes": 6951
+      },
+      {
+        "path": "crates/daw-engine/tests/piano_contract.rs",
+        "sha256": "07c01232536cc331c45c0f47a946e6250d3b3d1f8e7f24f3e8c2f388603807bb",
+        "bytes": 6366
+      },
+      {
+        "path": "crates/daw-engine/tests/ramp_contract.rs",
+        "sha256": "3b8eea47efc8cca0f4a3d2e3aa92e609f79ddc47f1bd0b9e6b0c220c2713d91e",
+        "bytes": 5289
+      },
+      {
+        "path": "crates/daw-engine/tests/render_contract.rs",
+        "sha256": "c36be622771bc6827ee2cf91131e097af109d7dcc4540215e19b7fff1eddc3fa",
+        "bytes": 5279
+      },
+      {
+        "path": "crates/daw-engine/tests/sample_resource_contract.rs",
+        "sha256": "30a9f4ead45609811483965383e28bd22224c4abc5e534d720cfb51142747f36",
+        "bytes": 3538
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_contract.rs",
+        "sha256": "65e1eb38087a066217040d7d5dcabbce8664018aff7d099faf5056b8a9435c34",
+        "bytes": 9585
+      },
+      {
+        "path": "crates/daw-engine/tests/sampler_engine_contract.rs",
+        "sha256": "73f9ec8a03ff65964480e6afcad223b157620e358a5c9c1b2598410cb3f5b692",
+        "bytes": 14249
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_contract.rs",
+        "sha256": "aead2a0c997c33412152b88d678957bd22ca85605100b6401d2c11844efe96b9",
+        "bytes": 13142
+      },
+      {
+        "path": "crates/daw-engine/tests/sequencer_reference.rs",
+        "sha256": "3d041d5f5689142bee2dc04e60a63346a9a67cec5f337695868055afb6913365",
+        "bytes": 9456
+      },
+      {
+        "path": "crates/daw-engine/tests/support/arrangement_fixtures.rs",
+        "sha256": "fd34340abbcdaa246b2dea636dedb010948afc5d10358b4420c9ea3df64c334c",
+        "bytes": 2922
+      },
+      {
+        "path": "crates/daw-engine/tests/support/sampler_fixtures.rs",
+        "sha256": "ace5243cfb255f7d85d1de139e17f88cedf768778ad8c47679275dd86fd6b006",
+        "bytes": 491
+      },
+      {
+        "path": "eslint.config.js",
+        "sha256": "be509a05372ebb40c371665fc8db81ba8c458d5051c80740c06fbb7628fd748d",
+        "bytes": 667
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "abccdceae11e9a00dcf184d6039b2e55fc8397cdf4204c883ddeb2b61ba4cfbd",
+        "bytes": 129991
+      },
+      {
+        "path": "package.json",
+        "sha256": "b6aa1da4a4e58c31b83a6d87d3bd6551cf9914c60b3d178b913edde66f9a3c64",
+        "bytes": 1443
+      },
+      {
+        "path": "scripts/check.mjs",
+        "sha256": "33c968aa1c4bdc6fdc690ebe1ab01331fb55e91bcd722cb0c8dd1000b5c65018",
+        "bytes": 2686
+      },
+      {
+        "path": "scripts/desktop-smoke.mjs",
+        "sha256": "3662227a6b07be803ed06352f64e7c9d6422710f3776e8fcf4f2866ecd74030e",
+        "bytes": 9585
+      },
+      {
+        "path": "scripts/desktop-smoke.ps1",
+        "sha256": "23cd4979b2113ef73ce9ff3c95531e4ff47d6d30d6cd56d57d0db4c5f3ab5c75",
+        "bytes": 2138
+      },
+      {
+        "path": "scripts/doctor.ps1",
+        "sha256": "b40f4ea0ee23621a8b94da44bd35910823fec7770147b124258b19acf16be691",
+        "bytes": 4035
+      },
+      {
+        "path": "scripts/midi-fixtures.mjs",
+        "sha256": "f6f016a446406caa36b09f9c50ac332140fbac3bc444731c209c23ab7e5fc5d3",
+        "bytes": 3086
+      },
+      {
+        "path": "scripts/sampler-stereo-fixture.mjs",
+        "sha256": "c6df98985c8aad72bf8ce026e3aa5ce9a400c58afa8fc8f2e11f094200af06dd",
+        "bytes": 2007
+      },
+      {
+        "path": "scripts/sequencer-fixtures.mjs",
+        "sha256": "2de7839e1c768568dc9387b95d915f4e707fe93596077b551b018a551bd8cf35",
+        "bytes": 3247
+      },
+      {
+        "path": "src-tauri/.gitignore",
+        "sha256": "8a460714d8a02659573400de0c2f2dcc756e63ca511497c3b8f068b63657bb01",
+        "bytes": 90
+      },
+      {
+        "path": "src-tauri/Cargo.toml",
+        "sha256": "dab7d1277810e357c0d1a935ac8d06e9ef298f00f55ab0b2a47c4cf770da4bd5",
+        "bytes": 687
+      },
+      {
+        "path": "src-tauri/build.rs",
+        "sha256": "66128dd619ed4c416d79861c5e4e3091019b6496bf100b00d9f60ee4d2506116",
+        "bytes": 939
+      },
+      {
+        "path": "src-tauri/capabilities/default.json",
+        "sha256": "ddfbf2bd621281e76c524a1c9c9f81424db9822ee312c06d16ced6f7c7d52c7c",
+        "bytes": 1748
+      },
+      {
+        "path": "src-tauri/icons/128x128.png",
+        "sha256": "eeebf55d8ffe07348786b9057af253e3ca08c56b6a8f8893826381430e3c0b7b",
+        "bytes": 11059
+      },
+      {
+        "path": "src-tauri/icons/128x128@2x.png",
+        "sha256": "2998b41d0c9278b08e8b3874e094920034fe983a46053c9d62764225f58ab7b0",
+        "bytes": 23137
+      },
+      {
+        "path": "src-tauri/icons/32x32.png",
+        "sha256": "aaa96d0c53b756b77c7f46aeb72290f42256c786c69be68f6bcdeb9c7492a48e",
+        "bytes": 2225
+      },
+      {
+        "path": "src-tauri/icons/Square107x107Logo.png",
+        "sha256": "33446a858d982a529554e562114673f8b15620588137cf0bf6c56a7441c78cd7",
+        "bytes": 9202
+      },
+      {
+        "path": "src-tauri/icons/Square142x142Logo.png",
+        "sha256": "633d6dba504faa844b309e01272386e4523cddd4a3639c77c0eb5d2ce3eac752",
+        "bytes": 12530
+      },
+      {
+        "path": "src-tauri/icons/Square150x150Logo.png",
+        "sha256": "d90061ad71e6f5882b759d80cf58cc16aa5021fa29ba4b2614adea982a4d7ee5",
+        "bytes": 13032
+      },
+      {
+        "path": "src-tauri/icons/Square284x284Logo.png",
+        "sha256": "5feaa4f18f404843551756dd2791d7654ef471b6b007767ae40f60c7aebcad5b",
+        "bytes": 25943
+      },
+      {
+        "path": "src-tauri/icons/Square30x30Logo.png",
+        "sha256": "68bc1b585f5685e0922f14b1ca7eb2d618213c684c89e759c6a5eb8578c3fe8d",
+        "bytes": 2078
+      },
+      {
+        "path": "src-tauri/icons/Square310x310Logo.png",
+        "sha256": "5df8d779ab57c63ee06ed237b94c3c0954711e88117dccfa72b2aec5d83b0d80",
+        "bytes": 28507
+      },
+      {
+        "path": "src-tauri/icons/Square44x44Logo.png",
+        "sha256": "c46208286b1ea1b4841b714972f3cb0a8abc6d3bfa71a29238f7b4d62f511f89",
+        "bytes": 3419
+      },
+      {
+        "path": "src-tauri/icons/Square71x71Logo.png",
+        "sha256": "cb0ea93cbd13509d32c6bc06da71687e73d673d166fde91b23061771abe16b86",
+        "bytes": 6027
+      },
+      {
+        "path": "src-tauri/icons/Square89x89Logo.png",
+        "sha256": "2208da1d741a20e902a59d7c39a5e58af74ec823db13113bf8ac6f555fa25bca",
+        "bytes": 7551
+      },
+      {
+        "path": "src-tauri/icons/StoreLogo.png",
+        "sha256": "9f84d0ce09df51bac0a4855042b3e49b190cc2b9761cd5eab61ebec5cd343820",
+        "bytes": 3971
+      },
+      {
+        "path": "src-tauri/icons/icon.icns",
+        "sha256": "1535d355994f8ee82da91384d2a29e04d5b4440f3e6051b5c8b06e7a62283693",
+        "bytes": 277003
+      },
+      {
+        "path": "src-tauri/icons/icon.ico",
+        "sha256": "e38ca88e1d5490f3dcbc3c3fa525f7fcb7b80fff3cb2f3a4eb1b2d018c0915c1",
+        "bytes": 37710
+      },
+      {
+        "path": "src-tauri/icons/icon.png",
+        "sha256": "6413bfe9d546e5225fc9256a0ecec48df3a1272ea4bdc91c15b8e000222a95d3",
+        "bytes": 49979
+      },
+      {
+        "path": "src-tauri/src/bin/bindings.rs",
+        "sha256": "54924011512ac920d162d185a53b88146714958980cdd33b6bf449134ddea82f",
+        "bytes": 667
+      },
+      {
+        "path": "src-tauri/src/ipc/arrangement_dto.rs",
+        "sha256": "1ba16a2ed574bb2ddb504aaf1e828dcd72f9b5c7f207a0b1c9a3c1605d094d84",
+        "bytes": 4818
+      },
+      {
+        "path": "src-tauri/src/ipc/automation_dto.rs",
+        "sha256": "1d5265b7084e5b095ca83ee849d94d5f51d94fd427826e5b0325c35d697499ef",
+        "bytes": 3697
+      },
+      {
+        "path": "src-tauri/src/ipc/command_names.rs",
+        "sha256": "ee27c0b99e1fb95bf6f11fb8d8ed82fac2783e9551ca411185e6e939355787ff",
+        "bytes": 1216
+      },
+      {
+        "path": "src-tauri/src/ipc/commands.rs",
+        "sha256": "129a5fa55fd68953410b8955d9960bde0559a6810e81d264f806266ce42d8c18",
+        "bytes": 15150
+      },
+      {
+        "path": "src-tauri/src/ipc/dto.rs",
+        "sha256": "062cf3658844ec02038c6f170c40f6ef36350b9ac1dfc60ce2ed5243139d0ef0",
+        "bytes": 25382
+      },
+      {
+        "path": "src-tauri/src/ipc/launcher_dto.rs",
+        "sha256": "1f1ccf906a2647e98a082a8659c1d4b6e88a68484e6c8339519d2025a6b095f6",
+        "bytes": 15685
+      },
+      {
+        "path": "src-tauri/src/ipc/midi_dto.rs",
+        "sha256": "f11d398aa8013a78897c725c4d4f980789f853ceee16dcf91b375cba45e07a97",
+        "bytes": 2892
+      },
+      {
+        "path": "src-tauri/src/ipc/mod.rs",
+        "sha256": "59ddeffa96ddcaf6b47e574ae5f51a2fc80d19d73a7f87ffa5c1eeaf0ef91b15",
+        "bytes": 2381
+      },
+      {
+        "path": "src-tauri/src/ipc/navigation_dto.rs",
+        "sha256": "87c2904b301dc6aa7c77c71ef2410500d209988d31376de99df04415936d619b",
+        "bytes": 3208
+      },
+      {
+        "path": "src-tauri/src/ipc/piano_dto.rs",
+        "sha256": "214c4076f613d6935a80c09a8a39b15225874ba04d67db74af1ce82953c50995",
+        "bytes": 3392
+      },
+      {
+        "path": "src-tauri/src/ipc/project_dto.rs",
+        "sha256": "ff43f96c12fce2ab83cf99b3312ad53e392325b140a95427c5271962a3549a11",
+        "bytes": 5439
+      },
+      {
+        "path": "src-tauri/src/ipc/state.rs",
+        "sha256": "cf9f064c594b25d4371ce347e4ed8fb9692099f6286e18d1f18a0d8b6b8da86e",
+        "bytes": 1675
+      },
+      {
+        "path": "src-tauri/src/lib.rs",
+        "sha256": "c3a5ccd64f97e8568e145d9903defd32cdddf7d747d29f6e1fe2649a0c038ee4",
+        "bytes": 1351
+      },
+      {
+        "path": "src-tauri/src/main.rs",
+        "sha256": "469bccdd097c209ef4912f006d1fc94f2fc33308796c23365ccfd1089956a0e7",
+        "bytes": 218
+      },
+      {
+        "path": "src-tauri/src/snapshots.rs",
+        "sha256": "2556a354d93413a4747a3d9cd758b2c8e83a95ef03a06dfe461ce70f076ed82c",
+        "bytes": 2117
+      },
+      {
+        "path": "src-tauri/tauri.conf.json",
+        "sha256": "97c566c569f0c5ae4ec5725c36ee9e03cad5c900d6d188b72f531622ac9bb5d9",
+        "bytes": 1259
+      },
+      {
+        "path": "src-tauri/tests/arrangement_acceptance_contract.rs",
+        "sha256": "c5b3d1362780ce9de91b50324f8334c751cf868848211b462faf09c9df21203d",
+        "bytes": 6898
+      },
+      {
+        "path": "src-tauri/tests/automation_ipc_contract.rs",
+        "sha256": "917c79e340b47cc6688c9c587d220447626c8acd3b6afa258e5aafa759bb54c4",
+        "bytes": 4841
+      },
+      {
+        "path": "src-tauri/tests/ipc_contract.rs",
+        "sha256": "ee3811773d3a633ff7dc0658ce45ca5632c905603198adfdd8cec2a7dfc75cd7",
+        "bytes": 19436
+      },
+      {
+        "path": "src-tauri/tests/launcher_acceptance_contract.rs",
+        "sha256": "baaaeab23c9013a50b6093f43b00e58caa6461e6ee8b5505de7307bd9555fdaa",
+        "bytes": 19946
+      },
+      {
+        "path": "src-tauri/tests/launcher_ipc_contract.rs",
+        "sha256": "5b0657e8a02b1beaa708b7b8ce7cdab528f978cdd9e7639984088765abc78e79",
+        "bytes": 11317
+      },
+      {
+        "path": "src-tauri/tests/midi_ipc_contract.rs",
+        "sha256": "e9ca12889209402beda03167f36563ec253f7bb7e1aa7dc278b214e45502be20",
+        "bytes": 3333
+      },
+      {
+        "path": "src-tauri/tests/navigation_ipc_contract.rs",
+        "sha256": "2b2f2c8e85057b7214bbc76fd8e9de13be094d56c59032aea103e57add32a611",
+        "bytes": 5175
+      },
+      {
+        "path": "src-tauri/tests/piano_ipc_contract.rs",
+        "sha256": "03ef81cb3b38c6e685f4c57cea4dd1d81ffeca4ad4ecb017cb2cca88df749d0b",
+        "bytes": 4764
+      },
+      {
+        "path": "src-tauri/tests/project_ipc_contract.rs",
+        "sha256": "7d33db627c1b672d652734fc7d8678e20ef5637c47f31558133ff8bd8562c892",
+        "bytes": 7903
+      },
+      {
+        "path": "src-tauri/tests/sequencer_ipc_contract.rs",
+        "sha256": "83c6532fda18d7bdea0dd15a6e0272f77ae348c9e19d76c9cf12c10e12c0a89c",
+        "bytes": 9403
+      },
+      {
+        "path": "src-tauri/tests/snapshot_publication.rs",
+        "sha256": "93bafcc2a3b903b378405608f200b67fc3315a07f42a90fcbd84f864369f67e5",
+        "bytes": 1699
+      },
+      {
+        "path": "src-tauri/tests/support/launcher_reference.rs",
+        "sha256": "00cc68f3b31ecf0fa5b7830a27e4a8275cd56ae17b645be51337107042eca11f",
+        "bytes": 7560
+      },
+      {
+        "path": "src/app/App.test.tsx",
+        "sha256": "3e0288eef04063f82deaed435a2493abd2e02630601437b5b0e48f09ce9e371a",
+        "bytes": 102916
+      },
+      {
+        "path": "src/app/App.tsx",
+        "sha256": "e9784c2213e63c23d07029bd5cd3705ab23db16acf6c90cdbdbc3bb1a13e1091",
+        "bytes": 3926
+      },
+      {
+        "path": "src/app/styles.css",
+        "sha256": "4b9f9e7231bf729513d341f5b02cb662195b67cfd89c8d36012550e0ecccae30",
+        "bytes": 10399
+      },
+      {
+        "path": "src/features/audio/ArrangementPanel.tsx",
+        "sha256": "a196f6f441a7c01b253c6250528a7ed4836c72717999aaa95c8947837eb3a7fe",
+        "bytes": 8549
+      },
+      {
+        "path": "src/features/audio/AudioPanel.tsx",
+        "sha256": "4287906e6cb73d0b58f9a317bad27cf26c64481259dbeed0786492088ae9a58b",
+        "bytes": 3382
+      },
+      {
+        "path": "src/features/audio/AutomationPanel.tsx",
+        "sha256": "302401b22dd65c5a39be892f31d449795a91c39dbe651783dea23d7f9f4424d7",
+        "bytes": 9612
+      },
+      {
+        "path": "src/features/audio/LauncherPanel.tsx",
+        "sha256": "1c227640532c5882f68a92ba6f17a40a28a1db160944206345855dca614be1b7",
+        "bytes": 13819
+      },
+      {
+        "path": "src/features/audio/MidiImportPanel.test.tsx",
+        "sha256": "e8446abc05a28c047efefb5ec34b545af32e12d3231e5283919ec40e9a06d653",
+        "bytes": 5457
+      },
+      {
+        "path": "src/features/audio/MidiImportPanel.tsx",
+        "sha256": "83259863ea8c7a4b3e32164ee9a0ec6173d22eb34ec1d42752b67f08b9ec6587",
+        "bytes": 7393
+      },
+      {
+        "path": "src/features/audio/MixerPanel.tsx",
+        "sha256": "11876cf00e32b00f0f4884e3eeded5dc3a30517de7b93ce20b210516532fdcb6",
+        "bytes": 8021
+      },
+      {
+        "path": "src/features/audio/NavigationPanel.test.tsx",
+        "sha256": "8918a1bbfbb8150d03ba89555e6a64e207a45da12dfb14598ac28f1611bbb10b",
+        "bytes": 5288
+      },
+      {
+        "path": "src/features/audio/NavigationPanel.tsx",
+        "sha256": "8e981a6b4c565d28b6cd8aae433a306f5c790b2a4dcbb4202fddf9174334bb57",
+        "bytes": 5664
+      },
+      {
+        "path": "src/features/audio/PianoPanel.tsx",
+        "sha256": "d45ad1004c0355af19a70e8870db5ab450640a4e1ffcad67061ec372e526cd65",
+        "bytes": 12453
+      },
+      {
+        "path": "src/features/audio/SamplerPanel.tsx",
+        "sha256": "9daedc6354263c0dbef48a2acbf2dd64ac338ec7145e0736bac9605492d07858",
+        "bytes": 8921
+      },
+      {
+        "path": "src/features/audio/SequencerPanel.tsx",
+        "sha256": "5efe3ba19b9b0489d3dd26f64125048d2e993a57420bd6c0a77cc1bf6e1c89d8",
+        "bytes": 7270
+      },
+      {
+        "path": "src/features/audio/launcher-observation.ts",
+        "sha256": "9c909b328b87886cf7f49fcd70dda415718cf4b05a60686ffc750b66a9651c11",
+        "bytes": 988
+      },
+      {
+        "path": "src/features/audio/mixer-observation.ts",
+        "sha256": "27439ee0f61aefe6ec99a938d659dc20589bd05b10b9002041b292af405066d3",
+        "bytes": 825
+      },
+      {
+        "path": "src/features/audio/navigation-observation.ts",
+        "sha256": "dffeec502fa4a526b8dee860a679855a06f2949120df30cb192ceaae62df092c",
+        "bytes": 857
+      },
+      {
+        "path": "src/features/audio/pattern-observation.ts",
+        "sha256": "9c3ad4e14737d6b635762b1eea1f92c1c2e824d3fde1045c0114a471292201b2",
+        "bytes": 847
+      },
+      {
+        "path": "src/features/audio/trigger-observation.ts",
+        "sha256": "579fcaf65d10b799571346def51066625eae10ee205a6c0d2d8611b03d3ae116",
+        "bytes": 816
+      },
+      {
+        "path": "src/features/audio/useDawSession.ts",
+        "sha256": "32cf38233c09b25bb988c3944766b82dddb4e4efeb253e614bc904a55d4f7796",
+        "bytes": 23571
+      },
+      {
+        "path": "src/features/engine-status/EngineStatusPanel.tsx",
+        "sha256": "e852bba91b274c87e547f05c46fc0d7278378d59a346f9680052c45eab9429ae",
+        "bytes": 1185
+      },
+      {
+        "path": "src/features/project/ProjectPanel.tsx",
+        "sha256": "5fba0574ac756577bc8136773430bd4fe4c682a46c5fe1828a4d16353446ffeb",
+        "bytes": 7969
+      },
+      {
+        "path": "src/features/transport/TransportBar.tsx",
+        "sha256": "b1a990d90d31f5bde677e0326f02cbf3dec3b2b36f216a2a740a6ad8ac203cc4",
+        "bytes": 3604
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "4d139586f6661dae57b597fefca7ea36635c03f5f90814e8c7453931cb83bbaf",
+        "bytes": 355
+      },
+      {
+        "path": "src/shared/api/desktop-client.test.ts",
+        "sha256": "e0e338b05cbd0a94e107256a96ed81dca74c03e82a32eea210ff5b46c514116e",
+        "bytes": 10786
+      },
+      {
+        "path": "src/shared/api/desktop-client.ts",
+        "sha256": "6cce29bea59e9fffc2201f71c61cb88913106da3eee205a865496a69b83c1329",
+        "bytes": 6941
+      },
+      {
+        "path": "src/shared/api/generated/api.ts",
+        "sha256": "e54f9f060aa013146db0e8b883d6c6f74b5efa9e63e6be2474c4464ac11694e1",
+        "bytes": 24572
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "2cddd4b8027c271d44d05dd1221761b4690bb8ffdd315f06d807f2f5920740fd",
+        "bytes": 501
+      },
+      {
+        "path": "vite.config.ts",
+        "sha256": "ff2374733a8b9d419a01998f35993fee442b1f92ab7e80a981b9eed2c2762782",
+        "bytes": 389
+      },
+      {
+        "path": "vitest.config.ts",
+        "sha256": "d99bf712f2b4ad44129ee21f5f131568b0ede0e7d2bb266bc90d5580890417aa",
+        "bytes": 250
+      }
+    ],
+    "fingerprint_sha256": "97b777661fd7adcbcfd088036705621a51fb3ba4f1b80d5821daf90f24a5b9c0"
+  },
+  "artifacts": [
+    {
+      "path": "target/stage18/tests-fixed-result.json",
+      "sha256": "4668bb07ef4334359576cbc9e261d232cd19aaca5d974eebffd4ded27e269806",
+      "bytes": 292
+    },
+    {
+      "path": "target/stage18/tests-fixed.log",
+      "sha256": "ba60638be568ba843769299396897eb4bf9ffc8ee97d2395690dbe132aa1fcea",
+      "bytes": 1112
+    },
+    {
+      "path": "target/stage18/ipc-fixed-result.json",
+      "sha256": "008b0c37fd925e2f2125761f66d2b7725db5eddb31b96ade561089dd824321e9",
+      "bytes": 251
+    },
+    {
+      "path": "target/stage18/ipc-fixed.log",
+      "sha256": "74a281138a44953530e62ef50df05a497afe70c1527a0950440de0e9319002da",
+      "bytes": 1305
+    },
+    {
+      "path": "target/stage18/release-result.json",
+      "sha256": "7937f25fb5d2d12a9cf4369bdbc27867b47fa687507db11d61b2c780803ca397",
+      "bytes": 280
+    },
+    {
+      "path": "target/stage18/release.log",
+      "sha256": "42c76b5c543a76fcd30e21cd6a681350fe6d120e47696294aeb20759c1c8ebfd",
+      "bytes": 1261
+    },
+    {
+      "path": "target/stage18/frontend-result.json",
+      "sha256": "d2568fb08341e374da94081ef95b7325bbebd068b00e64708cb2306d2a7694cc",
+      "bytes": 259
+    },
+    {
+      "path": "target/stage18/frontend.log",
+      "sha256": "f2066aef2a2053bc277999ce2cda8d9313cb2360ed47f0d6cdfffb73d719fd2b",
+      "bytes": 240
+    },
+    {
+      "path": "target/stage18/offline-memory-result.json",
+      "sha256": "0a498e6a31455885b2e0e253521bde5e207346b3964eeb2197199ea968276a91",
+      "bytes": 464
+    },
+    {
+      "path": "target/stage18/offline-memory.log",
+      "sha256": "c1b32aa6b95cb25fb6b09b335b589e1bc0f69c43b83d1b61834252bdbeea60f6",
+      "bytes": 5386
+    },
+    {
+      "path": "target/stage18/sample-memory-result.json",
+      "sha256": "a6e5ad4ea7edbc0cba685ac0caf694905c5c7048cbcfa3e005254f56fece5865",
+      "bytes": 295
+    },
+    {
+      "path": "target/stage18/sample-memory.log",
+      "sha256": "e189836fb0dde2f4bc25ecc125272b8eb4d01f876c95f66339ca6309bac04561",
+      "bytes": 1109
+    },
+    {
+      "path": "target/stage18/clippy-final-result.json",
+      "sha256": "1dae5252bf4a4efdb1730a63c00556da741e328baade4e5df2e27ff98e48846f",
+      "bytes": 256
+    },
+    {
+      "path": "target/stage18/clippy-final.log",
+      "sha256": "533ad34a1be2c3143681819b08b7bece8282e1ba656fe312f913da2b6a2f7396",
+      "bytes": 2021
+    },
+    {
+      "path": "target/stage18/release-diagnostics-result.json",
+      "sha256": "3c2df50fb7e95a0518695a36be07cd0cb873683cd19a2ef801f093d71f996d34",
+      "bytes": 307
+    },
+    {
+      "path": "target/stage18/release-diagnostics.log",
+      "sha256": "acf128b29ba0d533a2f600756383643500876a3d58f61eadca2df752fefe9c66",
+      "bytes": 1134
+    },
+    {
+      "path": "target/stage18/cli-result.json",
+      "sha256": "8aa0276d3a820f3523626a040a102e2012c5dbb05aba5b20663832fc66b2a142",
+      "bytes": 261
+    },
+    {
+      "path": "target/stage18/cli.log",
+      "sha256": "ffc4653cb71c799b8d84c5bb2b146e9164076d0e64a96da1a1f020963fbfa86b",
+      "bytes": 207
+    },
+    {
+      "path": "target/stage18/build-result.json",
+      "sha256": "8698bf72ca5fde22cbdc9862758e7a785122f757ba64cf30147506961da9fa9d",
+      "bytes": 303
+    },
+    {
+      "path": "target/stage18/build.log",
+      "sha256": "b4d6506ea168c2c54b83c701657b6f8d010c3a5f714af2b7b9f971151a41b62a",
+      "bytes": 2040
+    },
+    {
+      "path": "target/stage18/tests-result.json",
+      "sha256": "c1483c45d28ef5dd84ae64ae5e10ecfb29037843cb4da84644b9d2be9bc14d7a",
+      "bytes": 294
+    },
+    {
+      "path": "target/stage18/tests.log",
+      "sha256": "fdab728da8279b9b408eaea1ce079cecbece715952546976049985452d375c2b",
+      "bytes": 1382
+    },
+    {
+      "path": "target/stage18/ipc-result.json",
+      "sha256": "8b402b2725586cfde954917d3455a821e83a42dba37a091074b07490186998b8",
+      "bytes": 253
+    },
+    {
+      "path": "target/stage18/ipc.log",
+      "sha256": "9bf8d897095a3679f572b3b5e283f6a56cc598787ad8d4cedfffe033f4cb6b13",
+      "bytes": 1917
+    },
+    {
+      "path": "target/stage18/check-result.json",
+      "sha256": "dfa7cc0276b8418c4b0f4bed6dc9431bd9983ef0d9d0958565513e00eebf4910",
+      "bytes": 251
+    },
+    {
+      "path": "target/stage18/check.log",
+      "sha256": "dadbd5c52b246cff3e54d749e5d831ae4dcaa55bf03f7dde7bb518578feeb0b6",
+      "bytes": 1811
+    },
+    {
+      "path": "target/stage18/check-final-result.json",
+      "sha256": "c80d1eba8d85ef315384f41c159a41f4c34a2a9f0ce7769be344d9b4fd7c18ba",
+      "bytes": 253
+    },
+    {
+      "path": "target/stage18/check-final.log",
+      "sha256": "bce1097975aa85d0bd367bfa4bd8f14d8ec43a8faee3908b2badb6ab7dc00a44",
+      "bytes": 121643
+    },
+    {
+      "path": "target/stage18/binary-smoke.json",
+      "sha256": "4cf7cee7bd3ce05b210626639c3ffe74ba4da1c9d8f4013dfcb0ab2266742b44",
+      "bytes": 3039
+    },
+    {
+      "path": "target/stage18/daw-cli-rt.exe",
+      "sha256": "5bc9e4d9fb751acfa832d14ab711c13b10ef32b1f660047346efab11d83b3d43",
+      "bytes": 2477568
+    },
+    {
+      "path": "target/stage18/daw-cli-default.exe",
+      "sha256": "423fbbe3f13939038f671b0dd02f7080c2617a7f56ad3a6dce2d5b8c5de5f293",
+      "bytes": 1195520
+    },
+    {
+      "path": "target/debug/rust-daw-desktop.exe",
+      "sha256": "980609671febd5641fcfea34a13b3ec34f6f36715a6a996ab51eede9146392e7",
+      "bytes": 16892416
+    },
+    {
+      "path": "target/stage18/preview-result.json",
+      "sha256": "ece2c98d81b905725224af1fa2a19ffc8fd0281dad28bacb197f4947ab29559f",
+      "bytes": 110705
+    },
+    {
+      "path": "docs/screenshots/stage18-midi.json",
+      "sha256": "31a3fcfdef8363b119dfc0c47dd4e01535745e4fce75c8b83f1f1d36a9adb6e6",
+      "bytes": 109491
+    },
+    {
+      "path": "docs/screenshots/stage18-midi-1000.png",
+      "sha256": "f57b08500a99d06d3bbf1d98c98f5b296eb6456505d27fd13758166b8e6bc388",
+      "bytes": 67081
+    },
+    {
+      "path": "docs/screenshots/stage18-midi-360.png",
+      "sha256": "97b8e4958a566aff17f3cb0263ed14756bbb92afe266da84c4745aea3e40d97c",
+      "bytes": 63137
+    },
+    {
+      "path": "target/stage18/desktop-case-1795834451226/midi-ui.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "bytes": 768068
+    },
+    {
+      "path": "target/stage18/desktop-case-1795834451226/midi-127.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "bytes": 768068
+    },
+    {
+      "path": "target/stage18/desktop-case-1795834451226/midi-4096.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "bytes": 768068
+    },
+    {
+      "path": "target/stage18/desktop-case-1795834451226/moved with spaces/imported.json",
+      "sha256": "daab028413f665ff52bff0bbde09b68ff87b771d813a348d3c664cf9ca351e7a",
+      "bytes": 17069
+    },
+    {
+      "path": "docs/examples/imported-midi.json",
+      "sha256": "8a387b392756b79e9d4891b9475720d2069531d8410e0a6306e5f6b5bd5b4548",
+      "bytes": 16937
+    },
+    {
+      "path": "docs/examples/midi-four-parts.mid",
+      "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40",
+      "bytes": 254
+    },
+    {
+      "path": "target/stage18/midi/manifest.json",
+      "sha256": "f6a27bde4cc5bf1a89f9d6b8d1cdf3867e45ccd4cb52de0ee3d180722d070d20",
+      "bytes": 1190
+    },
+    {
+      "path": "target/stage18/midi/four-parts.mid",
+      "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40",
+      "bytes": 254
+    },
+    {
+      "path": "target/stage18/midi/running-rounded.mid",
+      "sha256": "8d02133291a2beaf5bf9023a731cb110da198988d97341273af8d4b2c3af6335",
+      "bytes": 42
+    },
+    {
+      "path": "target/stage18/midi/variable-tempo.mid",
+      "sha256": "70f62ca6175bcc8b40501e01fbbdd6aa65ba96448d3c4b4a175ff18e1c9ec11f",
+      "bytes": 254
+    },
+    {
+      "path": "target/stage18/midi/truncated.mid",
+      "sha256": "bc233bddc0799f35d8357078fd11532c4e105551986a19f5d327d1de5f7179f1",
+      "bytes": 31
+    },
+    {
+      "path": "target/stage18/package-manifest.json",
+      "sha256": "d08950f7035fd470d3524f8ad4be2e186c3b2c840a0a923a1358f5105c81a5ae",
+      "bytes": 2187
+    },
+    {
+      "path": "target/stage18/package-verification.json",
+      "sha256": "707c2f616ea597cf8561500da791c839c5da383f0133b1fd27c83aaaa4999011",
+      "bytes": 6874
+    },
+    {
+      "path": "target/stage18/package-gui-verification.json",
+      "sha256": "769a0359a482d12b7695a0de5e895b6cceec68424d94a30a6e2a7cbfc8fa50a6",
+      "bytes": 20034
+    },
+    {
+      "path": "target/stage18/AudioMOTORR-midi-preview-win-x64.zip",
+      "sha256": "f77fa19b38a330362cfde5e5e3b51fd42e3bb4db71a252a5df51ec06935b192b",
+      "bytes": 6051769
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/AudioMOTORR.exe",
+      "sha256": "980609671febd5641fcfea34a13b3ec34f6f36715a6a996ab51eede9146392e7",
+      "bytes": 16892416
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/daw-cli.exe",
+      "sha256": "5bc9e4d9fb751acfa832d14ab711c13b10ef32b1f660047346efab11d83b3d43",
+      "bytes": 2477568
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/imported-midi.json",
+      "sha256": "daab028413f665ff52bff0bbde09b68ff87b771d813a348d3c664cf9ca351e7a",
+      "bytes": 17069
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/midi/four-parts.mid",
+      "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40",
+      "bytes": 254
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/midi/running-rounded.mid",
+      "sha256": "8d02133291a2beaf5bf9023a731cb110da198988d97341273af8d4b2c3af6335",
+      "bytes": 42
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/midi/variable-tempo.mid",
+      "sha256": "70f62ca6175bcc8b40501e01fbbdd6aa65ba96448d3c4b4a175ff18e1c9ec11f",
+      "bytes": 254
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/midi/truncated.mid",
+      "sha256": "bc233bddc0799f35d8357078fd11532c4e105551986a19f5d327d1de5f7179f1",
+      "bytes": 31
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/demo/midi/manifest.json",
+      "sha256": "f6a27bde4cc5bf1a89f9d6b8d1cdf3867e45ccd4cb52de0ee3d180722d070d20",
+      "bytes": 1190
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/images/midi-1000.png",
+      "sha256": "f57b08500a99d06d3bbf1d98c98f5b296eb6456505d27fd13758166b8e6bc388",
+      "bytes": 67081
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/images/midi-360.png",
+      "sha256": "97b8e4958a566aff17f3cb0263ed14756bbb92afe266da84c4745aea3e40d97c",
+      "bytes": 63137
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/midi-import-contract.md",
+      "sha256": "c4a1d03631d395b998f7a65f196adf442d63b66feae86f3255c98a258e6bff9e",
+      "bytes": 5996
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/verification.json",
+      "sha256": "4fa8e99e6c6fab3d18bac6c1d46a9092171c5c42aefc17ba495a2fde129cf680",
+      "bytes": 975
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/README.md",
+      "sha256": "7365326bfe13834490396cd3dbb2bab9101b27d8e46c1ea5f0b8ca3444dc5aaf",
+      "bytes": 1670
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/SHA256SUMS",
+      "sha256": "f0f1f50cfb628b6ee4e0c326a39caacbf22b22ef3c0c846715f0af024b2f0888",
+      "bytes": 1135
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/cli-imported.json",
+      "sha256": "b723726e82ecd8153cd8efdebf0fbbabace1dd11a93d0c5ee168a5a2f56b3eec",
+      "bytes": 17076
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/rounded.json",
+      "sha256": "abdb2ebff8c125ae7a02ce56b26d62b76380135ba9f222a1c8b6ca0addf5f58b",
+      "bytes": 16049
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/export-127.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "bytes": 768068
+    },
+    {
+      "path": "target/stage18/package extracted/AudioMOTORR-midi-preview-win-x64/export-4096.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "bytes": 768068
+    },
+    {
+      "path": "progress/evidencia-navegacion-17.5.json",
+      "sha256": "f0531fbd03619fdc7d6ec59382382431b92dc4224b75f114027890de63421dca",
+      "bytes": 223495
+    },
+    {
+      "path": "progress/etapas-18.1-18.4.md",
+      "sha256": "7f6e9809ee0e7afdf5cf83de887e5884fff87b4cf06457b772a979286a91607e",
+      "bytes": 8911
+    },
+    {
+      "path": "docs/midi-import-contract.md",
+      "sha256": "c4a1d03631d395b998f7a65f196adf442d63b66feae86f3255c98a258e6bff9e",
+      "bytes": 5996
+    },
+    {
+      "path": "target/stage18/run.mjs",
+      "sha256": "901d6e5bd6974e7660b010e6c4970329eabf1b93b04fb95f9e1b1af0c3e114e9",
+      "bytes": 1596
+    },
+    {
+      "path": "target/stage18/remaining.mjs",
+      "sha256": "c47983909341a6d3d0bb71e2596fe024f555a3caf4ab41afdddc21c81c21c028",
+      "bytes": 1257
+    },
+    {
+      "path": "target/stage18/preview.mjs",
+      "sha256": "262fb0ff94e0be9d7a2a58cf1e6dcf483e2f8b3fe765aec0bd1e499962341d83",
+      "bytes": 13115
+    },
+    {
+      "path": "target/stage18/preview.ps1",
+      "sha256": "1749bd3b699cfe7f9b39a7bce1422db5fdd7d59d1ed3cec07ae83f2b4d8f874c",
+      "bytes": 1441
+    },
+    {
+      "path": "target/stage18/acceptance.ps1",
+      "sha256": "947dd0b3b59e480f51f54da215175dd164bbbee3985f98d3c941456c0d5e3b1e",
+      "bytes": 1462
+    },
+    {
+      "path": "target/stage18/package.mjs",
+      "sha256": "71592263c92c013e968ee87cb927e4b6508df41dc019a0b22b39ee1001865b8a",
+      "bytes": 3843
+    },
+    {
+      "path": "target/stage18/verify-package.mjs",
+      "sha256": "27ec9924db915ae509fc0a0559a29f5b713c96f0d359a05428c28e36af03ac2c",
+      "bytes": 3083
+    },
+    {
+      "path": "target/stage18/prepare-package-gui.mjs",
+      "sha256": "0d25ae83cfb2b07e5fb649ca2f8cfcdb79903a6e1f2645c9f00848a4d3689bb2",
+      "bytes": 2387
+    },
+    {
+      "path": "target/stage18/package-gui.mjs",
+      "sha256": "29099044e77da4ec82576645a56683b4af312c3e675808f6dabc5b6b1d0aaad3",
+      "bytes": 4418
+    },
+    {
+      "path": "target/stage18/package-gui.ps1",
+      "sha256": "a81c459e610ad55a0741cf85563a0839e05b6eecea168390ff975329280dd2ea",
+      "bytes": 1515
+    },
+    {
+      "path": "target/stage18/freeze-cli.mjs",
+      "sha256": "1e1fa520731bfb1fe8890c1c5e35a46a5f223cb12234ed12477b5bf9332b9ada",
+      "bytes": 859
+    },
+    {
+      "path": "target/stage18/poll-ci.mjs",
+      "sha256": "a8d336320cdd52cb1e2dd782a66006c9dd4c0df611880e57f2e2f5a9a15e173d",
+      "bytes": 1849
+    }
+  ],
+  "verification": {
+    "passed_commands": [
+      {
+        "name": "tests-fixed",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-app",
+          "-p",
+          "daw-cli",
+          "--no-default-features",
+          "--locked",
+          "--test",
+          "midi_contract"
+        ],
+        "started_utc": "2026-11-28T00:56:03.657Z",
+        "finished_utc": "2026-11-28T00:56:05.157Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/tests-fixed-result.json",
+          "sha256": "4668bb07ef4334359576cbc9e261d232cd19aaca5d974eebffd4ded27e269806",
+          "bytes": 292
+        },
+        "log": {
+          "path": "target/stage18/tests-fixed.log",
+          "sha256": "ba60638be568ba843769299396897eb4bf9ffc8ee97d2395690dbe132aa1fcea",
+          "bytes": 1112
+        }
+      },
+      {
+        "name": "ipc-fixed",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "rust-daw-desktop",
+          "--locked",
+          "--test",
+          "midi_ipc_contract"
+        ],
+        "started_utc": "2026-11-28T00:57:07.292Z",
+        "finished_utc": "2026-11-28T00:57:11.671Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/ipc-fixed-result.json",
+          "sha256": "008b0c37fd925e2f2125761f66d2b7725db5eddb31b96ade561089dd824321e9",
+          "bytes": 251
+        },
+        "log": {
+          "path": "target/stage18/ipc-fixed.log",
+          "sha256": "74a281138a44953530e62ef50df05a497afe70c1527a0950440de0e9319002da",
+          "bytes": 1305
+        }
+      },
+      {
+        "name": "release",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-app",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--locked",
+          "--test",
+          "midi_contract"
+        ],
+        "started_utc": "2026-11-28T01:17:43.216Z",
+        "finished_utc": "2026-11-28T01:18:58.128Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/release-result.json",
+          "sha256": "7937f25fb5d2d12a9cf4369bdbc27867b47fa687507db11d61b2c780803ca397",
+          "bytes": 280
+        },
+        "log": {
+          "path": "target/stage18/release.log",
+          "sha256": "42c76b5c543a76fcd30e21cd6a681350fe6d120e47696294aeb20759c1c8ebfd",
+          "bytes": 1261
+        }
+      },
+      {
+        "name": "frontend",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "test:frontend"
+        ],
+        "started_utc": "2026-11-28T00:54:54.808Z",
+        "finished_utc": "2026-11-28T00:55:27.811Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/frontend-result.json",
+          "sha256": "d2568fb08341e374da94081ef95b7325bbebd068b00e64708cb2306d2a7694cc",
+          "bytes": 259
+        },
+        "log": {
+          "path": "target/stage18/frontend.log",
+          "sha256": "f2066aef2a2053bc277999ce2cda8d9313cb2360ed47f0d6cdfffb73d719fd2b",
+          "bytes": 240
+        }
+      },
+      {
+        "name": "offline-memory",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-cli",
+          "--features",
+          "offline-diagnostics",
+          "--locked",
+          "--bin",
+          "daw-cli",
+          "--test",
+          "arrangement_memory_contract",
+          "--test",
+          "piano_memory_contract",
+          "--test",
+          "automation_memory_contract",
+          "--test",
+          "navigation_memory_contract"
+        ],
+        "started_utc": "2026-11-28T02:28:51.678Z",
+        "finished_utc": "2026-11-28T02:29:03.210Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/offline-memory-result.json",
+          "sha256": "0a498e6a31455885b2e0e253521bde5e207346b3964eeb2197199ea968276a91",
+          "bytes": 464
+        },
+        "log": {
+          "path": "target/stage18/offline-memory.log",
+          "sha256": "c1b32aa6b95cb25fb6b09b335b589e1bc0f69c43b83d1b61834252bdbeea60f6",
+          "bytes": 5386
+        }
+      },
+      {
+        "name": "sample-memory",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-cli",
+          "--features",
+          "rt-diagnostics",
+          "--locked",
+          "--test",
+          "sample_loading_memory_contract"
+        ],
+        "started_utc": "2026-11-28T02:29:03.211Z",
+        "finished_utc": "2026-11-28T02:29:11.313Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/sample-memory-result.json",
+          "sha256": "a6e5ad4ea7edbc0cba685ac0caf694905c5c7048cbcfa3e005254f56fece5865",
+          "bytes": 295
+        },
+        "log": {
+          "path": "target/stage18/sample-memory.log",
+          "sha256": "e189836fb0dde2f4bc25ecc125272b8eb4d01f876c95f66339ca6309bac04561",
+          "bytes": 1109
+        }
+      },
+      {
+        "name": "clippy-final",
+        "command": "cargo",
+        "args": [
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "started_utc": "2026-11-28T02:29:11.314Z",
+        "finished_utc": "2026-11-28T02:29:31.630Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/clippy-final-result.json",
+          "sha256": "1dae5252bf4a4efdb1730a63c00556da741e328baade4e5df2e27ff98e48846f",
+          "bytes": 256
+        },
+        "log": {
+          "path": "target/stage18/clippy-final.log",
+          "sha256": "533ad34a1be2c3143681819b08b7bece8282e1ba656fe312f913da2b6a2f7396",
+          "bytes": 2021
+        }
+      },
+      {
+        "name": "release-diagnostics",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--features",
+          "offline-diagnostics",
+          "--locked",
+          "--test",
+          "diagnostics_contract"
+        ],
+        "started_utc": "2026-11-28T02:29:31.638Z",
+        "finished_utc": "2026-11-28T02:30:04.106Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/release-diagnostics-result.json",
+          "sha256": "3c2df50fb7e95a0518695a36be07cd0cb873683cd19a2ef801f093d71f996d34",
+          "bytes": 307
+        },
+        "log": {
+          "path": "target/stage18/release-diagnostics.log",
+          "sha256": "acf128b29ba0d533a2f600756383643500876a3d58f61eadca2df752fefe9c66",
+          "bytes": 1134
+        }
+      },
+      {
+        "name": "cli",
+        "command": "cargo",
+        "args": [
+          "build",
+          "-p",
+          "daw-cli",
+          "--release",
+          "--features",
+          "rt-diagnostics",
+          "--locked"
+        ],
+        "started_utc": "2026-11-28T02:30:16.713Z",
+        "finished_utc": "2026-11-28T02:30:51.342Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/cli-result.json",
+          "sha256": "8aa0276d3a820f3523626a040a102e2012c5dbb05aba5b20663832fc66b2a142",
+          "bytes": 261
+        },
+        "log": {
+          "path": "target/stage18/cli.log",
+          "sha256": "ffc4653cb71c799b8d84c5bb2b146e9164076d0e64a96da1a1f020963fbfa86b",
+          "bytes": 207
+        }
+      },
+      {
+        "name": "build",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "desktop:build",
+          "--",
+          "--debug",
+          "--no-bundle"
+        ],
+        "started_utc": "2026-11-28T02:30:27.369Z",
+        "finished_utc": "2026-11-28T02:31:02.281Z",
+        "exit_code": 0,
+        "metadata": {
+          "path": "target/stage18/build-result.json",
+          "sha256": "8698bf72ca5fde22cbdc9862758e7a785122f757ba64cf30147506961da9fa9d",
+          "bytes": 303
+        },
+        "log": {
+          "path": "target/stage18/build.log",
+          "sha256": "b4d6506ea168c2c54b83c701657b6f8d010c3a5f714af2b7b9f971151a41b62a",
+          "bytes": 2040
+        }
+      }
+    ],
+    "failed_commands_preserved": [
+      {
+        "name": "tests",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "daw-app",
+          "-p",
+          "daw-cli",
+          "--no-default-features",
+          "--locked",
+          "--test",
+          "midi_contract"
+        ],
+        "started_utc": "2026-11-28T00:54:41.598Z",
+        "finished_utc": "2026-11-28T00:54:42.929Z",
+        "exit_code": 101,
+        "metadata": {
+          "path": "target/stage18/tests-result.json",
+          "sha256": "c1483c45d28ef5dd84ae64ae5e10ecfb29037843cb4da84644b9d2be9bc14d7a",
+          "bytes": 294
+        },
+        "log": {
+          "path": "target/stage18/tests.log",
+          "sha256": "fdab728da8279b9b408eaea1ce079cecbece715952546976049985452d375c2b",
+          "bytes": 1382
+        }
+      },
+      {
+        "name": "ipc",
+        "command": "cargo",
+        "args": [
+          "test",
+          "-p",
+          "rust-daw-desktop",
+          "--locked",
+          "--test",
+          "midi_ipc_contract"
+        ],
+        "started_utc": "2026-11-28T00:56:05.879Z",
+        "finished_utc": "2026-11-28T00:56:20.995Z",
+        "exit_code": 101,
+        "metadata": {
+          "path": "target/stage18/ipc-result.json",
+          "sha256": "8b402b2725586cfde954917d3455a821e83a42dba37a091074b07490186998b8",
+          "bytes": 253
+        },
+        "log": {
+          "path": "target/stage18/ipc.log",
+          "sha256": "9bf8d897095a3679f572b3b5e283f6a56cc598787ad8d4cedfffe033f4cb6b13",
+          "bytes": 1917
+        }
+      },
+      {
+        "name": "check",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "check"
+        ],
+        "started_utc": "2026-11-28T01:13:36.753Z",
+        "finished_utc": "2026-11-28T01:14:25.869Z",
+        "exit_code": 1,
+        "metadata": {
+          "path": "target/stage18/check-result.json",
+          "sha256": "dfa7cc0276b8418c4b0f4bed6dc9431bd9983ef0d9d0958565513e00eebf4910",
+          "bytes": 251
+        },
+        "log": {
+          "path": "target/stage18/check.log",
+          "sha256": "dadbd5c52b246cff3e54d749e5d831ae4dcaa55bf03f7dde7bb518578feeb0b6",
+          "bytes": 1811
+        }
+      },
+      {
+        "name": "check-final",
+        "command": "C:\\nvm4w\\nodejs\\node.exe",
+        "args": [
+          "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "check"
+        ],
+        "started_utc": "2026-11-28T01:15:41.035Z",
+        "finished_utc": "2026-11-28T01:20:15.639Z",
+        "exit_code": 101,
+        "metadata": {
+          "path": "target/stage18/check-final-result.json",
+          "sha256": "c80d1eba8d85ef315384f41c159a41f4c34a2a9f0ce7769be344d9b4fd7c18ba",
+          "bytes": 253
+        },
+        "log": {
+          "path": "target/stage18/check-final.log",
+          "sha256": "bce1097975aa85d0bd367bfa4bd8f14d8ec43a8faee3908b2badb6ab7dc00a44",
+          "bytes": 121643
+        }
+      }
+    ],
+    "frontend_latest": 99,
+    "frontend_latest_log": "target/stage18/check-final.log",
+    "midi_release_tests": 8,
+    "midi_app_tests": 6,
+    "midi_cli_tests": 2,
+    "midi_ipc_tests": 1,
+    "release_diagnostic_tests": 9,
+    "local_links_verified": 545,
+    "full_local_check": "FAILED at existing debug offline-diagnostics executable spawn; Windows OS errors32/5, reproduced outside sandbox and in isolated target. Subsequent checks explicitly passed; no gate removed or disabled.",
+    "local_blocker_observations": [
+      "Direct debug executable invocation also returned file-in-use32.",
+      "Outside sandbox spawn returned permission denied5.",
+      "Fresh target target/stage18/isolated-core reproduced permission denied5.",
+      "Defender queries produced no matching threat event; Kaspersky product was inventoried, without a confirmed detection explaining this block. No security settings changed.",
+      "Ordinary and instrumented release CLI run, including all9 diagnostic contracts; bundled GUI and extracted package run."
+    ],
+    "post_build_changes": "Only documentation/evidence/examples and ignored packaging helpers after final GUI/CLI build. No application/parser/UI source changed after validated build.",
+    "new_packages": false,
+    "lockfiles_unchanged": true
+  },
+  "midi": {
+    "contract": {
+      "path": "docs/midi-import-contract.md",
+      "sha256": "c4a1d03631d395b998f7a65f196adf442d63b66feae86f3255c98a258e6bff9e",
+      "bytes": 5996
+    },
+    "fixture_manifest": {
+      "generator": "scripts/midi-fixtures.mjs",
+      "copyright": "Original synthetic fixtures; no third-party music",
+      "files": [
+        {
+          "name": "four-parts.mid",
+          "bytes": 254,
+          "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40"
+        },
+        {
+          "name": "running-rounded.mid",
+          "bytes": 42,
+          "sha256": "8d02133291a2beaf5bf9023a731cb110da198988d97341273af8d4b2c3af6335"
+        },
+        {
+          "name": "variable-tempo.mid",
+          "bytes": 254,
+          "sha256": "70f62ca6175bcc8b40501e01fbbdd6aa65ba96448d3c4b4a175ff18e1c9ec11f"
+        },
+        {
+          "name": "truncated.mid",
+          "bytes": 31,
+          "sha256": "bc233bddc0799f35d8357078fd11532c4e105551986a19f5d327d1de5f7179f1"
+        }
+      ],
+      "expected": {
+        "four-parts.mid": {
+          "format": 1,
+          "ppqn": 480,
+          "bpm": 120,
+          "parts": 4,
+          "notes_per_part": 3,
+          "bars": 1,
+          "start_ticks": [0, 96, 192],
+          "length_ticks": 48
+        },
+        "running-rounded.mid": "Requires explicit lossy acknowledgement",
+        "variable-tempo.mid": "Preview reports unsupported tempo changes; import rejected",
+        "truncated.mid": "Preview rejected"
+      }
+    },
+    "imported_example": {
+      "path": "docs/examples/imported-midi.json",
+      "sha256": "8a387b392756b79e9d4891b9475720d2069531d8410e0a6306e5f6b5bd5b4548",
+      "bytes": 16937
+    },
+    "source_example": {
+      "path": "docs/examples/midi-four-parts.mid",
+      "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40",
+      "bytes": 254
+    },
+    "policy": {
+      "formats": [0, 1],
+      "timing": "PPQN1..32767 ->96 ticks/quarter; independently nearest half-up endpoints; selected EOT preserved",
+      "tempo": "constant20..300BPM,default120",
+      "meter": "4/4",
+      "storage": "1..4 unique ordered parts,64notes/row,pitch24..84,64bars",
+      "explicit_loss_acknowledgement": "discarded channel performance/SysEx events anywhere or rounded selected endpoints/EOT",
+      "apply": "cached receipt,closed audio/idle preparation,atomic piano/tempo/mode replacement and loop/automation reset;preserve other content/mixer/path;no save/autoplay"
+    }
+  },
+  "desktop": {
+    "metadata": {
+      "path": "docs/screenshots/stage18-midi.json",
+      "sha256": "31a3fcfdef8363b119dfc0c47dd4e01535745e4fce75c8b83f1f1d36a9adb6e6",
+      "bytes": 109491
+    },
+    "scope": "Actual malformed/tempo rejection, four-part preview/selection, cached-content import despite changed MIDI, resets/mixer preservation, v6 relocation, UI/IPC full export, loss acknowledgement and active-audio gate, native imported piano12events/completion/Stop/close. Functional native proof; no RT timing or acoustic listening inferred.",
+    "executable_sha256": "980609671febd5641fcfea34a13b3ec34f6f36715a6a996ab51eede9146392e7",
+    "captures": [
+      {
+        "path": "docs/screenshots/stage18-midi-1000.png",
+        "sha256": "f57b08500a99d06d3bbf1d98c98f5b296eb6456505d27fd13758166b8e6bc388",
+        "layout": {
+          "width": 1000,
+          "pageWidth": 985,
+          "top": 3489,
+          "height": 1307
+        },
+        "visible": {
+          "top": 8.5,
+          "bottom": 1299.25,
+          "height": 1307
+        }
+      },
+      {
+        "path": "docs/screenshots/stage18-midi-360.png",
+        "sha256": "97b8e4958a566aff17f3cb0263ed14756bbb92afe266da84c4745aea3e40d97c",
+        "layout": {
+          "width": 360,
+          "pageWidth": 345,
+          "top": 5042,
+          "height": 1466
+        },
+        "visible": {
+          "top": 8.0625,
+          "bottom": 1457.84375,
+          "height": 1466
+        }
+      }
+    ],
+    "output": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\desktop-case-1795834451226\\midi-ui.wav",
+      "sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+      "channels": 2,
+      "rate": 48000,
+      "bits": 32,
+      "frames": 96000,
+      "peak": 0.19051820039749146
+    },
+    "native_output": {
+      "deviceId": "wasapi:{0.0.0.00000000}.{7ca1b2e0-ec85-4d31-bc07-f036d5ce34a3}",
+      "name": "Speakers (2- Realtek(R) Audio)",
+      "sampleFormat": "f32"
+    },
+    "native_started": "12",
+    "native_pool_full": "0",
+    "native_observed_master_peak": 0.057569582,
+    "errors": [],
+    "normal_close": "preview.ps1 exited0 after audio shutdown and CloseMainWindow/WaitForExit"
+  },
+  "package": {
+    "recorded_utc": "2026-11-28T02:54:18.357Z",
+    "scope": "ZIP extracted into a path with spaces; all files/checksums checked; independent CLI import matches GUI notes, explicit losses/rejections and byte-identical one-pass exports checked.",
+    "zip": {
+      "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\AudioMOTORR-midi-preview-win-x64.zip",
+      "sha256": "f77fa19b38a330362cfde5e5e3b51fd42e3bb4db71a252a5df51ec06935b192b",
+      "bytes": 6051769
+    },
+    "directory": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64",
+    "files_verified": 14,
+    "export_sha256": "815ce83dfe5a3a4e324a96eeb16cf02b03b7c9212b3845c66abbc1042af4ee0f",
+    "runs": [
+      {
+        "args": ["project-check", "--project", "demo/imported-midi.json"],
+        "exit_code": 0,
+        "stdout": "project-check OK: version=6, id=1, title=\"MIDI portable\", bpm=120, assets=0, path=\\\\?\\C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64\\demo\\imported-midi.json\n",
+        "stderr": ""
+      },
+      {
+        "args": ["midi-preview", "--input", "demo/midi/four-parts.mid"],
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": 1,\n  \"source\": \"\\\\\\\\?\\\\C:\\\\proyectos\\\\rust\\\\MOTORUST\\\\target\\\\stage18\\\\package extracted\\\\AudioMOTORR-midi-preview-win-x64\\\\demo\\\\midi\\\\four-parts.mid\",\n  \"format\": 1,\n  \"ppqn\": 480,\n  \"bpm\": 120.0,\n  \"ignored_events\": 0,\n  \"ignored_metadata\": 0,\n  \"issues\": [],\n  \"parts\": [\n    {\n      \"id\": 0,\n      \"track\": 1,\n      \"channel\": 1,\n      \"name\": \"Piano 1\",\n      \"note_count\": 3,\n      \"duration_ticks\": 384,\n      \"rounded_notes\": 0,\n      \"issues\": [],\n      \"notes\": [\n        {\n          \"pitch\": 60,\n          \"velocity\": 100,\n          \"start\": 0,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 61,\n          \"velocity\": 90,\n          \"start\": 96,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 62,\n          \"velocity\": 80,\n          \"start\": 192,\n          \"length\": 48\n        }\n      ]\n    },\n    {\n      \"id\": 1,\n      \"track\": 2,\n      \"channel\": 2,\n      \"name\": \"Piano 2\",\n      \"note_count\": 3,\n      \"duration_ticks\": 384,\n      \"rounded_notes\": 0,\n      \"issues\": [],\n      \"notes\": [\n        {\n          \"pitch\": 63,\n          \"velocity\": 100,\n          \"start\": 0,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 64,\n          \"velocity\": 90,\n          \"start\": 96,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 65,\n          \"velocity\": 80,\n          \"start\": 192,\n          \"length\": 48\n        }\n      ]\n    },\n    {\n      \"id\": 2,\n      \"track\": 3,\n      \"channel\": 3,\n      \"name\": \"Piano 3\",\n      \"note_count\": 3,\n      \"duration_ticks\": 384,\n      \"rounded_notes\": 0,\n      \"issues\": [],\n      \"notes\": [\n        {\n          \"pitch\": 66,\n          \"velocity\": 100,\n          \"start\": 0,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 67,\n          \"velocity\": 90,\n          \"start\": 96,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 68,\n          \"velocity\": 80,\n          \"start\": 192,\n          \"length\": 48\n        }\n      ]\n    },\n    {\n      \"id\": 3,\n      \"track\": 4,\n      \"channel\": 4,\n      \"name\": \"Piano 4\",\n      \"note_count\": 3,\n      \"duration_ticks\": 384,\n      \"rounded_notes\": 0,\n      \"issues\": [],\n      \"notes\": [\n        {\n          \"pitch\": 69,\n          \"velocity\": 100,\n          \"start\": 0,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 70,\n          \"velocity\": 90,\n          \"start\": 96,\n          \"length\": 48\n        },\n        {\n          \"pitch\": 71,\n          \"velocity\": 80,\n          \"start\": 192,\n          \"length\": 48\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "import-midi",
+          "--input",
+          "demo/midi/four-parts.mid",
+          "--output",
+          "cli-imported.json",
+          "--parts",
+          "3,0,1,2"
+        ],
+        "exit_code": 0,
+        "stdout": "import-midi OK: parts=4, bpm=120, bars=1, output=cli-imported.json\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "import-midi",
+          "--input",
+          "demo/midi/running-rounded.mid",
+          "--output",
+          "requires-ack.json",
+          "--parts",
+          "0"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "InvalidArgument: Acknowledge discarded MIDI performance messages and rounded timing before import\n"
+      },
+      {
+        "args": [
+          "import-midi",
+          "--input",
+          "demo/midi/running-rounded.mid",
+          "--output",
+          "rounded.json",
+          "--parts",
+          "0",
+          "--allow-lossy"
+        ],
+        "exit_code": 0,
+        "stdout": "import-midi OK: parts=1, bpm=120, bars=1, output=rounded.json\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "import-midi",
+          "--input",
+          "demo/midi/variable-tempo.mid",
+          "--output",
+          "must-not-exist.json",
+          "--parts",
+          "0",
+          "--allow-lossy"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "InvalidArgument: MIDI tempo changes/conflicts are unsupported\n"
+      },
+      {
+        "args": ["midi-preview", "--input", "demo/midi/truncated.mid"],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "InvalidArgument: Truncated MIDI chunk/event\n"
+      },
+      {
+        "args": [
+          "export-beat",
+          "--project",
+          "demo/imported-midi.json",
+          "--output",
+          "export-127.wav",
+          "--tail",
+          "finish",
+          "--block-size",
+          "127"
+        ],
+        "exit_code": 0,
+        "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=1, tail=Finish, musical_frames=96000, tail_frames=0, frames=96000, notes=SequencerCounters { boundaries: 0, attempted: 12, started: 12, missing_asset: 0, pool_full: 0 }, output=export-127.wav\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-beat",
+          "--project",
+          "demo/imported-midi.json",
+          "--output",
+          "export-4096.wav",
+          "--tail",
+          "finish",
+          "--block-size",
+          "4096"
+        ],
+        "exit_code": 0,
+        "stdout": "export-beat OK: sample_rate=48000, channels=2, bars=1, tail=Finish, musical_frames=96000, tail_frames=0, frames=96000, notes=SequencerCounters { boundaries: 0, attempted: 12, started: 12, missing_asset: 0, pool_full: 0 }, output=export-4096.wav\n",
+        "stderr": ""
+      }
+    ],
+    "manifest": {
+      "directory": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\AudioMOTORR-midi-preview-win-x64",
+      "files": [
+        {
+          "path": "AudioMOTORR.exe",
+          "sha256": "980609671febd5641fcfea34a13b3ec34f6f36715a6a996ab51eede9146392e7",
+          "bytes": 16892416
+        },
+        {
+          "path": "daw-cli.exe",
+          "sha256": "5bc9e4d9fb751acfa832d14ab711c13b10ef32b1f660047346efab11d83b3d43",
+          "bytes": 2477568
+        },
+        {
+          "path": "demo/imported-midi.json",
+          "sha256": "daab028413f665ff52bff0bbde09b68ff87b771d813a348d3c664cf9ca351e7a",
+          "bytes": 17069
+        },
+        {
+          "path": "demo/midi/four-parts.mid",
+          "sha256": "57431f7195c5d7fe26ad1ea7e18ef14c535c6b8c5472b13f1595bb463a2b4e40",
+          "bytes": 254
+        },
+        {
+          "path": "demo/midi/running-rounded.mid",
+          "sha256": "8d02133291a2beaf5bf9023a731cb110da198988d97341273af8d4b2c3af6335",
+          "bytes": 42
+        },
+        {
+          "path": "demo/midi/variable-tempo.mid",
+          "sha256": "70f62ca6175bcc8b40501e01fbbdd6aa65ba96448d3c4b4a175ff18e1c9ec11f",
+          "bytes": 254
+        },
+        {
+          "path": "demo/midi/truncated.mid",
+          "sha256": "bc233bddc0799f35d8357078fd11532c4e105551986a19f5d327d1de5f7179f1",
+          "bytes": 31
+        },
+        {
+          "path": "demo/midi/manifest.json",
+          "sha256": "f6a27bde4cc5bf1a89f9d6b8d1cdf3867e45ccd4cb52de0ee3d180722d070d20",
+          "bytes": 1190
+        },
+        {
+          "path": "images/midi-1000.png",
+          "sha256": "f57b08500a99d06d3bbf1d98c98f5b296eb6456505d27fd13758166b8e6bc388",
+          "bytes": 67081
+        },
+        {
+          "path": "images/midi-360.png",
+          "sha256": "97b8e4958a566aff17f3cb0263ed14756bbb92afe266da84c4745aea3e40d97c",
+          "bytes": 63137
+        },
+        {
+          "path": "midi-import-contract.md",
+          "sha256": "c4a1d03631d395b998f7a65f196adf442d63b66feae86f3255c98a258e6bff9e",
+          "bytes": 5996
+        },
+        {
+          "path": "verification.json",
+          "sha256": "4fa8e99e6c6fab3d18bac6c1d46a9092171c5c42aefc17ba495a2fde129cf680",
+          "bytes": 975
+        },
+        {
+          "path": "README.md",
+          "sha256": "7365326bfe13834490396cd3dbb2bab9101b27d8e46c1ea5f0b8ca3444dc5aaf",
+          "bytes": 1670
+        }
+      ],
+      "recorded_utc": "2026-11-28T02:54:15.791Z"
+    },
+    "packaged_gui": {
+      "recorded_utc": "2026-11-28T02:54:19.475Z",
+      "executable": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64\\AudioMOTORR.exe",
+      "sha256": "980609671febd5641fcfea34a13b3ec34f6f36715a6a996ab51eede9146392e7",
+      "working_directory": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64",
+      "project": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64\\demo\\imported-midi.json",
+      "scope": "Actual bundled GUI launched from extracted directory with spaces, imported v6 opened and bundled MIDI previewed through UI, no audio initialized, clean normal close.",
+      "opened": {
+        "loopSettings": {
+          "enabled": false,
+          "startTick": 0,
+          "endTick": 384
+        },
+        "automation": {
+          "enabled": false,
+          "lanes": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "pianoRoll": {
+          "bars": 1,
+          "rows": [
+            [
+              {
+                "pitch": 69,
+                "velocity": 100,
+                "start": 0,
+                "length": 48
+              },
+              {
+                "pitch": 70,
+                "velocity": 90,
+                "start": 96,
+                "length": 48
+              },
+              {
+                "pitch": 71,
+                "velocity": 80,
+                "start": 192,
+                "length": 48
+              },
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              {
+                "pitch": 60,
+                "velocity": 100,
+                "start": 0,
+                "length": 48
+              },
+              {
+                "pitch": 61,
+                "velocity": 90,
+                "start": 96,
+                "length": 48
+              },
+              {
+                "pitch": 62,
+                "velocity": 80,
+                "start": 192,
+                "length": 48
+              },
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              {
+                "pitch": 63,
+                "velocity": 100,
+                "start": 0,
+                "length": 48
+              },
+              {
+                "pitch": 64,
+                "velocity": 90,
+                "start": 96,
+                "length": 48
+              },
+              {
+                "pitch": 65,
+                "velocity": 80,
+                "start": 192,
+                "length": 48
+              },
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              {
+                "pitch": 66,
+                "velocity": 100,
+                "start": 0,
+                "length": 48
+              },
+              {
+                "pitch": 67,
+                "velocity": 90,
+                "start": 96,
+                "length": 48
+              },
+              {
+                "pitch": 68,
+                "velocity": 80,
+                "start": 192,
+                "length": 48
+              },
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "path": "C:\\proyectos\\rust\\MOTORUST\\target\\stage18\\package extracted\\AudioMOTORR-midi-preview-win-x64\\demo\\imported-midi.json",
+        "dirty": false,
+        "summary": {
+          "id": "1",
+          "title": "MIDI portable",
+          "tempo": 120
+        },
+        "pattern": {
+          "steps": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          ],
+          "slots": [0, 1, 2, 3]
+        },
+        "mixer": {
+          "channels": [
+            {
+              "gain": 1,
+              "pan": 0,
+              "muted": false
+            },
+            {
+              "gain": 1,
+              "pan": 0,
+              "muted": false
+            },
+            {
+              "gain": 1,
+              "pan": 0,
+              "muted": false
+            },
+            {
+              "gain": 1,
+              "pan": 0,
+              "muted": false
+            }
+          ],
+          "routes": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+        },
+        "assets": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "launcher": {
+          "mode": "pianoRoll",
+          "quantization": "bar",
+          "initialScene": 0,
+          "clips": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "scenes": [
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ],
+            [
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              },
+              {
+                "action": "keep"
+              }
+            ]
+          ]
+        },
+        "arrangement": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "errors": []
+    }
+  },
+  "pending_at_capture": {
+    "publication": "Commit and push authorized; verify origin main SHA and hosted Linux/Windows jobs after push. Record exact-SHA results in target/stage18 and delivery reply.",
+    "local_debug_spawn": "Windows still blocks the debug diagnostic executable; release equivalent gates passed, hosted clean-machine check must be verified.",
+    "historical_listening": "Retained separately; actual GUI signal/event counters do not confirm acoustic listening.",
+    "next_product": "No stage19 agreed. MIDI ports/recording/SMF export/tempo maps/plugins remain unimplemented."
+  }
+}

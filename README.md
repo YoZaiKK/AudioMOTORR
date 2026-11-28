@@ -3,7 +3,8 @@
 A desktop music application built with Rust, Tauri 2, React, TypeScript, and Vite.
 The project is building a foundation for a four-channel, 16-step groovebox that
 now includes clip/scene launching, a four-track arrangement timeline and an
-independent piano roll with a polyphonic sine instrument and channel automation.
+independent piano roll with a polyphonic sine instrument, channel automation and
+MIDI file import with part selection and note previews.
 
 ## Current capabilities
 
@@ -14,6 +15,7 @@ independent piano roll with a polyphonic sine instrument and channel automation.
 | Mixer            | Four channels with sample routing, gain, pan, mute and observed peak meters.                                                                               |
 | Sequencer        | Four rows × 16 steps, sample selection per row, BPM and Play/Pause/Stop with master ramps.                                                                 |
 | Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.          |
+| MIDI import      | SMF 0/1 PPQN files, track/channel selection, note previews, bounded conversion and explicit acknowledgement of timing/message losses.                      |
 | Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                            |
 | Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                    |
 | Navigation       | Piano/arrangement song cursor, settled stopped/paused seeks, exact audition loops with fades and aligned automation. Full-song exports remain one pass.    |
@@ -23,7 +25,7 @@ independent piano roll with a polyphonic sine instrument and channel automation.
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
-This is a groovebox/launcher foundation: recording, external MIDI, plugins,
+This is a groovebox/launcher foundation: recording, live MIDI input, plugins,
 resampling/time stretching remain future work. The
 arrangement now has a four-track editor, saved regions, observed playback and
 full-song WAV export; see the [contract](docs/arrangement-contract.md) and
@@ -31,6 +33,12 @@ full-song WAV export; see the [contract](docs/arrangement-contract.md) and
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
+
+Actual MIDI import workflow: four track/channel parts selected in a chosen order, with note previews before replacing the piano. The compiled GUI also verified malformed/variable-tempo rejection, explicit loss acknowledgement, v6 save/relocation, native playback and matching full-song exports.
+
+![MIDI part selection and note previews](docs/screenshots/stage18-midi-1000.png)
+
+[Narrow MIDI viewport](docs/screenshots/stage18-midi-360.png) · [Capture evidence](docs/screenshots/stage18-midi.json) · [Original MIDI example](docs/examples/midi-four-parts.mid) · [Imported v6 project](docs/examples/imported-midi.json)
 
 Actual stage 17.5 navigation acceptance: loop markers saved/reopened in v6, observed paused cursor, native seek/loop/tempo/Stop checks and single-pass export.
 
@@ -82,6 +90,8 @@ The [piano-roll walkthrough](howToRunThis/14-piano-roll.md) explains the built-i
 sine instrument, independent song mode and note editing.
 
 ## Current status
+
+**Stages 18.1–18.4 implemented locally:** bounded MIDI file import, preview/selection, atomic app/CLI/typed IPC integration and desktop workflow. [Contract](docs/midi-import-contract.md) · [Guide](howToRunThis/17-importacion-midi.md) · [Report](progress/etapas-18.1-18.4.md). Verification and publication are recorded in the report.
 
 **Stages 17.5.a–d verified locally:** dedicated navigation diagnostics with an independent oracle, **144 offline cases and 36 physical sessions** (18 cases plus 18 reopenings), actual GUI/export acceptance and extracted Windows portable package. Full check, 92 frontend tests and release contracts pass; CI gates added for both platforms. Explicit listening and hosted CI remain pending. [Report](progress/etapa-17.5-navegacion.md) · [Protocol](docs/navigation-diagnostics.md) · [Plan](progress/plan-etapa-17.md).
 

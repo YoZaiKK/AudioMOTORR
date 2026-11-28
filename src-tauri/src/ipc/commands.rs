@@ -3,6 +3,26 @@ use std::sync::Arc;
 use tauri::State;
 
 #[tauri::command]
+pub async fn midi_preview(
+    state: State<'_, Arc<DesktopState>>,
+    path: String,
+) -> Result<MidiPreviewDto, ApiError> {
+    with_app(state, move |app| {
+        app.preview_midi(std::path::Path::new(&path))
+            .map(Into::into)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn midi_import(
+    state: State<'_, Arc<DesktopState>>,
+    request: MidiImportDto,
+) -> Result<ProjectDocumentDto, ApiError> {
+    let options = request.options()?;
+    with_app(state, move |app| app.import_midi(&options).map(Into::into)).await
+}
+
+#[tauri::command]
 pub async fn navigation_edit(
     state: State<'_, Arc<DesktopState>>,
     request: LoopSettingsDto,

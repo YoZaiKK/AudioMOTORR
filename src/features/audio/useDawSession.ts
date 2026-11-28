@@ -27,6 +27,7 @@ import type {
   AutomationEditDto,
   LoopSettingsDto,
   PianoEditDto,
+  MidiImportDto,
   ArrangementEditDto,
   LauncherSettingsDto,
   LauncherEditDto,
@@ -408,6 +409,24 @@ export function useDawSession() {
   };
   return {
     seekObservation,
+    previewMidi: (path: string) =>
+      run(
+        () => desktopClient.midiPreview(path),
+        () => {},
+      ),
+    importMidi: (request: MidiImportDto) =>
+      run(
+        async () => {
+          documentGeneration.current += 1;
+          try {
+            return await desktopClient.midiImport(request);
+          } catch (error) {
+            syncDocument();
+            throw error;
+          }
+        },
+        (next) => applyDocument(next, true),
+      ),
     seek: (tick: number) =>
       run(
         async () => {

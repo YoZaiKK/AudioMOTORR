@@ -594,3 +594,34 @@ summary {
     grid-template-columns: 1fr;
   }
 }
+.midi-panel {
+  overflow-wrap: anywhere;
+}
+.midi-parts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  max-height: 24rem;
+  overflow: auto;
+}
+.midi-parts label,
+.midi-ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.midi-parts input,
+.midi-ack input {
+  width: auto;
+  flex: 0 0 auto;
+  margin-top: 0.3rem;
+}
+.midi-preview {
+  margin: 1rem 0;
+}
+.midi-preview svg {
+  width: 100%;
+  display: block;
+  border: 1px solid #354352;
+  border-radius: 0.5rem;
+}

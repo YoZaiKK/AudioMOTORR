@@ -10,6 +10,19 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: transport.listen }));
 import { desktopClient } from "./desktop-client";
+it("routes MIDI preview and explicit import selection with decimal preview identity", async () => {
+  await desktopClient.midiPreview("C:/song.mid");
+  expect(transport.invoke).toHaveBeenLastCalledWith("midi_preview", {
+    path: "C:/song.mid",
+  });
+  const request = {
+    previewId: "9007199254740993",
+    parts: [3, 0],
+    allowLossy: true,
+  };
+  await desktopClient.midiImport(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("midi_import", { request });
+});
 it("routes loop settings and seek ticks through the typed scoped commands", async () => {
   const request = { enabled: true, startTick: 96, endTick: 384 };
   await desktopClient.navigationEdit(request);
