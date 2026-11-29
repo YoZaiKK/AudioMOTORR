@@ -6,6 +6,8 @@ now includes clip/scene launching, a four-track arrangement timeline and an
 independent piano roll with a polyphonic sine instrument, channel automation and
 MIDI file exchange: import with part selection and note previews, and complete-song
 SMF1 export with explicit tempo-rounding review.
+Live MIDI input, reviewed MIDI takes and finite WAV input capture are now
+implemented; hardware-specific acceptance limits are recorded below.
 
 ## Current capabilities
 
@@ -18,6 +20,9 @@ SMF1 export with explicit tempo-rounding review.
 | Clips and scenes | Four rows × 16 clips, 16 scenes, Keep/Stop/Launch per row, step/beat/bar quantization, explicit launches and observed active/pending transitions.          |
 | MIDI import      | SMF 0/1 PPQN files, track/channel selection, note previews, bounded conversion and explicit acknowledgement of timing/message losses.                      |
 | MIDI export      | SMF1 with a conductor and four piano tracks/channels at 96 PPQN; full duration, silent rows, tempo-rounding review and exclusive output files.             |
+| MIDI performance | Explicit input port/channel/row, timestamped bounded input and the existing sine instrument; ignored-message, lateness and voice counters.                 |
+| MIDI recording   | Visual count-in, finite takes, 64 notes, explicit review/quantization/accept/discard and replacement of only the armed piano row.                          |
+| Audio capture    | Explicit input, finite float32 WAV, background disk writer, finish/cancel and captured-sample preparation; exact supported rate and mono/stereo.           |
 | Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                            |
 | Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                    |
 | Navigation       | Piano/arrangement song cursor, settled stopped/paused seeks, exact audition loops with fades and aligned automation. Full-song exports remain one pass.    |
@@ -27,14 +32,32 @@ SMF1 export with explicit tempo-rounding review.
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
-This is a groovebox/launcher foundation: recording, live MIDI input, plugins,
-resampling/time stretching remain future work. The
+This is a groovebox/launcher foundation with input/recording paths; plugin hosting,
+audio timeline editing, resampling and time stretching remain future work. The
 arrangement now has a four-track editor, saved regions, observed playback and
 full-song WAV export; see the [contract](docs/arrangement-contract.md) and
 [walkthrough](howToRunThis/13-arreglos.md).
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
+
+Actual input/recording controls in compiled Windows WebView2. MIDI discovery
+found no ports, so opening/recording MIDI stays gated. The Realtek microphone
+input is configured at its supported 48 kHz stereo format; **capture has not
+started (zero frames)**. Physical MIDI and microphone recording remain outside
+this acceptance. The deterministic take/sample fixture exercises the processing
+and persistence workflows separately.
+
+![Live MIDI input controls with explicit no-port status](docs/screenshots/recording-midi-1000.png)
+
+![Audio input capture controls configured before recording](docs/screenshots/recording-audio-1000.png)
+
+[MIDI at 360 pixels](docs/screenshots/recording-midi-360.png) ·
+[Audio at 360 pixels](docs/screenshots/recording-audio-360.png) ·
+[Capture evidence](docs/screenshots/recording-inputs.json) ·
+[Input/recording walkthrough](howToRunThis/19-entradas-y-grabacion.md) ·
+[Synthetic recorded project](docs/examples/recorded-take.json) ·
+[Synthetic input WAV](docs/examples/captured-input-synthetic.wav)
 
 Actual piano MIDI export in the compiled Windows Tauri/WebView2 application:
 review the complete song, inspect the encoded tempo and acknowledge rounding
@@ -113,6 +136,16 @@ sine instrument, independent song mode and note editing.
 
 ## Current status
 
+**Stages 19–21 implemented locally:** live MIDI adapter, timestamped sine monitoring,
+non-destructive MIDI takes and finite audio-input WAV capture, with typed desktop
+controls, CLI and manual-backend fixtures. JSON remains v6.
+Full local check, **120 frontend tests and 14 dedicated release tests** pass;
+the compiled GUI verifies input selection/error gates and matching offline exports.
+Native enumeration found
+no MIDI input ports; the Realtek input is stereo at 48 kHz. Physical keyboard and
+microphone/loopback recording are not claimed as accepted. [Contract](docs/recording-contract.md) ·
+[Walkthrough](howToRunThis/19-entradas-y-grabacion.md) · [Verification and limits](progress/etapas-19-21-entradas-grabacion.md).
+
 **Piano MIDI export verified locally (2026-11-28):** shared SMF1 export, explicit
 tempo-rounding review, CLI and typed desktop workflow, including silent-row
 reimport. Full check, **110 frontend tests and 16 release MIDI tests** passed.
@@ -130,7 +163,7 @@ sound. Same-pitch overlaps on one piano track block MIDI export until resolved.
 
 ## Next milestones
 
-The proposed order after MIDI file exchange is:
+The implementation order after MIDI file exchange is now recorded as:
 
 | Milestone            | Intended outcome                                                                 | Acceptance focus                                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -138,8 +171,9 @@ The proposed order after MIDI file exchange is:
 | 20 — MIDI recording  | Arm a piano track, record a take against the transport, then keep or discard it. | Deterministic event-to-tick conversion, explicit capacity/loop policy, atomic take acceptance and project/MIDI/WAV roundtrips.        |
 | 21 — Audio capture   | Select an audio input and record a finite WAV take.                              | Defined sample rate/channel/latency policy, disk writing outside the callback, overflow/error recovery and playable saved output.     |
 
-These are planning milestones; implementation has not started. Detailed phases
-and completion criteria are in the [current execution plan](progress/plan-siguientes-pasos.md).
+The three software paths are implemented locally; dedicated checks and physical
+acceptance are tracked in the [recording report](progress/etapas-19-21-entradas-grabacion.md).
+Detailed phases and completion criteria are in the [current execution plan](progress/plan-siguientes-pasos.md).
 Audio tracks/editing, effects, tempo maps, plugin hosting and time stretching
 follow later contract decisions. Historical listening requirements remain tracked
 in their own reports; publishing this increment does not close them.

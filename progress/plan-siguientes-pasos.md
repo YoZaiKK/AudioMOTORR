@@ -5,7 +5,29 @@ exportación SMF1 del piano implementada y verificada localmente, junto con CLI,
 IPC/panel y reimportación de pistas vacías. El usuario solicitó actualizar la
 documentación con imágenes y consolidar los cambios mediante commit y push.
 
-## Entrega actual — Intercambio de archivos MIDI
+**Continuación autorizada:** el usuario pidió ejecutar las tres etapas 19–21.
+Entrada MIDI, tomas y captura WAV tienen implementación local; ver
+[reporte de aceptación y límites físicos](etapas-19-21-entradas-grabacion.md).
+La exportación/documentación anterior quedó publicada en `ca4d7d6`.
+La aceptación de 19–21 queda acotada por la confirmación del usuario:
+**sin controlador, solo pruebas sintéticas y enumeración**. Las comprobaciones
+físicas se conservan como trabajo posterior, fuera de esta entrega acordada.
+
+## Entrega vigente — Etapas 19–21
+
+- [x] Adaptador de puertos MIDI, cola timestamped, instrumento y observación.
+- [x] Tomas MIDI acotadas con conteo, revisión, cuantización y aceptación atómica.
+- [x] Captura WAV finita con trabajador de disco y preparación como sample.
+- [x] Aplicación, CLI, DTOs/IPC/ACL, panel y fixture reproducible sin hardware.
+- [x] Pruebas dedicadas de notas/PCM, fallos y memoria de callback.
+- [ ] Aceptación física MIDI: no se inventariaron puertos/controladores.
+- [ ] Captura física/loopback de audio: no ejecutada en la aceptación automatizada.
+
+El check completo, build, GUI/paquete y evidencia de esta revisión se registran
+en el reporte propio. El cierre físico de 19.4/20.4/21.4 queda separado de la
+implementación y de las pruebas sintéticas; no se infiere escucha.
+
+## Entrega anterior — Intercambio de archivos MIDI
 
 - [x] Exportar notas, velocidad, tempo y duración completa en SMF1 a 96 PPQN.
 - [x] Mantener cuatro pistas/canales y silencio final; reimportar filas vacías.
@@ -19,10 +41,11 @@ y [registro de entrega](entrega-exportacion-midi.md). Los resultados remotos
 se atribuyen únicamente al SHA comprobado después del push. El paquete portable
 es un artefacto local, independiente de la publicación del código en Git.
 
-## Orden propuesto después del intercambio MIDI
+## Alcance ejecutado después del intercambio MIDI
 
-Las etapas 19–21 son propuestas de planificación. Esta solicitud actualiza el
-plan y publica la entrega existente; no inicia esas implementaciones.
+Las etapas 19–21 se propusieron al publicar el intercambio MIDI; el usuario
+autorizó después su ejecución. El código y la aceptación local se detallan en
+el reporte nuevo; las fases siguientes conservan los criterios definidos.
 
 | Etapa                     | Alcance                                                                                                     | Resultado esperado                                                                                 |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |

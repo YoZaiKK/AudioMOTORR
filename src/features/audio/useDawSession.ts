@@ -9,6 +9,11 @@ import {
   type LauncherObservation,
 } from "./launcher-observation";
 import type {
+  RecordingStatusDto,
+  MidiInputPortDto,
+  MidiMonitorRequestDto,
+  MidiTakeApplyDto,
+  AudioCaptureRequestDto,
   ApiError,
   AppInfoDto,
   CommandAcceptedDto,
@@ -65,6 +70,18 @@ export function useDawSession() {
   const [error, setError] = useState<ApiError | null>(null);
   const [connected, setConnected] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [recording, setRecording] = useState<RecordingStatusDto | null>(null);
+  const [midiInputs, setMidiInputs] = useState<MidiInputPortDto[]>([]);
+  const [audioInputs, setAudioInputs] = useState<OutputDeviceDto[]>([]);
+  const [inputsLoaded, setInputsLoaded] = useState(false);
+  const recordingGeneration = useRef(0),
+    recordingPolling = useRef(false);
+  const observeRecording = useCallback((value: RecordingStatusDto) => {
+    recordingGeneration.current++;
+    setRecording(value);
+  }, []);
+  const recordingActive =
+    !!recording?.midi.connected || recording?.audio.state === "recording";
   const [pending, setPending] = useState<string | null>(null);
   const [pattern, setPattern] = useState<PatternDto | null>(null);
   const [patternEdit, setPatternEdit] = useState<
@@ -283,6 +300,33 @@ export function useDawSession() {
       clearTimeout(timer);
     };
   }, [native, connected, preparation?.state, observePreparation]);
+  useEffect(() => {
+    if (!native || !connected || !recordingActive) return;
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const poll = async () => {
+      if (disposed) return;
+      if (!working.current && !recordingPolling.current) {
+        recordingPolling.current = true;
+        const generation = recordingGeneration.current;
+        try {
+          const next = await desktopClient.recordingStatus();
+          if (!disposed && generation === recordingGeneration.current)
+            observeRecording(next);
+        } catch (reason) {
+          if (!disposed) setError(apiError(reason));
+        } finally {
+          recordingPolling.current = false;
+        }
+      }
+      if (!disposed) timer = setTimeout(() => void poll(), 200);
+    };
+    timer = setTimeout(() => void poll(), 200);
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+    };
+  }, [native, connected, recordingActive, observeRecording]);
   const run = useCallback(
     async <T>(operation: () => Promise<T>, success: (value: T) => void) => {
       if (!native || working.current || !mounted.current) return;
@@ -408,7 +452,88 @@ export function useDawSession() {
       setBeatExport(null);
     }
   };
+  const recordingAction = (action: () => Promise<unknown>) =>
+    run(async () => {
+      await action();
+      return desktopClient.recordingStatus();
+    }, observeRecording);
   return {
+    recording,
+    midiInputs,
+    audioInputs,
+    inputsLoaded,
+    refreshInputs: () =>
+      run(
+        async () => {
+          const [midi, audio] = await Promise.all([
+            desktopClient.midiInputs(),
+            desktopClient.audioInputs(),
+          ]);
+          return { midi, audio };
+        },
+        ({ midi, audio }) => {
+          setMidiInputs(midi);
+          setAudioInputs(audio);
+          setInputsLoaded(true);
+        },
+      ),
+    refreshRecording: () =>
+      run(desktopClient.recordingStatus, observeRecording),
+    openMidiMonitor: (request: MidiMonitorRequestDto) =>
+      run(
+        async () => {
+          const snapshot = await desktopClient.openMidiMonitor(request);
+          return { snapshot, status: await desktopClient.recordingStatus() };
+        },
+        ({ snapshot, status }) => {
+          observe(snapshot);
+          observeRecording(status);
+        },
+      ),
+    startMidiTake: (countInBars: number) =>
+      recordingAction(() => desktopClient.startMidiTake(countInBars)),
+    finishMidiTake: () => recordingAction(desktopClient.finishMidiTake),
+    discardMidiTake: () => run(desktopClient.discardMidiTake, observeRecording),
+    applyMidiTake: (request: MidiTakeApplyDto) =>
+      run(
+        async () => {
+          documentGeneration.current++;
+          return {
+            document: await desktopClient.applyMidiTake(request),
+            status: await desktopClient.recordingStatus(),
+          };
+        },
+        ({ document, status }) => {
+          applyDocument(document, true);
+          observeRecording(status);
+        },
+      ),
+    closeMidiMonitor: () =>
+      run(
+        async () => {
+          await desktopClient.shutdown();
+          return {
+            snapshot: await desktopClient.snapshot(),
+            status: await desktopClient.recordingStatus(),
+          };
+        },
+        ({ snapshot, status }) => {
+          observe(snapshot);
+          observeRecording(status);
+        },
+      ),
+    startAudioCapture: (request: AudioCaptureRequestDto) =>
+      recordingAction(() => desktopClient.startAudioCapture(request)),
+    finishAudioCapture: () => recordingAction(desktopClient.finishAudioCapture),
+    cancelAudioCapture: () => recordingAction(desktopClient.cancelAudioCapture),
+    prepareCapturedSample: (slot: number) =>
+      run(
+        () => desktopClient.prepareCapturedSample(slot),
+        (next) => {
+          observePreparation(next);
+          syncDocument();
+        },
+      ),
     seekObservation,
     previewMidiExport: () => run(desktopClient.midiExportPreview, () => {}),
     exportMidi: (request: MidiExportRequestDto) =>

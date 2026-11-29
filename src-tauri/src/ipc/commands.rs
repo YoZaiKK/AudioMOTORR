@@ -151,7 +151,7 @@ pub async fn initialize_project_sampler(
     .await
 }
 
-async fn with_app<T: Send + 'static>(
+pub(super) async fn with_app<T: Send + 'static>(
     state: State<'_, Arc<DesktopState>>,
     action: impl FnOnce(&mut daw_app::Application) -> daw_app::Result<T> + Send + 'static,
 ) -> Result<T, ApiError> {

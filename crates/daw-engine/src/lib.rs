@@ -365,6 +365,39 @@ impl AudioEngine {
         ));
         Ok(engine)
     }
+    /// Empty instrument for input monitoring. Its transport runs without a finite
+    /// navigation cursor; the performance recorder owns its bounded take clock.
+    pub fn with_live_piano(
+        config: EngineConfig,
+        tempo: Tempo,
+        settings: MixerSettings,
+    ) -> Result<Self, daw_domain::PianoError> {
+        let mut engine = Self::with_piano_roll(config, tempo, settings, PianoRoll::default())?;
+        engine.navigation = None;
+        Ok(engine)
+    }
+    pub fn live_piano_note(
+        &mut self,
+        row: u8,
+        channel: u8,
+        pitch: u8,
+        velocity: u8,
+    ) -> Result<bool, daw_domain::PianoError> {
+        self.piano_roll
+            .as_mut()
+            .ok_or(daw_domain::PianoError)?
+            .live_note(row, channel, pitch, velocity)
+    }
+    pub fn release_live_piano(&mut self) {
+        if let Some(piano) = &mut self.piano_roll {
+            piano.release_live();
+        }
+    }
+    pub fn restart_live_piano(&mut self) {
+        self.reset_sources();
+        self.state.transport_frames = 0;
+        self.apply_command(EngineCommand::Play);
+    }
     pub fn with_automation(self, document: Automation) -> Result<Self, MixerControlError> {
         self.with_automation_limit(document, None)
     }

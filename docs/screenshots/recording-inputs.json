@@ -1,0 +1,112 @@
+{
+  "recorded_utc": "2026-11-29T00:10:18.450Z",
+  "runtime": "Actual bundled Windows Tauri/WebView2 debug",
+  "user_accepted_scope": "Sin controlador; solo pruebas sintéticas y enumeración. No physical microphone or MIDI recording.",
+  "scope": "Real input discovery, empty-MIDI gates, supported audio selection, existing-WAV rejection before opening microphone, missing-device cleanup, portable recorded fixture and GUI/CLI WAV equality. No physical MIDI performance or microphone recording.",
+  "executable_sha256": "7a2b31e394fe7f9a60e70a2db24f6f28096e9e73a7021e35a3ef60a7f6e5c4b5",
+  "cli_sha256": "0b6a79384398f9778fe816b3b9fef5c57df9650e0e147be3322738434303a21a",
+  "fixture_sha256": "12dd984483a4af1fcefe1e84b2cd536052fd4f239229b8f328cc35a716043bbd",
+  "midi_ports": [],
+  "audio_inputs": [
+    {
+      "id": "wasapi:{0.0.1.00000000}.{30c83ec3-a51c-40e0-acf4-a341d1348bdb}",
+      "name": "Microphone Array (2- Realtek(R) Audio)",
+      "isDefault": true,
+      "configs": [
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f32"
+        }
+      ]
+    }
+  ],
+  "physical_capture_frames": "0",
+  "captures": [
+    {
+      "path": "docs/screenshots/recording-midi-1000.png",
+      "sha256": "de28ae8bf38bc52271a1b9120a5800a71f627b862eefe3a3d70c29f47be7252a",
+      "layout": {
+        "top": 5716,
+        "height": 478,
+        "width": 1000,
+        "pageWidth": 985
+      },
+      "visible": {
+        "top": 8.75,
+        "bottom": 469.84375,
+        "height": 478
+      }
+    },
+    {
+      "path": "docs/screenshots/recording-midi-360.png",
+      "sha256": "eced0303230d591a0739930d7018001fbffcfdd99e23bcd09582d6ad77827154",
+      "layout": {
+        "top": 8099,
+        "height": 957,
+        "width": 360,
+        "pageWidth": 345
+      },
+      "visible": {
+        "top": 8.625,
+        "bottom": 949.46875,
+        "height": 957
+      }
+    },
+    {
+      "path": "docs/screenshots/recording-audio-1000.png",
+      "sha256": "8e98798b41de6f3cbddb2573ba29772085c1c9f418a5b61baa5faa3377121670",
+      "layout": {
+        "top": 6702,
+        "height": 736,
+        "width": 1000,
+        "pageWidth": 985
+      },
+      "visible": {
+        "top": 8.15625,
+        "bottom": 727.84375,
+        "height": 736
+      }
+    },
+    {
+      "path": "docs/screenshots/recording-audio-360.png",
+      "sha256": "1258eb64677dabf4fa3b3bffdd5a89e3d9eb2e9501c8d170bb4230b78dd7ae03",
+      "layout": {
+        "top": 10015,
+        "height": 1261,
+        "width": 360,
+        "pageWidth": 345
+      },
+      "visible": {
+        "top": 8.125,
+        "bottom": 1252.96875,
+        "height": 1261
+      }
+    }
+  ]
+}

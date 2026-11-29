@@ -1,5 +1,8 @@
 # Cómo ejecutar y comprobar AudioMOTORR
 
+[Entradas y grabación](19-entradas-y-grabacion.md): MIDI en vivo, tomas revisables
+del piano y captura de audio WAV. Incluye controles, comandos y fixture sin hardware.
+
 Actualización de intercambio de notas: [exportar el piano a MIDI](18-exportacion-midi.md),
 con ejemplo de reimportación que conserva pistas vacías y silencio final.
 

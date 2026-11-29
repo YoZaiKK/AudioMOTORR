@@ -10,6 +10,37 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 vi.mock("@tauri-apps/api/event", () => ({ listen: transport.listen }));
 import { desktopClient } from "./desktop-client";
+it("routes explicit recording/capture operations and preserves take identity strings", async () => {
+  await desktopClient.midiInputs();
+  expect(transport.invoke).toHaveBeenLastCalledWith(
+    "list_midi_inputs",
+    undefined,
+  );
+  await desktopClient.audioInputs();
+  expect(transport.invoke).toHaveBeenLastCalledWith(
+    "list_audio_inputs",
+    undefined,
+  );
+  await desktopClient.recordingStatus();
+  expect(transport.invoke).toHaveBeenLastCalledWith(
+    "get_recording_status",
+    undefined,
+  );
+  const request = { takeId: "9007199254740993", quantizeTicks: 24 };
+  await desktopClient.applyMidiTake(request);
+  expect(transport.invoke).toHaveBeenLastCalledWith("midi_take_apply", {
+    request,
+  });
+  await desktopClient.startMidiTake(2);
+  expect(transport.invoke).toHaveBeenLastCalledWith("midi_take_start", {
+    request: { countInBars: 2 },
+  });
+  await desktopClient.cancelAudioCapture();
+  expect(transport.invoke).toHaveBeenLastCalledWith(
+    "audio_capture_cancel",
+    undefined,
+  );
+});
 it("routes MIDI export preview and explicit rounding through scoped commands", async () => {
   await desktopClient.midiExportPreview();
   expect(transport.invoke).toHaveBeenLastCalledWith(

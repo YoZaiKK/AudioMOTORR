@@ -8,6 +8,8 @@ mod midi_export_dto;
 mod navigation_dto;
 mod piano_dto;
 mod project_dto;
+mod recording_commands;
+mod recording_dto;
 pub mod state;
 
 mod command_names;
@@ -20,6 +22,18 @@ pub fn configure<R: tauri::Runtime>(
     builder
         .manage(state)
         .invoke_handler(tauri::generate_handler![
+            recording_commands::list_midi_inputs,
+            recording_commands::list_audio_inputs,
+            recording_commands::get_recording_status,
+            recording_commands::midi_monitor_open,
+            recording_commands::midi_take_start,
+            recording_commands::midi_take_finish,
+            recording_commands::midi_take_discard,
+            recording_commands::midi_take_apply,
+            recording_commands::audio_capture_start,
+            recording_commands::audio_capture_finish,
+            recording_commands::audio_capture_cancel,
+            recording_commands::audio_capture_prepare,
             commands::midi_export_preview,
             commands::midi_export,
             commands::midi_preview,

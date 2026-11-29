@@ -1,0 +1,635 @@
+{
+  "recorded_utc": "2026-11-29T00:47:26.880Z",
+  "base_commit": "ca4d7d68ad3149c8993033c9eb85781150e1195b",
+  "state": "Pre-commit local acceptance snapshot; no hosted CI inferred.",
+  "user_scope": "Sin controlador; solo pruebas sintéticas y enumeración. No physical input recording.",
+  "implementation": [
+    "19 live MIDI input",
+    "20 reviewed piano MIDI takes",
+    "21 finite input WAV capture"
+  ],
+  "runs": [
+    {
+      "exit_code": 0,
+      "command": "npm run check",
+      "started_utc": "2026-11-29T00:11:26.1443713Z",
+      "finished_utc": "2026-11-29T00:16:03.5177497Z",
+      "log": "target/stages19-21/check-complete.log",
+      "log_sha256": "1936d54a5e1a814cd460de870d69228a02a974b1beba830b78d038d442c1dd80"
+    },
+    {
+      "exit_code": 0,
+      "command": "release recording contracts plus MIDI/capture processing memory",
+      "started_utc": "2026-11-29T00:06:54.2194031Z",
+      "finished_utc": "2026-11-29T00:08:19.5030180Z",
+      "log": "target/stages19-21/release-final.log",
+      "log_sha256": "4699f5731a0888a681e61413f3e1b815470e3ddb0272a8e3e68a79e57b280806"
+    },
+    {
+      "exit_code": 0,
+      "command": "npm run desktop:build -- --debug --no-bundle",
+      "started_utc": "2026-11-29T00:08:45.9538856Z",
+      "finished_utc": "2026-11-29T00:09:11.0860322Z",
+      "log": "target/stages19-21/build-final.log",
+      "log_sha256": "92dfd959898804e57f4eafeb2aa38af06dfeaf10c48fb86e7cad9d26692892ed"
+    }
+  ],
+  "frontend_tests": 120,
+  "release_contract_tests": 10,
+  "release_processing_tests": 4,
+  "physical_midi_ports": [],
+  "physical_audio_input_inventory": [
+    {
+      "id": "wasapi:{0.0.1.00000000}.{30c83ec3-a51c-40e0-acf4-a341d1348bdb}",
+      "name": "Microphone Array (2- Realtek(R) Audio)",
+      "isDefault": true,
+      "configs": [
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "u8"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i16"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i24"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "i32"
+        },
+        {
+          "channels": 2,
+          "minSampleRate": 48000,
+          "maxSampleRate": 48000,
+          "sampleFormat": "f32"
+        }
+      ]
+    }
+  ],
+  "physical_capture_frames": "0",
+  "fixture": {
+    "backend": "manual deterministic fixture; no physical MIDI or microphone",
+    "capture": {
+      "channels": 2,
+      "droppedSamples": "0",
+      "frames": "2048",
+      "peak": 0.25,
+      "sampleRate": 8000
+    },
+    "closedHeld": 1,
+    "countInBars": 1,
+    "notes": [
+      {
+        "length": 96,
+        "pitch": 60,
+        "start": 0,
+        "velocity": 100
+      },
+      {
+        "length": 48,
+        "pitch": 64,
+        "start": 144,
+        "velocity": 80
+      },
+      {
+        "length": 96,
+        "pitch": 67,
+        "start": 288,
+        "velocity": 90
+      }
+    ],
+    "portableProject": "target/stages19-21/fixture\\recorded-with-capture.json",
+    "row": 2,
+    "takeId": "3"
+  },
+  "desktop": {
+    "path": "target/stages19-21/desktop/latest.json",
+    "sha256": "95136be374af722a9d4ac18ea6ab0084b3c249b6dd9ad1e63792bc8ac3ae5d6f",
+    "executable_sha256": "7a2b31e394fe7f9a60e70a2db24f6f28096e9e73a7021e35a3ef60a7f6e5c4b5",
+    "cli_sha256": "0b6a79384398f9778fe816b3b9fef5c57df9650e0e147be3322738434303a21a",
+    "wav": {
+      "bytes": 769988,
+      "sha256": "63289222e1e036c74e7c34a4e324e788aa414eff716489a0ff0847f3f0df0053"
+    },
+    "captures": [
+      {
+        "path": "docs/screenshots/recording-midi-1000.png",
+        "sha256": "de28ae8bf38bc52271a1b9120a5800a71f627b862eefe3a3d70c29f47be7252a",
+        "layout": {
+          "top": 5716,
+          "height": 478,
+          "width": 1000,
+          "pageWidth": 985
+        },
+        "visible": {
+          "top": 8.75,
+          "bottom": 469.84375,
+          "height": 478
+        }
+      },
+      {
+        "path": "docs/screenshots/recording-midi-360.png",
+        "sha256": "eced0303230d591a0739930d7018001fbffcfdd99e23bcd09582d6ad77827154",
+        "layout": {
+          "top": 8099,
+          "height": 957,
+          "width": 360,
+          "pageWidth": 345
+        },
+        "visible": {
+          "top": 8.625,
+          "bottom": 949.46875,
+          "height": 957
+        }
+      },
+      {
+        "path": "docs/screenshots/recording-audio-1000.png",
+        "sha256": "8e98798b41de6f3cbddb2573ba29772085c1c9f418a5b61baa5faa3377121670",
+        "layout": {
+          "top": 6702,
+          "height": 736,
+          "width": 1000,
+          "pageWidth": 985
+        },
+        "visible": {
+          "top": 8.15625,
+          "bottom": 727.84375,
+          "height": 736
+        }
+      },
+      {
+        "path": "docs/screenshots/recording-audio-360.png",
+        "sha256": "1258eb64677dabf4fa3b3bffdd5a89e3d9eb2e9501c8d170bb4230b78dd7ae03",
+        "layout": {
+          "top": 10015,
+          "height": 1261,
+          "width": 360,
+          "pageWidth": 345
+        },
+        "visible": {
+          "top": 8.125,
+          "bottom": 1252.96875,
+          "height": 1261
+        }
+      }
+    ]
+  },
+  "package": {
+    "recorded_utc": "2026-11-29T00:17:35.603Z",
+    "archive": "C:\\proyectos\\rust\\MOTORUST\\target\\stages19-21\\AudioMOTORR-input-recording-preview-win-x64.zip",
+    "archive_bytes": 6467566,
+    "archive_sha256": "87514889cde984cac3d27ed04b870230fe8ad37f46ce79dba5e08d34711e2310",
+    "extracted_path": "C:\\proyectos\\rust\\MOTORUST\\target\\stages19-21\\package extracted with spaces",
+    "verified_files": 25,
+    "files": [
+      {
+        "path": "daw-cli.exe",
+        "bytes": 2786816,
+        "sha256": "0b6a79384398f9778fe816b3b9fef5c57df9650e0e147be3322738434303a21a"
+      },
+      {
+        "path": "docs/examples/captured-input-synthetic.wav",
+        "bytes": 16452,
+        "sha256": "330f78b640b12320de6f5dbc3c59daacce6d8714f2f44460ca3ac215b5183692"
+      },
+      {
+        "path": "docs/examples/recorded-take.json",
+        "bytes": 16125,
+        "sha256": "12dd984483a4af1fcefe1e84b2cd536052fd4f239229b8f328cc35a716043bbd"
+      },
+      {
+        "path": "docs/examples/recorded-take.mid",
+        "bytes": 189,
+        "sha256": "08e86c931f29a3b1b41ad8b9b6b16aa1037bb07ee3a9a852c5aeba0f983d351b"
+      },
+      {
+        "path": "docs/recording-contract.md",
+        "bytes": 8718,
+        "sha256": "664a165c51cd0cd27c7821b7f416b9aca04256d8be4f6b5c6c54438c8dad6aa6"
+      },
+      {
+        "path": "docs/screenshots/recording-audio-1000.png",
+        "bytes": 48982,
+        "sha256": "8e98798b41de6f3cbddb2573ba29772085c1c9f418a5b61baa5faa3377121670"
+      },
+      {
+        "path": "docs/screenshots/recording-audio-360.png",
+        "bytes": 47480,
+        "sha256": "1258eb64677dabf4fa3b3bffdd5a89e3d9eb2e9501c8d170bb4230b78dd7ae03"
+      },
+      {
+        "path": "docs/screenshots/recording-midi-1000.png",
+        "bytes": 30253,
+        "sha256": "de28ae8bf38bc52271a1b9120a5800a71f627b862eefe3a3d70c29f47be7252a"
+      },
+      {
+        "path": "docs/screenshots/recording-midi-360.png",
+        "bytes": 34090,
+        "sha256": "eced0303230d591a0739930d7018001fbffcfdd99e23bcd09582d6ad77827154"
+      },
+      {
+        "path": "examples/recording-fixture/audiomotorr-assets-4856-2/slot-3.wav",
+        "bytes": 16452,
+        "sha256": "330f78b640b12320de6f5dbc3c59daacce6d8714f2f44460ca3ac215b5183692"
+      },
+      {
+        "path": "examples/recording-fixture/before.json",
+        "bytes": 16050,
+        "sha256": "873a342bbefee0f523f6a5a8ddeb03a5d77add3d7f81058910e0c0ce77b6c54f"
+      },
+      {
+        "path": "examples/recording-fixture/captured.wav",
+        "bytes": 16452,
+        "sha256": "330f78b640b12320de6f5dbc3c59daacce6d8714f2f44460ca3ac215b5183692"
+      },
+      {
+        "path": "examples/recording-fixture/recorded-with-capture.json",
+        "bytes": 16291,
+        "sha256": "f7329905765c70c34e13c6c262b8cb6a10bf0d225af5c63d9c6a24f18eff35e7"
+      },
+      {
+        "path": "examples/recording-fixture/recorded.json",
+        "bytes": 16257,
+        "sha256": "e9ea9cd1a0ce0643ff650d64f86c882828ddced448292cc11f42ebe64f60f17c"
+      },
+      {
+        "path": "examples/recording-fixture/recorded.mid",
+        "bytes": 189,
+        "sha256": "08e86c931f29a3b1b41ad8b9b6b16aa1037bb07ee3a9a852c5aeba0f983d351b"
+      },
+      {
+        "path": "examples/recording-fixture/verification.json",
+        "bytes": 651,
+        "sha256": "b60ec52d0cec170c3b70c0feffd3838b41f23cae5e5e92b96348d07c88900b82"
+      },
+      {
+        "path": "howToRunThis/19-entradas-y-grabacion.md",
+        "bytes": 4894,
+        "sha256": "f6e85e7c3493f51a9894d56813e662933848fae9bc8413d4eeb7771a63cdcfa4"
+      },
+      {
+        "path": "LEEME.txt",
+        "bytes": 1062,
+        "sha256": "a556bde1af0ff3b41601503a9654cc15462f38fb69c308beed36bea506e9d61a"
+      },
+      {
+        "path": "progress/etapas-19-21-entradas-grabacion.md",
+        "bytes": 10036,
+        "sha256": "b66ac7cfe49168450944829f7cb99e36ee46abdf980c72bbc9d68825fae7d940"
+      },
+      {
+        "path": "rust-daw-desktop.exe",
+        "bytes": 17880064,
+        "sha256": "7a2b31e394fe7f9a60e70a2db24f6f28096e9e73a7021e35a3ef60a7f6e5c4b5"
+      },
+      {
+        "path": "verification/build-final-result.json",
+        "bytes": 202,
+        "sha256": "ce29b0e4dea62af3ed605a4545a78cf2c4e1051ae85afcb4f839e03c0b752b22"
+      },
+      {
+        "path": "verification/check-complete-result.json",
+        "bytes": 171,
+        "sha256": "d98d76254e77722d12410d6010fe76df35daf52a6653b4f95c93249cf5fe2646"
+      },
+      {
+        "path": "verification/desktop.json",
+        "bytes": 23695,
+        "sha256": "95136be374af722a9d4ac18ea6ab0084b3c249b6dd9ad1e63792bc8ac3ae5d6f"
+      },
+      {
+        "path": "verification/release-final-result.json",
+        "bytes": 221,
+        "sha256": "c4907db4000123d42697ac69c47d0b098b223a384155c3bfe5184ceb6446020d"
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "bytes": 2475,
+        "sha256": "6f202426d4b6d57c990db05326e60e0c1a41b6ad7313113d0f5dc8aa23279c3e"
+      }
+    ],
+    "extracted_gui_cli": true,
+    "extracted_acceptance_sha256": "2d8215bb69f537813241e63a53ea92be0d01a3f53ce3c6435b38cda122e5acd6"
+  },
+  "cargo_lock_change": "Pinned midir 0.11.2 and optional native backend dependencies; hound reused for WAV capture.",
+  "package_lock_unchanged": true,
+  "local_document_links_checked": 658,
+  "sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 6016,
+      "sha256": "214a687de35778b2694264dd0533fddb23d2d074803c13018f63b8a1c3a0938a"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 115160,
+      "sha256": "db8179c3cd59c973c5341b62844f53a199dae9b94d404c5ff9e2fe1b4086a4bb"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 964,
+      "sha256": "7d52df84441c20db05fa092288eafd7d7c47b4bf43145a624c165f5119cb3386"
+    },
+    {
+      "path": "README.md",
+      "bytes": 66311,
+      "sha256": "fb793c8e2b59e01ad06511fa4b88f40fb75f3d164a61ede64d0830ae79cad7d7"
+    },
+    {
+      "path": "crates/daw-app/Cargo.toml",
+      "bytes": 532,
+      "sha256": "9b4cf47964d81161923fc0d1b5a0f48d60d33fac25d861ac33241bc05fc8430d"
+    },
+    {
+      "path": "crates/daw-app/src/lib.rs",
+      "bytes": 6558,
+      "sha256": "e58cfdebdca80ef770ae4c33b6246a19194c99ab979527e0d925b9535680586a"
+    },
+    {
+      "path": "crates/daw-app/src/recording.rs",
+      "bytes": 8528,
+      "sha256": "70b0d90a4e86a715167d484ecba5e929094d79e4bf3fa03c103e3a468f4242ab"
+    },
+    {
+      "path": "crates/daw-app/tests/recording_contract.rs",
+      "bytes": 6448,
+      "sha256": "d7207040f08719b73f15fda86a6355c4d7906877171b6d395700ad14cfac3065"
+    },
+    {
+      "path": "crates/daw-audio/Cargo.toml",
+      "bytes": 582,
+      "sha256": "03b77e92415a0d0ea3d7fcb76db9d0683b6e539bf47c7e43a1ef384fe8e832b4"
+    },
+    {
+      "path": "crates/daw-audio/src/capture.rs",
+      "bytes": 21249,
+      "sha256": "f4a4c5986a4308b75990d3fb2b3040d3f5bb5d43f3fb4793e9a17e98c42437ea"
+    },
+    {
+      "path": "crates/daw-audio/src/lib.rs",
+      "bytes": 10688,
+      "sha256": "2a0739a4492441a82c6c00b89f246020e5e9079b738983d476f662c12808b30a"
+    },
+    {
+      "path": "crates/daw-audio/src/performance.rs",
+      "bytes": 20075,
+      "sha256": "7da55101064c0530eb2fe78090b0dfe9c00f1bf8474075644a0c2637cfb92392"
+    },
+    {
+      "path": "crates/daw-audio/src/realtime.rs",
+      "bytes": 25165,
+      "sha256": "7a48a5239f9f3178d9f0081e7c4da5384a50c4f252d68d5c5884067a58e75595"
+    },
+    {
+      "path": "crates/daw-audio/src/realtime_performance_tests.rs",
+      "bytes": 3917,
+      "sha256": "9acd318f890af6fa8eebe9275a4c5ad1805f333a276c42071b1a377d5d691052"
+    },
+    {
+      "path": "crates/daw-audio/src/service.rs",
+      "bytes": 55393,
+      "sha256": "3170794ec35e48c520f0057f0a8a1c60dac8a2e1d1f14db0289a96c80ade2099"
+    },
+    {
+      "path": "crates/daw-audio/src/service_performance.rs",
+      "bytes": 3029,
+      "sha256": "ff807a2ffc67c83c86da7f25efdaafb3ee01e7a7d6ca916a71c29ff16ec957bc"
+    },
+    {
+      "path": "crates/daw-audio/tests/capture_contract.rs",
+      "bytes": 4832,
+      "sha256": "c2ebbb8d74976c0455670b56898405bbc3804aeb363d3da591c26302973a0b25"
+    },
+    {
+      "path": "crates/daw-audio/tests/performance_contract.rs",
+      "bytes": 5772,
+      "sha256": "821f870d2d9910a79366d65b2a9b9579514e649fb0393e3f82816ee12b987308"
+    },
+    {
+      "path": "crates/daw-cli/Cargo.toml",
+      "bytes": 668,
+      "sha256": "08272e0a8807f3243fcca66dfe1d99761c06b1e8e0bf45e825227a60baafa336"
+    },
+    {
+      "path": "crates/daw-cli/examples/recording_fixture.rs",
+      "bytes": 4912,
+      "sha256": "73f6af7d2c24f93b735276e88eaa20dfb2289e1766b55f6bc8e900a8eac84a77"
+    },
+    {
+      "path": "crates/daw-cli/src/main.rs",
+      "bytes": 19246,
+      "sha256": "7cb1b476f9dc944893ccbfac739e74b325f385b95bca2b0eb2a82b3f5463b165"
+    },
+    {
+      "path": "crates/daw-cli/src/recording_commands.rs",
+      "bytes": 8882,
+      "sha256": "5b7fde7fed80cb6a69c0f246a92cf27638774f8b9d2a3e9b39bebaf5fc22e472"
+    },
+    {
+      "path": "crates/daw-cli/tests/recording_contract.rs",
+      "bytes": 1776,
+      "sha256": "c16e4c3a1dc8d16b125f56d935e15fd81c4a8c3975d002c998062b0257ed92f6"
+    },
+    {
+      "path": "crates/daw-engine/src/lib.rs",
+      "bytes": 40264,
+      "sha256": "bd60cccc79457188773c037eeb8b4ef1cc3b62b1247e166bff2d2d4d3cafc617"
+    },
+    {
+      "path": "crates/daw-engine/src/piano.rs",
+      "bytes": 9306,
+      "sha256": "635a51d9934bca0dead5e61c245644dc54a2cfd0869e4563de9989f998dd79e3"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 14088,
+      "sha256": "6de6dcecb73a1e203f4310f9284fcd6e58f41e8320f3e3b384a9a030ed2e39c0"
+    },
+    {
+      "path": "docs/examples/captured-input-synthetic.wav",
+      "bytes": 16452,
+      "sha256": "330f78b640b12320de6f5dbc3c59daacce6d8714f2f44460ca3ac215b5183692"
+    },
+    {
+      "path": "docs/examples/recorded-take.json",
+      "bytes": 16125,
+      "sha256": "12dd984483a4af1fcefe1e84b2cd536052fd4f239229b8f328cc35a716043bbd"
+    },
+    {
+      "path": "docs/examples/recorded-take.mid",
+      "bytes": 189,
+      "sha256": "08e86c931f29a3b1b41ad8b9b6b16aa1037bb07ee3a9a852c5aeba0f983d351b"
+    },
+    {
+      "path": "docs/recording-contract.md",
+      "bytes": 8718,
+      "sha256": "664a165c51cd0cd27c7821b7f416b9aca04256d8be4f6b5c6c54438c8dad6aa6"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 36025,
+      "sha256": "f1da6c199f2161e431c073ee1e036b41ecde78f7e21c919460fc0283e313a15c"
+    },
+    {
+      "path": "docs/screenshots/recording-audio-1000.png",
+      "bytes": 48982,
+      "sha256": "8e98798b41de6f3cbddb2573ba29772085c1c9f418a5b61baa5faa3377121670"
+    },
+    {
+      "path": "docs/screenshots/recording-audio-360.png",
+      "bytes": 47480,
+      "sha256": "1258eb64677dabf4fa3b3bffdd5a89e3d9eb2e9501c8d170bb4230b78dd7ae03"
+    },
+    {
+      "path": "docs/screenshots/recording-inputs.json",
+      "bytes": 3285,
+      "sha256": "6d9b97a659c76d93bd2091e097b73d8bd2db2331a764899a71e51b456f5b542f"
+    },
+    {
+      "path": "docs/screenshots/recording-midi-1000.png",
+      "bytes": 30253,
+      "sha256": "de28ae8bf38bc52271a1b9120a5800a71f627b862eefe3a3d70c29f47be7252a"
+    },
+    {
+      "path": "docs/screenshots/recording-midi-360.png",
+      "bytes": 34090,
+      "sha256": "eced0303230d591a0739930d7018001fbffcfdd99e23bcd09582d6ad77827154"
+    },
+    {
+      "path": "howToRunThis/19-entradas-y-grabacion.md",
+      "bytes": 4894,
+      "sha256": "f6e85e7c3493f51a9894d56813e662933848fae9bc8413d4eeb7771a63cdcfa4"
+    },
+    {
+      "path": "howToRunThis/README.md",
+      "bytes": 7992,
+      "sha256": "c33dd69f5bcc531f19f279e0d5c1d43210eafa7f59d38900dbac962c90727048"
+    },
+    {
+      "path": "progress/checklist.md",
+      "bytes": 31256,
+      "sha256": "a62b0a205fffceb6d516d045cb41e1f2521f91e0487cf2236f411158c33629e4"
+    },
+    {
+      "path": "progress/estado-y-siguiente-etapa.md",
+      "bytes": 32176,
+      "sha256": "91513370bd9fd0e0026f2e8da26c0deb4d61b07b0079d78d4cfcd5f895c185ef"
+    },
+    {
+      "path": "progress/etapas-19-21-entradas-grabacion.md",
+      "bytes": 10036,
+      "sha256": "b66ac7cfe49168450944829f7cb99e36ee46abdf980c72bbc9d68825fae7d940"
+    },
+    {
+      "path": "progress/plan-siguientes-pasos.md",
+      "bytes": 37125,
+      "sha256": "4911fdec1eed145b790dfb8605e11a91911e6bb82e63e1a9bba4f30199a1b02f"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "bytes": 702,
+      "sha256": "cc77bb4d2b16c5fdfefb4b581ca056c6f0e953dcfaab2afe6147830d7c05e141"
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "bytes": 2187,
+      "sha256": "f03691da581a09908f3132fc5774b7057614cef947d0edf6f1dc83ced8e50b19"
+    },
+    {
+      "path": "src-tauri/src/ipc/command_names.rs",
+      "bytes": 1571,
+      "sha256": "be04ee028aa64dbedc41127c99f0814f0718e144ff0a8e34409ea30e6c26ba2d"
+    },
+    {
+      "path": "src-tauri/src/ipc/commands.rs",
+      "bytes": 15742,
+      "sha256": "e3d663bf99fc18d24efd1f69f79914bcf7692f81f08a677d940ed14deeec54a8"
+    },
+    {
+      "path": "src-tauri/src/ipc/dto.rs",
+      "bytes": 26051,
+      "sha256": "0b4e6cae955cb12339b9e8aa7087a567cd987391641568957591619e0df9847c"
+    },
+    {
+      "path": "src-tauri/src/ipc/mod.rs",
+      "bytes": 3144,
+      "sha256": "ce8b68574e89f92d3764cac645c8156cb6ae41b0d1057d68c2255ceadd129aa5"
+    },
+    {
+      "path": "src-tauri/src/ipc/recording_commands.rs",
+      "bytes": 5232,
+      "sha256": "06bbced80676577030163887f678390437d484e8db2d7ad75420113f22fdf94f"
+    },
+    {
+      "path": "src-tauri/src/ipc/recording_dto.rs",
+      "bytes": 6736,
+      "sha256": "409c4fb412b4b2df5f5355a5d37e90b352372ccd38755a8cf06bd97f6e05eb6d"
+    },
+    {
+      "path": "src-tauri/tests/ipc_contract.rs",
+      "bytes": 19847,
+      "sha256": "8aff5905c8b822ca231a233a53eb1c7db9055fcbbf8c2490b4426783168854d3"
+    },
+    {
+      "path": "src-tauri/tests/recording_ipc_contract.rs",
+      "bytes": 6521,
+      "sha256": "557d0ab08a35591bba0bd7ca571a9eaa86f7dee31f46205f94681d05f022faa4"
+    },
+    {
+      "path": "src/app/App.test.tsx",
+      "bytes": 108647,
+      "sha256": "1f5d03b3fcf15acc886de1394d7e5fda052528dc17c5513e72a426043453a5bd"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "bytes": 4149,
+      "sha256": "bde0b999dafc4c8e95eb5ad8440734d39f42b0f03fdddf9dabd1117894ab3c52"
+    },
+    {
+      "path": "src/app/styles.css",
+      "bytes": 10448,
+      "sha256": "faf3322498d64b9da1ea1b0bebb8679b1c6fbd65b3561d826ddf58d115ca6b2e"
+    },
+    {
+      "path": "src/features/audio/RecordingPanel.test.tsx",
+      "bytes": 8956,
+      "sha256": "6b053fe9c8bfb2715686725b21b784079edb046f0daba6feb8950a8c0d6cf311"
+    },
+    {
+      "path": "src/features/audio/RecordingPanel.tsx",
+      "bytes": 16186,
+      "sha256": "f2d5f3a16ade6ddbe1add0e6e47cb2c9a42a237b3fdbb089df5022ed90c66269"
+    },
+    {
+      "path": "src/features/audio/useDawSession.ts",
+      "bytes": 28181,
+      "sha256": "9e11ada9b8bb17ac6a033283c614cfdb9ade74b55e08bf539d6d80ff7e11e58a"
+    },
+    {
+      "path": "src/shared/api/desktop-client.test.ts",
+      "bytes": 12243,
+      "sha256": "57ad75dbe44a597edde9ea59646fa289af4e4265ae62667e4d8e209a1ac10a7e"
+    },
+    {
+      "path": "src/shared/api/desktop-client.ts",
+      "bytes": 8437,
+      "sha256": "eb86960db8d18924b4a5d94c7e2a939b10b1942ed8cad43ac4daf53803f20de6"
+    },
+    {
+      "path": "src/shared/api/generated/api.ts",
+      "bytes": 26616,
+      "sha256": "e9710ba2d374163a07903f8e1d725020d8ed2309ace5408a7edeaba684297715"
+    }
+  ]
+}

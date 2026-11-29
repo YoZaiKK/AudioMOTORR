@@ -5,6 +5,7 @@ mod automation;
 pub mod midi;
 mod navigation;
 mod piano;
+pub mod recording;
 pub use daw_domain::{LoopSettings, NavigationError};
 pub use daw_engine::{NavigationSnapshot, SeekReport};
 mod project_automation_document;
@@ -50,10 +51,12 @@ pub struct ProjectSummary {
 }
 
 pub struct Application {
+    pending_midi_take: Option<(u64, Project)>,
     midi_preview: Option<midi::MidiPreview>,
     next_midi_preview: u64,
     project: Project,
     audio: daw_audio::AudioService,
+    capture: daw_audio::capture::AudioCapture,
     samples: sampler_session::SamplePreparation,
     project_path: Option<std::path::PathBuf>,
     saved_project: Option<Project>,
@@ -64,6 +67,8 @@ pub struct Application {
 impl Application {
     pub fn new() -> Result<Self> {
         Ok(Self {
+            capture: Default::default(),
+            pending_midi_take: None,
             midi_preview: None,
             next_midi_preview: 0,
             project: Project::default(),

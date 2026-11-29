@@ -320,6 +320,18 @@ fn app_acl_does_not_grant_commands_to_other_windows() {
         .build()
         .unwrap();
     for command in [
+        "list_midi_inputs",
+        "list_audio_inputs",
+        "get_recording_status",
+        "midi_monitor_open",
+        "midi_take_start",
+        "midi_take_finish",
+        "midi_take_discard",
+        "midi_take_apply",
+        "audio_capture_start",
+        "audio_capture_finish",
+        "audio_capture_cancel",
+        "audio_capture_prepare",
         "midi_export_preview",
         "midi_export",
         "get_app_info",

@@ -8,6 +8,7 @@ publish.workspace = true
 [features]
 default = []
 native-audio = ["daw-audio/native-audio"]
+native-midi = ["native-audio", "daw-audio/native-midi"]
 rt-diagnostics = ["daw-audio/rt-diagnostics"]
 
 [dependencies]

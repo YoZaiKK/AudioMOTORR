@@ -8,6 +8,7 @@ mod export;
 mod midi_commands;
 mod midi_export;
 mod project_commands;
+mod recording_commands;
 
 const HELP: &str = "Usage: daw-cli smoke [--frames N | --seconds N] [--block-size 1..4096]\n       daw-cli export-wav --output PATH --frames N [--block-size 1..4096] [--sample-rate HZ] [--channels 1|2] [--frequency HZ] [--amplitude 0..1]\n       daw-cli devices\n       daw-cli live-smoke [--seconds 1..60] [--device ID]\nExport defaults: 48000 Hz, stereo, 440 Hz sine, peak amplitude 0.1, block 256, float32 WAV; never overwrites.\nNative commands require --features native-audio. Smoke uses 48000 Hz stereo.\nRelease diagnostics (--features rt-diagnostics):\n       daw-cli engine-bench [--block-size 1..4096] [--iterations N]\n       daw-cli tone-check [--seconds 1..60] [--frequency HZ] [--device ID]";
 
@@ -36,15 +37,23 @@ const ARRANGEMENT_HELP: &str = "Arrangement diagnostics (release only):\n       
 fn run(args: Vec<String>) -> std::result::Result<(), Box<dyn Error>> {
     let Some(command) = args.first() else {
         println!(
-            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{MIDI_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}\n{NAVIGATION_HELP}"
+            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{MIDI_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}\n{NAVIGATION_HELP}\n{}",
+            recording_commands::HELP
         );
         return Ok(());
     };
     if command == "--help" || command == "-h" {
         println!(
-            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{MIDI_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}\n{NAVIGATION_HELP}"
+            "{HELP}\n{SAMPLER_HELP}\n{MIXER_HELP}\n{SEQUENCER_HELP}\n{PROJECT_HELP}\n{MIDI_HELP}\n{LAUNCHER_HELP}\n{ARRANGEMENT_HELP}\n{PIANO_HELP}\n{AUTOMATION_HELP}\n{NAVIGATION_HELP}\n{}",
+            recording_commands::HELP
         );
         return Ok(());
+    }
+    if matches!(
+        command.as_str(),
+        "midi-inputs" | "audio-inputs" | "monitor-midi" | "record-midi" | "record-audio"
+    ) {
+        return recording_commands::run(command, &args[1..]).map_err(|e| e as Box<dyn Error>);
     }
     if matches!(command.as_str(), "export-midi" | "midi-export-preview") {
         return midi_export::run(command, &args[1..]).map_err(|e| e as Box<dyn Error>);

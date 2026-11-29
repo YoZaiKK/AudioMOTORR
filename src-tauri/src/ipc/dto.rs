@@ -6,6 +6,7 @@ pub use super::midi_export_dto::*;
 pub use super::navigation_dto::*;
 pub use super::piano_dto::*;
 pub use super::project_dto::*;
+pub use super::recording_dto::*;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -324,6 +325,18 @@ impl From<daw_app::OutputDevice> for OutputDeviceDto {
 pub fn bindings_text() -> String {
     let cfg = ts_rs::Config::new();
     let declarations = [
+        MidiInputPortDto::decl(&cfg),
+        MidiTakeStateDto::decl(&cfg),
+        MidiTakeDto::decl(&cfg),
+        MidiMonitoringDto::decl(&cfg),
+        AudioCaptureStateDto::decl(&cfg),
+        AudioCaptureDto::decl(&cfg),
+        RecordingStatusDto::decl(&cfg),
+        MidiMonitorRequestDto::decl(&cfg),
+        MidiTakeStartDto::decl(&cfg),
+        MidiTakeApplyDto::decl(&cfg),
+        AudioCaptureRequestDto::decl(&cfg),
+        CapturePrepareRequestDto::decl(&cfg),
         LoopSettingsDto::decl(&cfg),
         SeekRequestDto::decl(&cfg),
         NavigationRejectionDto::decl(&cfg),

@@ -1,4 +1,7 @@
 //! Only Copy payloads cross these queues. This module never formats errors.
+#[cfg(test)]
+#[path = "realtime_performance_tests.rs"]
+mod performance_tests;
 use crate::{ClipLaunchReport, LauncherTelemetry, SamplerTelemetry, TriggerReport};
 use daw_engine::{
     AudioEngine, ClipLaunchRequest, EngineCommand, EngineSnapshot, Gain, LauncherControlError,
@@ -24,6 +27,7 @@ pub(crate) struct Command {
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum RealtimeCommand {
+    Performance(crate::performance::PerformanceControl),
     Seek(u32),
     ClipLaunch(ClipLaunchRequest),
     Engine(EngineCommand),
@@ -70,6 +74,7 @@ pub(crate) struct AppliedSnapshot {
 }
 
 pub(crate) struct ControlQueues {
+    pub performance: crate::performance::PerformanceQueues,
     pub commands: Producer<Command>,
     pub snapshots: Consumer<AppliedSnapshot>,
     /// 0 = healthy, 1 = stream failure, 2 = invalid render or counter overflow.
@@ -77,6 +82,7 @@ pub(crate) struct ControlQueues {
 }
 
 pub(crate) struct Realtime {
+    performance: crate::performance::PerformanceProcessor,
     engine: AudioEngine,
     commands: Consumer<Command>,
     snapshots: Producer<AppliedSnapshot>,
@@ -95,6 +101,8 @@ pub(crate) struct Realtime {
 
 impl Realtime {
     pub fn new(engine: AudioEngine) -> (ControlQueues, Self) {
+        let (performance_queues, performance) =
+            crate::performance::PerformanceProcessor::new(engine.snapshot().config.sample_rate());
         let sampler = SamplerTelemetry::for_engine(&engine);
         let mixer = engine.mixer_snapshot();
         let launcher = LauncherTelemetry::for_engine(&engine);
@@ -103,11 +111,13 @@ impl Realtime {
         let failure = Arc::new(AtomicU8::new(0));
         (
             ControlQueues {
+                performance: performance_queues,
                 commands: commands_tx,
                 snapshots: snapshots_rx,
                 failure: Arc::clone(&failure),
             },
             Self {
+                performance,
                 engine,
                 commands,
                 snapshots,
@@ -140,6 +150,18 @@ impl Realtime {
                 break;
             };
             match command.command {
+                RealtimeCommand::Performance(control) => {
+                    match control {
+                        crate::performance::PerformanceControl::Record { .. } => {
+                            self.engine.restart_live_piano()
+                        }
+                        crate::performance::PerformanceControl::Finish => {
+                            self.engine.release_live_piano()
+                        }
+                        _ => (),
+                    }
+                    self.performance.control(command.id, control);
+                }
                 RealtimeCommand::Seek(tick) => self.engine.apply_seek(command.id, tick),
                 RealtimeCommand::ClipLaunch(request) => {
                     let result = self.engine.request_clip_launch(request);
@@ -205,9 +227,61 @@ impl Realtime {
             }
             self.last_applied = Some(command.id);
         }
+        if self.performance.begin(self.engine.snapshot().device_frames) {
+            self.engine.release_live_piano();
+        }
     }
 
     pub fn render(&mut self, output: &mut [f32]) {
+        if !self.performance.snapshot.enabled && !self.performance.active_take() {
+            self.render_audio(output);
+            return;
+        }
+        let channels = usize::from(self.engine.snapshot().config.channels());
+        let mut offset = 0;
+        while offset < output.len() {
+            if self.failure.load(Ordering::Relaxed) != 0 {
+                output[offset..].fill(0.0);
+                return;
+            }
+            let state = self.engine.snapshot();
+            let now = state.device_frames;
+            let next = self.performance.peek();
+            if next.is_some_and(|e| e.frame <= now) {
+                if let Some(event) = self.performance.pop(now)
+                    && self.engine.live_piano_note(
+                        event.row,
+                        event.channel,
+                        event.pitch,
+                        event.velocity,
+                    ) != Ok(true)
+                {
+                    self.performance.snapshot.voice_rejections =
+                        self.performance.snapshot.voice_rejections.saturating_add(1);
+                }
+                continue;
+            }
+            let available = ((output.len() - offset) / channels) as u64;
+            let count = available
+                .min(next.map_or(u64::MAX, |e| e.frame.saturating_sub(now)))
+                .min(self.performance.remaining_frames(state.tempo));
+            if count == 0 {
+                self.performance.finish();
+                self.engine.release_live_piano();
+                continue;
+            }
+            let samples = count as usize * channels;
+            self.render_audio(&mut output[offset..offset + samples]);
+            let active = self.performance.active_take();
+            self.performance
+                .advance(count, state.tempo, state.requested_transport);
+            if active && !self.performance.active_take() {
+                self.engine.release_live_piano();
+            }
+            offset += samples;
+        }
+    }
+    fn render_audio(&mut self, output: &mut [f32]) {
         if self.failure.load(Ordering::Relaxed) != 0 {
             output.fill(0.0);
             return;
@@ -287,6 +361,9 @@ impl Realtime {
     }
 
     pub fn end(&mut self) {
+        if self.performance.snapshot.enabled || self.performance.snapshot.take_id != 0 {
+            self.performance.publish();
+        }
         if let Some(launcher) = &mut self.launcher {
             launcher.state = self
                 .engine

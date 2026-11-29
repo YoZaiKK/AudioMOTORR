@@ -14,6 +14,8 @@ use std::{
     thread::{self, JoinHandle},
     time::{Duration, Instant},
 };
+#[path = "service_performance.rs"]
+mod performance_control;
 
 const REQUEST_CAPACITY: usize = 32;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
@@ -29,6 +31,11 @@ type InitialState = (
 );
 
 enum Operation {
+    PerformanceOpen(Box<crate::performance::PerformanceOpen>),
+    PerformanceStatus,
+    MidiPorts,
+    PerformanceEvent(crate::performance::LiveMidiEvent),
+    PerformanceControl(crate::performance::PerformanceControl),
     Looped(Box<Operation>, daw_engine::LoopSettings),
     Seek(u32),
     Automated(Box<Operation>, Box<daw_engine::Automation>),
@@ -89,6 +96,9 @@ enum Operation {
     Exit,
 }
 enum Response {
+    Performance(Box<crate::performance::PerformanceStatus>),
+    #[cfg(feature = "native-midi")]
+    MidiPorts(Vec<crate::performance::MidiPort>),
     #[cfg(feature = "native-audio")]
     Devices(Vec<OutputDevice>),
     Snapshot(Box<ServiceSnapshot>),
@@ -152,6 +162,51 @@ impl Drop for AudioService {
 }
 
 impl AudioHandle {
+    pub fn performance_open(
+        &self,
+        options: crate::performance::PerformanceOpen,
+    ) -> Result<ServiceSnapshot> {
+        self.snapshot_response(Operation::PerformanceOpen(Box::new(options)))
+    }
+    pub fn performance_status(&self) -> Result<crate::performance::PerformanceStatus> {
+        match self.request(Operation::PerformanceStatus)? {
+            Response::Performance(s) => Ok(*s),
+            _ => Err(protocol_error()),
+        }
+    }
+    pub fn midi_ports(&self) -> Result<Vec<crate::performance::MidiPort>> {
+        match self.request(Operation::MidiPorts)? {
+            #[cfg(feature = "native-midi")]
+            Response::MidiPorts(p) => Ok(p),
+            _ => Err(protocol_error()),
+        }
+    }
+    /// Manual backend seam: schedule a timestamped event on the same input queue.
+    pub fn performance_event(&self, event: crate::performance::LiveMidiEvent) -> Result<()> {
+        match self.request(Operation::PerformanceEvent(event))? {
+            Response::Done => Ok(()),
+            _ => Err(protocol_error()),
+        }
+    }
+    pub fn record_performance(&self, bars: u16, count_in_bars: u8) -> Result<CommandAccepted> {
+        match self.request(Operation::PerformanceControl(
+            crate::performance::PerformanceControl::Record {
+                bars,
+                count_in_bars,
+            },
+        ))? {
+            Response::Accepted(r) => Ok(r),
+            _ => Err(protocol_error()),
+        }
+    }
+    pub fn finish_performance(&self) -> Result<CommandAccepted> {
+        match self.request(Operation::PerformanceControl(
+            crate::performance::PerformanceControl::Finish,
+        ))? {
+            Response::Accepted(r) => Ok(r),
+            _ => Err(protocol_error()),
+        }
+    }
     pub fn with_loop_settings(mut self, settings: daw_engine::LoopSettings) -> Self {
         self.loop_settings = Some(settings);
         self
@@ -551,6 +606,12 @@ enum Running {
 }
 
 struct Controller {
+    performance: crate::performance::PerformanceStatus,
+    midi_ingress: Option<crate::performance::MidiIngress>,
+    #[cfg(feature = "native-midi")]
+    midi_connection: Option<midir::MidiInputConnection<crate::performance::MidiIngress>>,
+    midi_last_check: Instant,
+    requested_take: Option<u64>,
     running: Option<Running>,
     queues: Option<ControlQueues>,
     snapshot: ServiceSnapshot,
@@ -560,6 +621,12 @@ struct Controller {
 impl Controller {
     fn new() -> Self {
         Self {
+            performance: Default::default(),
+            midi_ingress: None,
+            #[cfg(feature = "native-midi")]
+            midi_connection: None,
+            midi_last_check: Instant::now(),
+            requested_take: None,
             running: None,
             queues: None,
             next_command: 0,
@@ -615,9 +682,46 @@ impl Controller {
     }
 
     fn refresh(&mut self) {
+        #[cfg(feature = "native-midi")]
+        if self.midi_connection.is_some()
+            && self.midi_last_check.elapsed() >= Duration::from_millis(500)
+        {
+            self.midi_last_check = Instant::now();
+            let present = crate::performance::native::ports().is_ok_and(|ports| {
+                ports
+                    .iter()
+                    .any(|p| Some(&p.id) == self.performance.input_id.as_ref())
+            });
+            if !present {
+                if let Some(q) = &self.queues {
+                    q.performance.shared.failure.store(2, Ordering::Release);
+                }
+                self.close_performance();
+            }
+        }
         let mut updated = false;
         let mut failure = 0;
         if let Some(queues) = &mut self.queues {
+            for _ in 0..crate::performance::PERFORMANCE_SNAPSHOT_CAPACITY {
+                let Ok(p) = queues.performance.snapshots.pop() else {
+                    break;
+                };
+                self.performance.snapshot = p;
+                if self.requested_take == Some(p.take_id)
+                    && !matches!(
+                        p.state,
+                        crate::performance::TakeState::Recording
+                            | crate::performance::TakeState::CountIn
+                    )
+                {
+                    self.requested_take = None;
+                }
+            }
+            let shared = &queues.performance.shared;
+            self.performance.received = shared.received.load(Ordering::Relaxed);
+            self.performance.ignored = shared.ignored.load(Ordering::Relaxed);
+            self.performance.invalid = shared.invalid.load(Ordering::Relaxed);
+            self.performance.input_failure = shared.failure.load(Ordering::Acquire);
             // Bounded even if callbacks continue publishing while we drain.
             for _ in 0..SNAPSHOT_CAPACITY {
                 let Ok(applied) = queues.snapshots.pop() else {
@@ -637,6 +741,7 @@ impl Controller {
             failure = queues.failure.load(Ordering::Relaxed);
         }
         if failure != 0 {
+            self.close_performance();
             self.running = None; // stream is always dropped on this owner thread
             self.queues = None;
             self.snapshot.state = AudioServiceState::Error;
@@ -660,6 +765,7 @@ impl Controller {
     }
 
     fn stop(&mut self) {
+        self.close_performance();
         self.snapshot.state = AudioServiceState::ShuttingDown;
         self.changed();
         self.running = None;
@@ -728,6 +834,72 @@ impl Controller {
         loop_settings: Option<daw_engine::LoopSettings>,
     ) -> Result<Response> {
         match operation {
+            Operation::MidiPorts => {
+                #[cfg(feature = "native-midi")]
+                {
+                    Ok(Response::MidiPorts(crate::performance::native::ports()?))
+                }
+                #[cfg(not(feature = "native-midi"))]
+                {
+                    Err(AudioError::new(
+                        ErrorCode::NativeAudioDisabled,
+                        "Build with native-midi to enumerate MIDI ports",
+                    ))
+                }
+            }
+            Operation::PerformanceOpen(options) => self.open_performance(*options),
+            Operation::PerformanceStatus => {
+                Ok(Response::Performance(Box::new(self.performance.clone())))
+            }
+            Operation::PerformanceEvent(event) => {
+                self.require_ready()?;
+                self.midi_ingress
+                    .as_mut()
+                    .ok_or_else(|| {
+                        AudioError::new(
+                            ErrorCode::InvalidArgument,
+                            "Event injection requires a manual MIDI session",
+                        )
+                    })?
+                    .push(event)?;
+                Ok(Response::Done)
+            }
+            Operation::PerformanceControl(control) => {
+                self.require_ready()?;
+                if !self.performance.connected || self.performance.input_failure != 0 {
+                    return Err(AudioError::new(
+                        ErrorCode::Busy,
+                        "Open healthy MIDI monitoring first",
+                    ));
+                }
+                if let crate::performance::PerformanceControl::Record {
+                    bars,
+                    count_in_bars,
+                } = control
+                {
+                    if !(1..=64).contains(&bars) || count_in_bars > 4 {
+                        return Err(AudioError::new(
+                            ErrorCode::InvalidArgument,
+                            "Take requires 1..64 bars and 0..4 count-in bars",
+                        ));
+                    }
+                    if self.requested_take.is_some() {
+                        return Err(AudioError::new(
+                            ErrorCode::Busy,
+                            "Finish the active MIDI take first",
+                        ));
+                    }
+                }
+                let result = self.enqueue(RealtimeCommand::Performance(control))?;
+                if matches!(
+                    control,
+                    crate::performance::PerformanceControl::Record { .. }
+                ) && let Response::Accepted(a) = &result
+                {
+                    self.requested_take = Some(a.command_id);
+                }
+                Ok(result)
+            }
             Operation::Looped(operation, settings) => {
                 self.execute_with_automation(*operation, automation, Some(settings))
             }
@@ -878,6 +1050,12 @@ impl Controller {
             Operation::Snapshot => Ok(Response::Snapshot(Box::new(self.snapshot.clone()))),
             Operation::Command(command) => {
                 self.require_ready()?;
+                if matches!(command, EngineCommand::SetTempo(_)) && self.requested_take.is_some() {
+                    return Err(AudioError::new(
+                        ErrorCode::Busy,
+                        "Finish the take before changing tempo",
+                    ));
+                }
                 if matches!(command, EngineCommand::SetGain(_))
                     && self
                         .snapshot

@@ -37,6 +37,7 @@ struct Voice {
 }
 
 pub(super) struct PianoPlayer {
+    live_increments: [f64; 61],
     events: [Option<Event>; 512],
     next: usize,
     voices: [Option<Voice>; 16],
@@ -83,6 +84,9 @@ impl PianoPlayer {
             (e.tick, e.on, e.row, e.id)
         });
         Ok(Self {
+            live_increments: std::array::from_fn(|i| {
+                440.0 * 2.0_f64.powf((i as f64 + 24.0 - 69.0) / 12.0) / f64::from(rate)
+            }),
             events,
             next: 0,
             voices: [None; 16],
@@ -103,6 +107,51 @@ impl PianoPlayer {
         self.phase = 0;
         self.frames = 0;
         self.completed = false;
+    }
+    pub fn live_note(
+        &mut self,
+        row: u8,
+        channel: u8,
+        pitch: u8,
+        velocity: u8,
+    ) -> Result<bool, PianoError> {
+        if row >= 4 || channel >= 16 || !(24..=84).contains(&pitch) || velocity > 127 {
+            return Err(PianoError);
+        }
+        let increment = self.live_increments[usize::from(pitch - 24)];
+        if increment >= 0.5 {
+            return Err(PianoError);
+        }
+        let id = 64 + usize::from(channel) * 128 + usize::from(pitch);
+        for voice in self.voices.iter_mut().flatten() {
+            if voice.row == usize::from(row) && voice.id == id && voice.release.is_none() {
+                voice.release = Some(self.envelope_frames);
+            }
+        }
+        if velocity == 0 {
+            return Ok(true);
+        }
+        let Some(slot) = self.voices.iter_mut().find(|v| v.is_none()) else {
+            return Ok(false);
+        };
+        *slot = Some(Voice {
+            row: usize::from(row),
+            id,
+            phase: 0.0,
+            increment,
+            velocity: f64::from(velocity) / 127.0,
+            age: 0,
+            release: None,
+            level: 0.0,
+        });
+        Ok(true)
+    }
+    pub fn release_live(&mut self) {
+        for voice in self.voices.iter_mut().flatten() {
+            if voice.id >= 64 && voice.release.is_none() {
+                voice.release = Some(self.envelope_frames);
+            }
+        }
     }
     pub fn seek(&mut self, phase: u128, due_from: u128) {
         self.voices.fill(None);

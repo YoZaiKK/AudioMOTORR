@@ -1,11 +1,13 @@
 //! Audio service: bounded control requests, SPSC queues, manual and optional CPAL backends.
 #[cfg(test)]
 mod arrangement_test_support;
+pub mod capture;
 #[cfg(test)]
 mod launcher_test_support;
 mod metrics;
 #[cfg(feature = "native-audio")]
 mod native;
+pub mod performance;
 mod realtime;
 mod service;
 pub use metrics::{MemoryActivity, RealtimeMetrics};
@@ -163,6 +165,7 @@ impl SamplerTelemetry {
 }
 
 pub(crate) enum Source {
+    LivePiano(EngineConfig, MixerSettings),
     Looped(Box<Source>, daw_engine::LoopSettings),
     Automated(Box<Source>, Box<daw_engine::Automation>),
     PianoRoll(EngineConfig, MixerSettings, Box<daw_engine::PianoRoll>),
@@ -189,6 +192,7 @@ impl Source {
     #[cfg(feature = "native-audio")]
     pub(crate) fn prepared_config(&self) -> Option<EngineConfig> {
         match self {
+            Self::LivePiano(config, _) => Some(*config),
             Self::Automated(source, ..) | Self::Looped(source, ..) => source.prepared_config(),
             Self::Signal(_) => None,
             Self::PianoRoll(config, ..) => Some(*config),
@@ -202,6 +206,16 @@ impl Source {
 
     pub(crate) fn engine(self, config: EngineConfig, tempo: Tempo) -> Result<AudioEngine> {
         match self {
+            Self::LivePiano(expected, settings) => {
+                if expected != config {
+                    return Err(AudioError::new(
+                        ErrorCode::InvalidArgument,
+                        "Live piano configuration mismatch",
+                    ));
+                }
+                AudioEngine::with_live_piano(config, tempo, settings)
+                    .map_err(|e| AudioError::new(ErrorCode::InvalidArgument, e.to_string()))
+            }
             Self::Looped(source, settings) => source
                 .engine(config, tempo)?
                 .with_loop_settings(settings)

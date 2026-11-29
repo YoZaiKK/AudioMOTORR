@@ -1,5 +1,13 @@
 # Implemented architecture
 
+Stages 19–21 add input adapters and take workflows without changing the v6
+document schema. `daw-audio::performance` transfers timestamped MIDI events into
+the existing realtime piano; its fixed recorder publishes bounded take snapshots.
+`daw-audio::capture` moves input PCM through an SPSC ring to a buffered WAV writer
+thread. `daw-app::recording` applies reviewed takes atomically and prepares captured
+assets explicitly. Native MIDI is an optional pinned midir dependency; hound is
+used by the capture worker, never rendering. See the [recording contract](recording-contract.md).
+
 Stage 11 now adds exact-phase engine sequencing, bounded sequenced sessions,
 application-selected patterns and a [desktop grid](sequencer-desktop.md) with
 generated DTOs, scoped IPC and observed position. Pattern selection, queue

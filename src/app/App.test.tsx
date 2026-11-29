@@ -16,9 +16,22 @@ import type {
   PatternDto,
   ProjectDocumentDto,
   LauncherSettingsDto,
+  RecordingStatusDto,
 } from "../shared/api/generated/api";
 
 const client = vi.hoisted(() => ({
+  midiInputs: vi.fn(),
+  audioInputs: vi.fn(),
+  recordingStatus: vi.fn(),
+  openMidiMonitor: vi.fn(),
+  startMidiTake: vi.fn(),
+  finishMidiTake: vi.fn(),
+  discardMidiTake: vi.fn(),
+  applyMidiTake: vi.fn(),
+  startAudioCapture: vi.fn(),
+  finishAudioCapture: vi.fn(),
+  cancelAudioCapture: vi.fn(),
+  prepareCapturedSample: vi.fn(),
   midiExportPreview: vi.fn(),
   midiExport: vi.fn(),
   navigationEdit: vi.fn(),
@@ -251,6 +264,121 @@ beforeEach(() => {
   });
 });
 afterEach(cleanup);
+
+it("records through the session hook, polls the take and only applies after explicit close and acceptance", async () => {
+  const doc = documentFixture();
+  doc.launcher.mode = "pianoRoll";
+  doc.dirty = false;
+  client.document.mockResolvedValue(doc);
+  client.midiInputs.mockResolvedValue([{ id: "keys", name: "Keyboard" }]);
+  client.audioInputs.mockResolvedValue([]);
+  client.openMidiMonitor.mockResolvedValue(ready);
+  const r: RecordingStatusDto = {
+    pendingTakeId: null,
+    midi: {
+      connected: true,
+      enabled: true,
+      inputId: "keys",
+      row: 0,
+      channel: null,
+      received: "0",
+      ignored: "0",
+      invalid: "0",
+      inputFailure: null,
+      lateEvents: "0",
+      voiceRejections: "0",
+      take: {
+        id: "0",
+        state: "idle",
+        issue: null,
+        tick: 0,
+        bars: 4,
+        countInBars: 0,
+        countInRemainingTicks: 0,
+        closedHeld: 0,
+        notes: [],
+      },
+    },
+    audio: {
+      state: "idle",
+      path: null,
+      inputId: null,
+      sampleRate: 0,
+      channels: 0,
+      maxFrames: "0",
+      frames: "0",
+      peak: 0,
+      droppedSamples: "0",
+      captureLatencyUs: null,
+      error: null,
+    },
+  };
+  client.recordingStatus.mockImplementation(async () => structuredClone(r));
+  client.startMidiTake.mockImplementation(async () => {
+    r.pendingTakeId = "3";
+    r.midi.take.id = "3";
+    r.midi.take.state = "recording";
+    return { commandId: "3" };
+  });
+  client.shutdown.mockImplementation(async () => {
+    r.midi.connected = false;
+    client.snapshot.mockResolvedValue({ ...empty, sequence: "2" });
+  });
+  const applied = structuredClone(doc);
+  applied.dirty = true;
+  applied.pianoRoll.rows[0][0] = {
+    pitch: 60,
+    velocity: 100,
+    start: 0,
+    length: 96,
+  };
+  client.applyMidiTake.mockImplementation(async () => {
+    r.pendingTakeId = null;
+    return applied;
+  });
+  render(<App />);
+  await connected();
+  fireEvent.click(screen.getByText("Actualizar entradas MIDI y audio"));
+  await screen.findByText("Keyboard");
+  fireEvent.change(screen.getByLabelText("Puerto MIDI de entrada"), {
+    target: { value: "keys" },
+  });
+  fireEvent.click(screen.getByText("Abrir MIDI y monitorizar"));
+  await screen.findByTestId("midi-monitor-status");
+  fireEvent.click(screen.getByText("Grabar toma MIDI"));
+  await waitFor(() =>
+    expect(screen.getByTestId("midi-take-status").textContent).toContain(
+      "Grabando MIDI",
+    ),
+  );
+  expect(client.applyMidiTake).not.toHaveBeenCalled();
+  r.midi.take.state = "ready";
+  r.midi.take.notes = [{ pitch: 60, velocity: 100, start: 0, length: 96 }];
+  await waitFor(() =>
+    expect(screen.getByTestId("midi-take-status").textContent).toContain(
+      "Toma MIDI lista",
+    ),
+  );
+  expect(
+    (screen.getByText("Aceptar toma MIDI en su pista") as HTMLButtonElement)
+      .disabled,
+  ).toBe(true);
+  fireEvent.click(screen.getByText("Cerrar monitor MIDI y audio"));
+  await waitFor(() =>
+    expect(
+      (screen.getByText("Aceptar toma MIDI en su pista") as HTMLButtonElement)
+        .disabled,
+    ).toBe(false),
+  );
+  fireEvent.click(screen.getByText("Aceptar toma MIDI en su pista"));
+  await waitFor(() =>
+    expect(client.applyMidiTake).toHaveBeenCalledWith({
+      takeId: "3",
+      quantizeTicks: 0,
+    }),
+  );
+  expect(client.saveProject).not.toHaveBeenCalled();
+});
 
 it("serializes MIDI export, shows backend failures and preserves the document and transport", async () => {
   const doc = documentFixture();

@@ -1,5 +1,11 @@
 # Etapas de implementación
 
+**19–21 — Entradas y grabación implementadas localmente:** monitor MIDI,
+tomas revisables y captura WAV con preparación portable de samples.
+[Reporte](etapas-19-21-entradas-grabacion.md), [contrato](../docs/recording-contract.md)
+y [guía](../howToRunThis/19-entradas-y-grabacion.md). Hardware MIDI no disponible;
+captura física de micrófono no ejecutada. No se declara cierre físico.
+
 **Exportación MIDI del piano implementada y verificada localmente:** exportador
 SMF1, CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.
 [Reporte y entrega local](exportacion-midi.md), [manifiesto](evidencia-exportacion-midi.json).
@@ -7,8 +13,9 @@ SMF1, CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobad
 **Actualización 2026-11-28:** 110 tests frontend, 16 pruebas MIDI release y check
 completo correctos; GUI real, exportación con audio activo y 16 archivos del ZIP
 extraído verificados. [Entrega de código](entrega-exportacion-midi.md).
-Sigue el [plan propuesto](plan-siguientes-pasos.md): entrada MIDI en vivo (19),
-grabación MIDI (20) y captura de audio (21); implementación aún no iniciada.
+La implementación de entrada MIDI (19), grabación MIDI (20) y captura de audio
+(21) avanzó después por autorización del usuario, registrada arriba y en el
+[plan vigente](plan-siguientes-pasos.md).
 
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica

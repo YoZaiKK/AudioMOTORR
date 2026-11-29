@@ -40,6 +40,12 @@ jobs:
         run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
       - name: Verify release MIDI import, SMF export and portable projects
         run: cargo test -p daw-app -p daw-cli --release --locked --test midi_contract --test midi_export_contract
+      - name: Verify release MIDI performance, recording and WAV capture
+        run: cargo test -p daw-audio -p daw-app -p daw-cli --release --no-default-features --locked --test performance_contract --test capture_contract --test recording_contract
+      - name: Verify release input processing memory
+        run: |
+          cargo test -p daw-audio --release --features rt-diagnostics --locked --lib performance_tests
+          cargo test -p daw-audio --release --features rt-diagnostics --locked --lib capture::tests
       - name: Verify release navigation diagnostics and native manual protocol
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract navigation
       - name: Verify unchanged lockfiles
@@ -84,6 +90,13 @@ jobs:
         run: cargo test -p daw-domain -p daw-engine -p daw-app -p daw-cli --release --features daw-cli/offline-diagnostics --locked --test navigation_contract --test navigation_project_contract --test navigation_memory_contract
       - name: Verify release MIDI import, SMF export and portable projects
         run: cargo test -p daw-app -p daw-cli --release --locked --test midi_contract --test midi_export_contract
+      - name: Verify release MIDI performance, recording and WAV capture
+        run: cargo test -p daw-audio -p daw-app -p daw-cli --release --no-default-features --locked --test performance_contract --test capture_contract --test recording_contract
+      - name: Verify release input processing memory
+        run: |
+          cargo test -p daw-audio --release --features rt-diagnostics --locked --lib performance_tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test -p daw-audio --release --features rt-diagnostics --locked --lib capture::tests
       - name: Verify release navigation diagnostics and native manual protocol
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract navigation
       - name: Build desktop debug without installer

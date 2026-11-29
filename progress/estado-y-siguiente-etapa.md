@@ -1,5 +1,11 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**19–21 — Entrada MIDI y grabación:** tres flujos implementados localmente,
+con colas/buffers acotados, tomas explícitas, CLI y desktop.
+[Reporte y límites de aceptación](etapas-19-21-entradas-grabacion.md).
+Sin puertos MIDI inventariados; sin captura física de micrófono en esta aceptación.
+Sigue completar aceptación física disponible y definir pistas de audio/edición.
+
 **Exportación MIDI del piano implementada y verificada localmente:** SMF1,
 CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.
 [Reporte de entrega](exportacion-midi.md), [manifiesto](evidencia-exportacion-midi.json).
@@ -8,8 +14,8 @@ El incremento conserva JSON v6 y el motor de audio.
 **Estado actual, 2026-11-28:** check completo, 110 frontend, 16 pruebas MIDI release,
 GUI nativa y paquete extraído correctos. El usuario solicitó documentación,
 imágenes, commit y push: [registro de entrega](entrega-exportacion-midi.md).
-El [plan vigente](plan-siguientes-pasos.md) propone entrada MIDI en vivo (19),
-grabación MIDI (20) y captura de audio (21), sin implementación iniciada.
+El [plan vigente](plan-siguientes-pasos.md) dio paso a la implementación local
+de entrada MIDI (19), grabación MIDI (20) y captura de audio (21), registrada arriba.
 
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica

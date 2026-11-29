@@ -1,6 +1,12 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import type {
+  MidiInputPortDto,
+  RecordingStatusDto,
+  MidiMonitorRequestDto,
+  MidiTakeApplyDto,
+  AudioCaptureRequestDto,
+  AudioCaptureDto,
   ApiError,
   AppInfoDto,
   ProjectSummaryDto,
@@ -66,6 +72,25 @@ async function call<T>(
   }
 }
 export const desktopClient = {
+  midiInputs: () => call<MidiInputPortDto[]>("list_midi_inputs"),
+  audioInputs: () => call<OutputDeviceDto[]>("list_audio_inputs"),
+  recordingStatus: () => call<RecordingStatusDto>("get_recording_status"),
+  openMidiMonitor: (request: MidiMonitorRequestDto) =>
+    call<ServiceSnapshotDto>("midi_monitor_open", { request }),
+  startMidiTake: (countInBars: number) =>
+    call<CommandAcceptedDto>("midi_take_start", { request: { countInBars } }),
+  finishMidiTake: () => call<CommandAcceptedDto>("midi_take_finish"),
+  discardMidiTake: () => call<RecordingStatusDto>("midi_take_discard"),
+  applyMidiTake: (request: MidiTakeApplyDto) =>
+    call<ProjectDocumentDto>("midi_take_apply", { request }),
+  startAudioCapture: (request: AudioCaptureRequestDto) =>
+    call<AudioCaptureDto>("audio_capture_start", { request }),
+  finishAudioCapture: () => call<AudioCaptureDto>("audio_capture_finish"),
+  cancelAudioCapture: () => call<AudioCaptureDto>("audio_capture_cancel"),
+  prepareCapturedSample: (slot: number) =>
+    call<PreparationSnapshotDto>("audio_capture_prepare", {
+      request: { slot },
+    }),
   available: isTauri,
   appInfo: () => call<AppInfoDto>("get_app_info"),
   project: () => call<ProjectSummaryDto>("get_project_summary"),

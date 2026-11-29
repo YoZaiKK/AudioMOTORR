@@ -1,4 +1,16 @@
 // Generated from Rust DTOs by ts-rs. Run npm run bindings:generate.
+export type MidiInputPortDto = { id: string, name: string, };
+export type MidiTakeStateDto = "idle" | "countIn" | "recording" | "ready" | "failed";
+export type MidiTakeDto = { id: string, state: MidiTakeStateDto, issue: string | null, tick: number, bars: number, countInBars: number, countInRemainingTicks: number, closedHeld: number, notes: Array<PianoNoteDto>, };
+export type MidiMonitoringDto = { connected: boolean, enabled: boolean, inputId: string | null, row: number, channel: number | null, received: string, ignored: string, invalid: string, inputFailure: string | null, lateEvents: string, voiceRejections: string, take: MidiTakeDto, };
+export type AudioCaptureStateDto = "idle" | "recording" | "ready" | "cancelled" | "failed";
+export type AudioCaptureDto = { state: AudioCaptureStateDto, path: string | null, inputId: string | null, sampleRate: number, channels: number, maxFrames: string, frames: string, peak: number, droppedSamples: string, captureLatencyUs: string | null, error: string | null, };
+export type RecordingStatusDto = { midi: MidiMonitoringDto, audio: AudioCaptureDto, pendingTakeId: string | null, };
+export type MidiMonitorRequestDto = { inputId: string, outputId: string | null, sampleRate: number, channels: number, row: number, channel: number | null, };
+export type MidiTakeStartDto = { countInBars: number, };
+export type MidiTakeApplyDto = { takeId: string, quantizeTicks: number, };
+export type AudioCaptureRequestDto = { inputId: string, path: string, sampleRate: number, channels: number, seconds: number, };
+export type CapturePrepareRequestDto = { slot: number, };
 export type LoopSettingsDto = { enabled: boolean, startTick: number, endTick: number, };
 export type SeekRequestDto = { tick: number, };
 export type NavigationRejectionDto = "noFiniteSong" | "invalidRange" | "outOfRange" | "transportBusy";

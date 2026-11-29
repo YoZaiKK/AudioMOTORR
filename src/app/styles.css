@@ -625,3 +625,6 @@ summary {
   border: 1px solid #354352;
   border-radius: 0.5rem;
 }
+.recording-status {
+  overflow-wrap: anywhere;
+}
