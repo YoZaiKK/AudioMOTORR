@@ -1,5 +1,10 @@
 # Etapas 19–21 — Entrada MIDI y grabación
 
+**Actualización 2026-11-29:** entrega publicada en `99c92e2`, con CI Linux y
+Windows correcta para ese SHA. El [cierre de consolidación](cierre-19-21.md)
+registra los ajustes posteriores; los resultados y artefactos de este reporte
+conservan su fecha y revisión originales.
+
 Fecha de inicio: 2026-11-28. Base `ca4d7d6` (exportación MIDI publicada).
 El usuario autorizó continuar las tres etapas del plan: MIDI en vivo, grabación
 MIDI al piano roll y captura de audio a WAV.

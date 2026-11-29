@@ -193,6 +193,32 @@ it("blocks stale/failed MIDI take application and offers explicit discard", () =
   fireEvent.click(screen.getByText("Descartar toma MIDI"));
   expect(s.discardMidiTake).toHaveBeenCalled();
 });
+it("waits for the requested take identity before showing its preview or allowing discard", () => {
+  const r = status();
+  r.pendingTakeId = "3";
+  r.midi.connected = true;
+  r.midi.take = {
+    ...r.midi.take,
+    id: "2",
+    state: "ready",
+    notes: [{ pitch: 60, velocity: 100, start: 0, length: 96 }],
+  };
+  const s = fixture(r);
+  const view = render(<RecordingPanel session={s} />);
+  expect(screen.getByText(/esperando confirmación del motor/)).toBeTruthy();
+  expect(screen.queryByRole("img")).toBeNull();
+  expect(disabled("Descartar toma MIDI")).toBe(true);
+  expect(disabled("Aceptar toma MIDI en su pista")).toBe(true);
+  r.midi.take = { ...r.midi.take, id: "3", state: "recording", notes: [] };
+  view.rerender(<RecordingPanel session={{ ...s, recording: r }} />);
+  expect(screen.queryByText(/esperando confirmación del motor/)).toBeNull();
+  expect(screen.getByText(/Grabando MIDI/)).toBeTruthy();
+  expect(disabled("Descartar toma MIDI")).toBe(true);
+  r.midi.connected = false;
+  r.midi.take = { ...r.midi.take, id: "0", state: "idle" };
+  view.rerender(<RecordingPanel session={{ ...s, recording: r }} />);
+  expect(disabled("Descartar toma MIDI")).toBe(false);
+});
 it("requires input/path/finite limits for capture and keeps sample preparation explicit", () => {
   const s = fixture();
   const view = render(<RecordingPanel session={s} />);

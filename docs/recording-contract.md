@@ -73,6 +73,8 @@ decimal take ID, a ready/error-free snapshot, idle sample preparation and a proj
 equal to the baseline. Reject stale receipts, changed projects and repeated apply.
 Reopening monitoring cannot replace an unreviewed take. An unobserved pending arm
 cannot be discarded; first observe it or close audio to reject it safely.
+While the pending ID differs from the observed take ID, the panel shows a waiting
+state and hides the previous preview; discard stays disabled while MIDI is open.
 
 Quantization is an explicit acceptance option: off or 6/12/24/48/96 ticks, rounding
 endpoints to nearest with ties upward, retaining at least one tick. If this creates
@@ -105,11 +107,14 @@ observed delay when available. It is not a roundtrip/acoustic latency measuremen
 The writer times out if the requested frames fail to arrive within the planned
 duration plus two seconds. Stream error, queue overflow, nonfinite/unaligned input,
 file or finalization errors reject the take; close handles and attempt removal of
-the new partial output. Cleanup errors are best effort, never an overwrite retry.
+the new partial output. A removal failure is reported with the affected path;
+it is never presented as successful cancellation or an overwrite retry.
 
 **Finish** stops input and finalizes complete frames already captured; zero frames
 fail. **Cancel** stops and removes an unfinished new output. If finalization already
-completed, a later cancel does not delete that successful WAV. Application drop
+completed, a later cancel does not delete that successful WAV. The panel
+reports successful cancellation without an error alert; a worker or cleanup error
+remains a failed capture even if cancellation was requested. Application drop
 closes MIDI/output before cancelling/joining the capture writer. Input callbacks
 return producer ownership before ring storage is freed on the worker/owner.
 

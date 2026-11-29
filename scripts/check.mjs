@@ -63,7 +63,7 @@ const checks = [
       "-p",
       "daw-audio",
       "--features",
-      "native-audio,rt-diagnostics",
+      "native-audio,native-midi,rt-diagnostics",
       "--locked",
     ],
   ],

@@ -1,17 +1,21 @@
 # Plan de ejecución — Estado actual y siguientes etapas
 
-Actualización: 2026-11-28. Importación MIDI 18.1–18.4 entregada en `560d965`;
+Actualización: 2026-11-29. Importación MIDI 18.1–18.4 entregada en `560d965`;
 exportación SMF1 del piano implementada y verificada localmente, junto con CLI,
 IPC/panel y reimportación de pistas vacías. El usuario solicitó actualizar la
 documentación con imágenes y consolidar los cambios mediante commit y push.
 
 **Continuación autorizada:** el usuario pidió ejecutar las tres etapas 19–21.
-Entrada MIDI, tomas y captura WAV tienen implementación local; ver
+Entrada MIDI, tomas y captura WAV están publicadas en `99c92e2`, con CI Linux y
+Windows correcta para ese SHA; ver
 [reporte de aceptación y límites físicos](etapas-19-21-entradas-grabacion.md).
 La exportación/documentación anterior quedó publicada en `ca4d7d6`.
 La aceptación de 19–21 queda acotada por la confirmación del usuario:
 **sin controlador, solo pruebas sintéticas y enumeración**. Las comprobaciones
 físicas se conservan como trabajo posterior, fuera de esta entrega acordada.
+El usuario confirmó completar y consolidar 19–21; el [cierre](cierre-19-21.md)
+registra los tres ajustes y su verificación. El próximo incremento de producto
+requiere definir pistas de audio y edición de regiones.
 
 ## Entrega vigente — Etapas 19–21
 
@@ -20,6 +24,8 @@ físicas se conservan como trabajo posterior, fuera de esta entrega acordada.
 - [x] Captura WAV finita con trabajador de disco y preparación como sample.
 - [x] Aplicación, CLI, DTOs/IPC/ACL, panel y fixture reproducible sin hardware.
 - [x] Pruebas dedicadas de notas/PCM, fallos y memoria de callback.
+- [x] Publicación `99c92e2` y CI Linux/Windows del SHA exacto correcta.
+- [x] Consolidación: errores MIDI sin asignaciones, espera de confirmación de toma y limpieza WAV observable.
 - [ ] Aceptación física MIDI: no se inventariaron puertos/controladores.
 - [ ] Captura física/loopback de audio: no ejecutada en la aceptación automatizada.
 

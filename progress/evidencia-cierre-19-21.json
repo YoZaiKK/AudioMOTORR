@@ -1,0 +1,153 @@
+{
+  "recorded_utc": "2026-11-29T10:00:55.546Z",
+  "scope": "Consolidación 19–21 autorizada; solo pruebas sintéticas y enumeración, sin grabación física.",
+  "base_commit": "99c92e2b448a8dd1df987b360dad28a1405a7de1",
+  "prior_publication_verified_utc": "2026-11-29T09:42:59.410Z",
+  "prior_ci": {
+    "id": 46209540935,
+    "url": "https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935",
+    "head_sha": "99c92e2b448a8dd1df987b360dad28a1405a7de1",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "headless-linux",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935/job/141179895892"
+      },
+      {
+        "name": "desktop-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935/job/141179896225"
+      }
+    ]
+  },
+  "consolidation_publication": "Commit/push requested; new revision CI must be checked after publication. Prior CI does not certify this worktree.",
+  "local_checks": {
+    "full_check": "success",
+    "frontend": 121,
+    "audio_native_diagnostics_unit": 68,
+    "dedicated_release": 18,
+    "dedicated_release_breakdown": {
+      "contracts": 10,
+      "processing_memory": 2,
+      "capture": 4,
+      "midi_callback": 2
+    },
+    "physical_input_frames_captured": 0
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "command": "npm run check",
+      "started_utc": "2026-11-29T09:50:20.3518141Z",
+      "finished_utc": "2026-11-29T09:56:43.7550902Z",
+      "log": "target/stages19-21-closure/check.log",
+      "log_sha256": "b4c2abd4cc547eb18f1cd518314b965b3f8108e2202ca8939d5bcdf5917c5f41"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo test -p daw-audio --release --features native-midi,rt-diagnostics --locked --lib input_tests",
+      "started_utc": "2026-11-29T09:50:50.4338651Z",
+      "finished_utc": "2026-11-29T09:51:22.8236180Z",
+      "log": "target/stages19-21-closure/release-midi.log",
+      "log_sha256": "0cbd4a99245c53bd18817bc737590e0bf6e3ac5ffc21aca04aace5c6fbbd42a1"
+    },
+    {
+      "command": "cargo test -p daw-audio -p daw-app -p daw-cli --release --no-default-features --locked --test performance_contract --test capture_contract --test recording_contract",
+      "started_utc": "2026-11-29T09:51:41.443Z",
+      "finished_utc": "2026-11-29T09:52:47.991Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "target/stages19-21-closure/release-contracts.log",
+      "log_sha256": "c15f27fa9bb289ade3ee9f7fb466be26c84de187b97e52d1301f541127abe379"
+    },
+    {
+      "command": "cargo test -p daw-audio --release --features rt-diagnostics --locked --lib performance_tests",
+      "started_utc": "2026-11-29T09:52:47.995Z",
+      "finished_utc": "2026-11-29T09:53:09.351Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "target/stages19-21-closure/release-processing.log",
+      "log_sha256": "be1b53f7229b2d87cdf2b63192e0d17804d9239f8673755c5f1a2cf127f21046"
+    },
+    {
+      "command": "cargo test -p daw-audio --release --features rt-diagnostics --locked --lib capture::tests",
+      "started_utc": "2026-11-29T09:53:09.352Z",
+      "finished_utc": "2026-11-29T09:53:10.026Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "target/stages19-21-closure/release-capture.log",
+      "log_sha256": "46a8d0820ce789da5f5677266916179729519e168cb0afd909f26181459f0432"
+    }
+  ],
+  "sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "4a106eec93320d5f7921b8f28a2678c81e8f8bc1bfb543fc835e01c473771db4"
+    },
+    {
+      "path": "crates/daw-audio/src/capture.rs",
+      "sha256": "c520ae66d59a889e0913efe42a53e729a3163feda3a90ce53c2777e1650d50c0"
+    },
+    {
+      "path": "crates/daw-audio/src/performance.rs",
+      "sha256": "7690ed7e6f81b487c944384975285975033f07151b0a9974211c5e2c16128868"
+    },
+    {
+      "path": "crates/daw-audio/tests/capture_contract.rs",
+      "sha256": "9224bf4d8df20d65eaecbf94cb245c22994f2bbf8bd98d8a7c61a30f7caba937"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "sha256": "64114cdf5692002985f758b4e76c701ef80b8052c321e0fab2fdcf34d0261125"
+    },
+    {
+      "path": "src/features/audio/RecordingPanel.test.tsx",
+      "sha256": "ac34e77628d1efb45436903fde1a3c40dfe1d3e887a4bc28fece811e6fd12d78"
+    },
+    {
+      "path": "src/features/audio/RecordingPanel.tsx",
+      "sha256": "867bc3ede6ca0f9da55a08808e570b4eb032ff67548622a25e46ff5acb2e59fe"
+    }
+  ],
+  "preserved_historical_evidence": [
+    {
+      "path": "progress/evidencia-entradas-grabacion-19-21.json",
+      "sha256": "1e89b7955d2236d4e8fe717c42441ce18cc972832e657aa3ab411543128366be"
+    },
+    {
+      "path": "docs/screenshots/recording-inputs.json",
+      "sha256": "6d9b97a659c76d93bd2091e097b73d8bd2db2331a764899a71e51b456f5b542f"
+    },
+    {
+      "path": "docs/screenshots/recording-midi-1000.png",
+      "sha256": "de28ae8bf38bc52271a1b9120a5800a71f627b862eefe3a3d70c29f47be7252a"
+    },
+    {
+      "path": "docs/screenshots/recording-midi-360.png",
+      "sha256": "eced0303230d591a0739930d7018001fbffcfdd99e23bcd09582d6ad77827154"
+    },
+    {
+      "path": "docs/screenshots/recording-audio-1000.png",
+      "sha256": "8e98798b41de6f3cbddb2573ba29772085c1c9f418a5b61baa5faa3377121670"
+    },
+    {
+      "path": "docs/screenshots/recording-audio-360.png",
+      "sha256": "1258eb64677dabf4fa3b3bffdd5a89e3d9eb2e9501c8d170bb4230b78dd7ae03"
+    }
+  ],
+  "previous_preview": {
+    "sha256": "87514889cde984cac3d27ed04b870230fe8ad37f46ce79dba5e08d34711e2310",
+    "revision": "99c92e2b448a8dd1df987b360dad28a1405a7de1",
+    "rebuilt_for_consolidation": false
+  },
+  "unchanged": [
+    "Cargo.lock",
+    "package-lock.json",
+    "src/shared/api/generated/api.ts",
+    "Project schema v6"
+  ]
+}

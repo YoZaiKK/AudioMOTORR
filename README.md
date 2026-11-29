@@ -136,7 +136,7 @@ sine instrument, independent song mode and note editing.
 
 ## Current status
 
-**Stages 19–21 implemented locally:** live MIDI adapter, timestamped sine monitoring,
+**Stages 19–21 delivered in `99c92e2`:** live MIDI adapter, timestamped sine monitoring,
 non-destructive MIDI takes and finite audio-input WAV capture, with typed desktop
 controls, CLI and manual-backend fixtures. JSON remains v6.
 Full local check, **120 frontend tests and 14 dedicated release tests** pass;
@@ -145,6 +145,15 @@ Native enumeration found
 no MIDI input ports; the Realtek input is stereo at 48 kHz. Physical keyboard and
 microphone/loopback recording are not claimed as accepted. [Contract](docs/recording-contract.md) ·
 [Walkthrough](howToRunThis/19-entradas-y-grabacion.md) · [Verification and limits](progress/etapas-19-21-entradas-grabacion.md).
+
+Both [Linux and Windows CI jobs](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935)
+passed for that exact revision. The consolidation adds an allocation-free MIDI
+callback failure path, an explicit waiting state for MIDI take confirmation and
+accurate cancellation/cleanup errors for WAV captures. See the
+[closure report](progress/cierre-19-21.md) for current checks and the agreed scope:
+synthetic tests and device enumeration, without physical input recording.
+The consolidation passes the full local check, **121 frontend tests and 18
+dedicated release tests**; its hosted CI is checked separately after publication.
 
 **Piano MIDI export verified locally (2026-11-28):** shared SMF1 export, explicit
 tempo-rounding review, CLI and typed desktop workflow, including silent-row
@@ -161,9 +170,9 @@ sound. Same-pitch overlaps on one piano track block MIDI export until resolved.
 
 **Stages 18.1–18.4 implemented:** bounded MIDI file import, preview/selection, atomic app/CLI/typed IPC integration and desktop workflow, delivered in `560d965`. [Contract](docs/midi-import-contract.md) · [Guide](howToRunThis/17-importacion-midi.md) · [Report](progress/etapas-18.1-18.4.md). The export increment above adds silent-track reimport.
 
-## Next milestones
+## Delivered milestones and next work
 
-The implementation order after MIDI file exchange is now recorded as:
+The three milestones after MIDI file exchange are implemented and delivered:
 
 | Milestone            | Intended outcome                                                                 | Acceptance focus                                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -171,8 +180,8 @@ The implementation order after MIDI file exchange is now recorded as:
 | 20 — MIDI recording  | Arm a piano track, record a take against the transport, then keep or discard it. | Deterministic event-to-tick conversion, explicit capacity/loop policy, atomic take acceptance and project/MIDI/WAV roundtrips.        |
 | 21 — Audio capture   | Select an audio input and record a finite WAV take.                              | Defined sample rate/channel/latency policy, disk writing outside the callback, overflow/error recovery and playable saved output.     |
 
-The three software paths are implemented locally; dedicated checks and physical
-acceptance are tracked in the [recording report](progress/etapas-19-21-entradas-grabacion.md).
+Software acceptance is consolidated in the [closure report](progress/cierre-19-21.md).
+Physical keyboard/microphone tests remain outside the agreed acceptance scope.
 Detailed phases and completion criteria are in the [current execution plan](progress/plan-siguientes-pasos.md).
 Audio tracks/editing, effects, tempo maps, plugin hosting and time stretching
 follow later contract decisions. Historical listening requirements remain tracked

@@ -1,10 +1,12 @@
 # Etapas de implementación
 
-**19–21 — Entradas y grabación implementadas localmente:** monitor MIDI,
+**19–21 — Entradas y grabación entregadas en `99c92e2`:** monitor MIDI,
 tomas revisables y captura WAV con preparación portable de samples.
 [Reporte](etapas-19-21-entradas-grabacion.md), [contrato](../docs/recording-contract.md)
 y [guía](../howToRunThis/19-entradas-y-grabacion.md). Hardware MIDI no disponible;
 captura física de micrófono no ejecutada. No se declara cierre físico.
+[CI Linux/Windows correcta](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935)
+para ese SHA; [consolidación y cierre del alcance acordado](cierre-19-21.md).
 
 **Exportación MIDI del piano implementada y verificada localmente:** exportador
 SMF1, CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.

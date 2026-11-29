@@ -39,6 +39,8 @@ export function RecordingPanel({ session }: { session: DawSession }) {
     audio = status?.audio;
   const taking = take?.state === "countIn" || take?.state === "recording";
   const pending = !!status?.pendingTakeId;
+  const takeMatchesRequest = !pending || take?.id === status?.pendingTakeId;
+  const waitingForTake = pending && !!midi?.connected && !takeMatchesRequest;
   const canApply =
     enabled &&
     closed &&
@@ -245,7 +247,10 @@ export function RecordingPanel({ session }: { session: DawSession }) {
         </div>
         {take && (
           <p role="status" data-testid="midi-take-status">
-            {takeLabels[take.state]} · {take.notes.length}/64 notas ·{" "}
+            {waitingForTake
+              ? "Inicio de toma solicitado; esperando confirmación del motor"
+              : takeLabels[take.state]}{" "}
+            · {takeMatchesRequest ? take.notes.length : 0}/64 notas ·{" "}
             {take.state === "countIn"
               ? `${(take.countInRemainingTicks / 96).toFixed(2)} pulsos previos · `
               : ""}
@@ -254,7 +259,7 @@ export function RecordingPanel({ session }: { session: DawSession }) {
           </p>
         )}
         {take?.issue && <p role="alert">{take.issue}</p>}
-        {!!take?.notes.length && (
+        {!!take?.notes.length && takeMatchesRequest && (
           <figure className="midi-preview">
             <figcaption>
               Vista previa de la toma · Piano {(midi?.row ?? 0) + 1}
@@ -299,7 +304,7 @@ export function RecordingPanel({ session }: { session: DawSession }) {
             Aceptar toma MIDI en su pista
           </button>
           <button
-            disabled={!enabled || !pending || taking}
+            disabled={!enabled || !pending || taking || waitingForTake}
             onClick={() => void session.discardMidiTake()}
           >
             Descartar toma MIDI

@@ -180,12 +180,18 @@ impl AudioCapture {
             match result {
                 Ok(()) => active.status.state = CaptureState::Ready,
                 Err(e) => {
-                    active.status.state = if active.shared.command.load(Ordering::Acquire) == 2 {
+                    active.status.state = if active.shared.command.load(Ordering::Acquire) == 2
+                        && e.code == ErrorCode::InvalidArgument
+                    {
                         CaptureState::Cancelled
                     } else {
                         CaptureState::Failed
                     };
-                    active.status.error = Some(e.message);
+                    active.status.error = if active.status.state == CaptureState::Cancelled {
+                        None
+                    } else {
+                        Some(e.message)
+                    };
                 }
             }
         }
@@ -368,7 +374,7 @@ fn write_capture(
         loop {
             let command = shared.command.load(Ordering::Acquire);
             if command == 2 {
-                return Err(invalid("Audio take cancelled; new output removed"));
+                return Err(invalid("Audio take cancelled"));
             }
             match shared.failure.load(Ordering::Acquire) {
                 0 => (),
@@ -419,10 +425,26 @@ fn write_capture(
     #[cfg(feature = "native-audio")]
     drop(stream);
     drop(file);
-    if result.is_err() {
-        let _ = std::fs::remove_file(&options.path);
+    cleanup_partial(&options.path, result, |path| std::fs::remove_file(path))
+}
+
+fn cleanup_partial(
+    path: &std::path::Path,
+    result: Result<()>,
+    remove: impl FnOnce(&std::path::Path) -> std::io::Result<()>,
+) -> Result<()> {
+    let Err(error) = result else {
+        return Ok(());
+    };
+    match remove(path) {
+        Ok(()) => Err(error),
+        Err(cleanup) if cleanup.kind() == std::io::ErrorKind::NotFound => Err(error),
+        Err(cleanup) => Err(io_error(format!(
+            "{}; cannot remove incomplete capture {}: {cleanup}",
+            error.message,
+            path.display()
+        ))),
     }
-    result
 }
 
 pub fn input_devices() -> Result<Vec<crate::OutputDevice>> {
@@ -564,6 +586,60 @@ mod tests {
             assert!(Instant::now() < end);
             thread::sleep(Duration::from_millis(2));
         }
+    }
+    #[test]
+    fn partial_cleanup_preserves_original_errors_and_reports_failed_removal() {
+        let path = std::path::Path::new("unfinished take.wav");
+        for kind in [None, Some(std::io::ErrorKind::NotFound)] {
+            let error = cleanup_partial(path, Err(invalid("Audio take cancelled")), |_| {
+                kind.map_or(Ok(()), |kind| Err(std::io::Error::from(kind)))
+            })
+            .unwrap_err();
+            assert_eq!(error.code, ErrorCode::InvalidArgument);
+            assert_eq!(error.message, "Audio take cancelled");
+        }
+        let error = cleanup_partial(path, Err(invalid("Audio take cancelled")), |_| {
+            Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied))
+        })
+        .unwrap_err();
+        assert_eq!(error.code, ErrorCode::StreamError);
+        assert!(error.message.contains("Audio take cancelled"));
+        assert!(
+            error
+                .message
+                .contains("cannot remove incomplete capture unfinished take.wav")
+        );
+        cleanup_partial(path, Ok(()), |_| panic!("completed WAV must survive")).unwrap();
+    }
+    #[test]
+    fn cancellation_reports_cleanup_failure_instead_of_success() {
+        let mut capture = AudioCapture::default();
+        let path = options().path;
+        let _input = capture
+            .start_manual(CaptureOptions {
+                path: path.clone(),
+                ..options()
+            })
+            .unwrap();
+        capture.cancel();
+        let cancelled = settle(&mut capture);
+        assert_eq!(cancelled.state, CaptureState::Cancelled);
+        assert!(cancelled.error.is_none());
+        assert!(!path.exists());
+        // Model the worker's cleanup error without OS permissions or a physical input.
+        let active = capture.active.as_mut().unwrap();
+        active.status.state = CaptureState::Recording;
+        active.thread = Some(thread::spawn(|| {
+            Err(io_error("cannot remove incomplete capture"))
+        }));
+        let failed = settle(&mut capture);
+        assert_eq!(failed.state, CaptureState::Failed);
+        assert!(
+            failed
+                .error
+                .unwrap()
+                .contains("cannot remove incomplete capture")
+        );
     }
     #[test]
     fn input_queue_overflow_and_stream_failure_remove_the_new_partial_wav() {

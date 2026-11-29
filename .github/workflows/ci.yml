@@ -101,6 +101,8 @@ jobs:
         run: cargo test -p daw-cli --release --features offline-diagnostics --locked --bin daw-cli --test diagnostics_contract navigation
       - name: Build desktop debug without installer
         run: npm run desktop:build -- --debug --no-bundle
+      - name: Verify release MIDI callback parser and failure-path memory
+        run: cargo test -p daw-audio --release --features native-midi,rt-diagnostics --locked --lib input_tests
       - name: Verify unchanged lockfiles and generated types
         if: always()
         run: git diff --exit-code -- Cargo.lock package-lock.json src/shared/api/generated/api.ts

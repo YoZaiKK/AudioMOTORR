@@ -1,10 +1,14 @@
 # Estado verificado, objetivos y siguiente etapa
 
-**19–21 — Entrada MIDI y grabación:** tres flujos implementados localmente,
+**19–21 — Entrada MIDI y grabación:** tres flujos publicados en `99c92e2`,
 con colas/buffers acotados, tomas explícitas, CLI y desktop.
 [Reporte y límites de aceptación](etapas-19-21-entradas-grabacion.md).
 Sin puertos MIDI inventariados; sin captura física de micrófono en esta aceptación.
-Sigue completar aceptación física disponible y definir pistas de audio/edición.
+CI Linux/Windows de esa revisión correcta. El usuario confirmó consolidar estas
+etapas con pruebas sintéticas y enumeración. [Cierre y ajustes](cierre-19-21.md):
+callback MIDI sin asignaciones al fallar, espera explícita del inicio de toma y
+cancelación WAV con errores de limpieza observables. La aceptación física queda
+fuera del alcance acordado; sigue definir el contrato de pistas de audio/edición.
 
 **Exportación MIDI del piano implementada y verificada localmente:** SMF1,
 CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.

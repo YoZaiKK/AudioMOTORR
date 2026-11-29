@@ -193,22 +193,38 @@ pub(crate) struct MidiIngress {
     #[cfg(feature = "native-midi")]
     last_stamp: u64,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum InputRejection {
+    Invalid,
+    Closed,
+    Full,
+}
 impl MidiIngress {
     pub fn configure(&mut self, row: u8, channel: Option<u8>) {
         self.row = row;
         self.channel = channel;
     }
     pub fn push(&mut self, event: LiveMidiEvent) -> Result<()> {
+        self.enqueue(event).map_err(|error| match error {
+            InputRejection::Invalid => invalid("Invalid or out-of-order MIDI event"),
+            InputRejection::Closed => invalid("MIDI input failed; close and reopen monitoring"),
+            InputRejection::Full => AudioError::new(
+                ErrorCode::QueueFull,
+                "MIDI queue overflow; monitoring must be reopened",
+            ),
+        })
+    }
+    fn enqueue(&mut self, event: LiveMidiEvent) -> std::result::Result<(), InputRejection> {
         if event.channel >= 16
             || event.row >= 4
             || !(24..=84).contains(&event.pitch)
             || event.velocity > 127
             || event.frame < self.last_frame
         {
-            return Err(invalid("Invalid or out-of-order MIDI event"));
+            return Err(InputRejection::Invalid);
         }
         if self.shared.failure.load(Ordering::Acquire) != 0 {
-            return Err(invalid("MIDI input failed; close and reopen monitoring"));
+            return Err(InputRejection::Closed);
         }
         self.last_frame = event.frame;
         self.shared.received.fetch_add(1, Ordering::Relaxed);
@@ -223,10 +239,7 @@ impl MidiIngress {
             })
             .map_err(|_| {
                 self.shared.failure.store(1, Ordering::Release);
-                AudioError::new(
-                    ErrorCode::QueueFull,
-                    "MIDI queue overflow; monitoring must be reopened",
-                )
+                InputRejection::Full
             })
     }
     #[cfg(feature = "native-midi")]
@@ -256,7 +269,8 @@ impl MidiIngress {
         });
         let nanos = wall.saturating_add(stamp.saturating_sub(source).saturating_mul(1000));
         let frame = self.shared.frame_at(nanos).max(self.last_frame);
-        let _ = self.push(LiveMidiEvent {
+        // Copy rejection codes keep error reporting off the MIDI callback.
+        let _ = self.enqueue(LiveMidiEvent {
             frame,
             row: self.row,
             channel: bytes[0] & 15,
@@ -568,6 +582,36 @@ pub(crate) mod native {
 #[cfg(all(test, feature = "native-midi"))]
 mod input_tests {
     use super::*;
+    #[cfg(feature = "rt-diagnostics")]
+    #[test]
+    fn midi_input_callback_does_not_allocate_or_free_on_full_failed_or_invalid_input() {
+        let (mut q, _processor) = PerformanceProcessor::new(8000);
+        let mut input = q.ingress.take().unwrap();
+        let sysex = [0xf0; 256];
+        let info = allocation_counter::measure(|| {
+            for stamp in 1..=MIDI_EVENT_CAPACITY as u64 + 1 {
+                input.receive(stamp, &[0x90, 60, 100]);
+            }
+            for stamp in 1000..1064 {
+                input.receive(stamp, &[0x80, 60, 0]);
+            }
+            input.receive(1064, &sysex);
+            input.receive(1065, &[0x90, 255, 100]);
+            input.receive(0, &[0x90, 60, 100]);
+        });
+        assert_eq!(
+            (
+                info.count_total,
+                info.bytes_total,
+                info.count_current,
+                info.bytes_current
+            ),
+            (0, 0, 0, 0)
+        );
+        assert_eq!(q.shared.failure.load(Ordering::Acquire), 1);
+        assert_eq!(q.shared.invalid.load(Ordering::Relaxed), 1);
+        assert_eq!(q.shared.ignored.load(Ordering::Relaxed), 1);
+    }
     #[test]
     fn timestamped_midi_messages_filter_channels_and_normalize_velocity_zero_without_copying_sysex()
     {

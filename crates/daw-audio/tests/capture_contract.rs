@@ -71,6 +71,9 @@ fn finite_capture_preserves_distinct_channels_exact_duration_and_exclusive_desti
         samples
     );
     let bytes = std::fs::read(&path).unwrap();
+    capture.cancel();
+    assert_eq!(capture.status().state, CaptureState::Ready);
+    assert_eq!(std::fs::read(&path).unwrap(), bytes);
     assert!(capture.start_manual(options(path.clone(), 2, 997)).is_err());
     assert_eq!(std::fs::read(path).unwrap(), bytes);
 }
@@ -92,7 +95,9 @@ fn finish_cancel_invalid_input_and_worker_shutdown_finalize_or_remove_only_new_f
         .unwrap();
     input.push(&[0.5; 64]);
     capture.cancel();
-    assert_eq!(settled(&mut capture).state, CaptureState::Cancelled);
+    let status = settled(&mut capture);
+    assert_eq!(status.state, CaptureState::Cancelled);
+    assert!(status.error.is_none());
     assert!(!cancelled.exists());
     for (name, bad) in [("nan.wav", vec![f32::NAN]), ("alignment.wav", vec![0.0])] {
         let path = files.0.join(name);
