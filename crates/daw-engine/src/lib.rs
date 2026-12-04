@@ -817,11 +817,12 @@ impl AudioEngine {
             let count = arrangement
                 .frames_until_boundary(self.state.tempo)
                 .min((frames - offset) as u64) as usize;
-            mixer.render(
-                sampler,
-                &mut output[offset * channels..(offset + count) * channels],
-                master,
-            )?;
+            let block = &mut output[offset * channels..(offset + count) * channels];
+            if let Some(audio) = arrangement.audio_at_phase(self.state.tempo) {
+                mixer.render_audio_regions(sampler, block, master, audio, true)?;
+            } else {
+                mixer.render(sampler, block, master)?;
+            }
             arrangement.advance(count as u64, self.state.tempo);
             offset += count;
         }
@@ -923,11 +924,22 @@ impl AudioEngine {
                 self.render_sequenced(playing_output)?;
             } else if let Some(sampler) = &mut self.sampler {
                 if let Some(mixer) = &mut self.mixer {
-                    mixer.render(
-                        sampler,
-                        playing_output,
-                        self.ramp.as_mut().expect("mixed sampler has a master ramp"),
-                    )?;
+                    let master = self.ramp.as_mut().expect("mixed sampler has a master ramp");
+                    if let Some(audio) = self
+                        .arrangement
+                        .as_ref()
+                        .and_then(|a| a.audio_at_phase(self.state.tempo))
+                    {
+                        mixer.render_audio_regions(
+                            sampler,
+                            playing_output,
+                            master,
+                            audio,
+                            false,
+                        )?;
+                    } else {
+                        mixer.render(sampler, playing_output, master)?;
+                    }
                 } else {
                     sampler.render_interleaved(playing_output)?;
                     for frame in playing_output.chunks_exact_mut(channels) {

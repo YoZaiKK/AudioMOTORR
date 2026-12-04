@@ -8,6 +8,14 @@ and 16 optional asset references. Unknown versions/fields, malformed dimensions,
 invalid values and documents above 1 MiB fail before replacing the selected
 project. V1 is migrated explicitly in memory; unknown versions are rejected.
 
+## Version 7 WAV regions
+
+Projects that use WAV regions save as v7. The required `audio_regions` array
+adds up to eight WAV placements per arrangement track, using the same portable
+assets as clips. Each placement has a bar window and a source frame range.
+Projects without WAV regions save as v6. The reader accepts v1 through v7.
+[WAV region contract](wav-regions.md).
+
 ## Version 6 navigation fields
 
 V6 requires `loop_settings: {enabled, start_tick, end_tick}`. Integer ticks use
@@ -116,8 +124,9 @@ loading/cancelling/decoder errors do not manufacture an installed bank.
 
 The file contains no PCM, command IDs, preparation IDs, meters, musical position,
 active voices, runtime master gain or device choice. Dirty status compares the
-selected document with its last saved/opened snapshot. Project title and asset
-references are document fields; transport remains transient.
+selected document with its last saved or opened snapshot. For a new project,
+the baseline is the initial empty document. Project title and asset references
+are document fields. Transport remains transient.
 
 ## Pattern and scene export
 

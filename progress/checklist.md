@@ -1,5 +1,12 @@
 # Etapas de implementación
 
+**Plan posterior a 19–21, paso 1 verificado localmente.**
+
+- [x] Confirmar apertura con cambios pendientes y conservar el documento ante fallos.
+- [x] Verificar el guardado en la ruta correcta, el cierre con Escape y la devolución del foco en WebView2.
+- [x] Reorganizar la ventana, conservar borradores y verificar los cuatro modos en Windows. [Resultados del paso 2](etapa-2-reorganizacion-ui.md).
+- [x] Definir, implementar y verificar el primer flujo de regiones WAV. [Resultados del paso 3](etapa-3-regiones-wav.md).
+
 **19–21 — Entradas y grabación entregadas en `99c92e2`:** monitor MIDI,
 tomas revisables y captura WAV con preparación portable de samples.
 [Reporte](etapas-19-21-entradas-grabacion.md), [contrato](../docs/recording-contract.md)
@@ -7,6 +14,10 @@ y [guía](../howToRunThis/19-entradas-y-grabacion.md). Hardware MIDI no disponib
 captura física de micrófono no ejecutada. No se declara cierre físico.
 [CI Linux/Windows correcta](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46209540935)
 para ese SHA; [consolidación y cierre del alcance acordado](cierre-19-21.md).
+La consolidación `71aad86` pasó Linux headless y Windows desktop en el
+[run 46250351221](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46250351221).
+El [plan de trabajo posterior](plan-siguientes-pasos.md#plan-de-trabajo-tras-las-etapas-1921)
+prioriza la protección de ediciones, la reorganización de la UI y luego las regiones de audio.
 
 **Exportación MIDI del piano implementada y verificada localmente:** exportador
 SMF1, CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.
@@ -22,7 +33,7 @@ La implementación de entrada MIDI (19), grabación MIDI (20) y captura de audio
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica
 y persistencia v6 con el instrumento existente. El reporte registra comprobaciones,
-paquete y publicación. Grabación, puertos MIDI y mapas de tempo siguen pendientes.
+paquete y publicación. Los puertos y la grabación llegaron en 19–21. Los mapas de tempo siguen pendientes.
 
 **17.5.a–d implementadas y verificadas localmente:** [diagnósticos y entrega de navegación](etapa-17.5-navegacion.md).
 144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,

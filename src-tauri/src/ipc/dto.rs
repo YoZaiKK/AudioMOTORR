@@ -359,6 +359,8 @@ pub fn bindings_text() -> String {
         PianoSnapshotDto::decl(&cfg),
         ErrorCodeDto::decl(&cfg),
         RegionDto::decl(&cfg),
+        AudioRegionDto::decl(&cfg),
+        AudioRegionTrimDto::decl(&cfg),
         ArrangementEditDto::decl(&cfg),
         ActiveRegionDto::decl(&cfg),
         ArrangementEventDto::decl(&cfg),

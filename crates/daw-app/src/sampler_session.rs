@@ -168,7 +168,7 @@ impl Application {
     pub(crate) fn start_sample_preparation(
         &mut self,
         config: EngineConfig,
-        files: Vec<SampleFileSelection>,
+        mut files: Vec<SampleFileSelection>,
         update_references: bool,
     ) -> Result<PreparationSnapshot> {
         self.samples.poll();
@@ -204,12 +204,44 @@ impl Application {
         let cancel = Arc::new(AtomicBool::new(false));
         let mut selected = self.project.clone();
         if update_references {
+            for existing in
+                crate::project_file::resolved_assets(&selected, self.project_path.as_deref())
+                    .map_err(|e| invalid(e.to_string()))?
+            {
+                if !selected.arrangement().uses_audio_sample(existing.slot) {
+                    continue;
+                }
+                if let Some(replacement) = files.iter().find(|f| f.slot == existing.slot) {
+                    let current = existing
+                        .path
+                        .canonicalize()
+                        .map_err(|e| invalid(e.to_string()))?;
+                    if replacement
+                        .path
+                        .canonicalize()
+                        .map_err(|e| invalid(e.to_string()))?
+                        != current
+                    {
+                        return Err(invalid(
+                            "Remove WAV regions before replacing their source sample",
+                        ));
+                    }
+                } else {
+                    files.push(existing);
+                }
+            }
             for slot in 0..16 {
+                if selected.arrangement().uses_audio_sample(slot) {
+                    continue;
+                }
                 selected
                     .set_asset(slot, None)
                     .map_err(|e| invalid(e.to_string()))?;
             }
             for file in &files {
+                if selected.arrangement().uses_audio_sample(file.slot) {
+                    continue;
+                }
                 let absolute =
                     std::path::absolute(&file.path).map_err(|e| invalid(e.to_string()))?;
                 let path = absolute

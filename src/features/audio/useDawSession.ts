@@ -48,6 +48,15 @@ function acknowledged(snapshot: ServiceSnapshotDto | null, id: string) {
     BigInt(snapshot.lastAppliedCommand) >= BigInt(id)
   );
 }
+type ProjectOpenDecision =
+  | { action: "check"; draftTitle?: string }
+  | { action: "discard" }
+  | { action: "save"; path: string; overwrite: boolean; title: string };
+
+type ProjectOpenResult =
+  | { kind: "confirm" | "opened"; document: ProjectDocumentDto }
+  | { kind: "saved"; document: ProjectDocumentDto; error: ApiError };
+
 export function useDawSession() {
   const native = desktopClient.available();
   const [info, setInfo] = useState<AppInfoDto | null>(null);
@@ -720,13 +729,43 @@ export function useDawSession() {
         },
         (next) => applyDocument(next, false),
       ),
-    openProject: (path: string) =>
-      run(
-        () => {
+    openProject: (path: string, decision: ProjectOpenDecision) =>
+      run<ProjectOpenResult>(
+        async () => {
           documentGeneration.current += 1;
-          return desktopClient.openProject(path);
+          if (decision.action === "check") {
+            // A document refresh after an edit can still be in flight.
+            const selected = await desktopClient.document();
+            if (
+              selected.dirty ||
+              (decision.draftTitle !== undefined &&
+                decision.draftTitle.trim() !== selected.summary.title)
+            ) {
+              return { kind: "confirm", document: selected };
+            }
+          }
+          const saved =
+            decision.action === "save"
+              ? await desktopClient.saveProject(
+                  decision.path,
+                  decision.overwrite,
+                  decision.title,
+                )
+              : null;
+          try {
+            return {
+              kind: "opened",
+              document: await desktopClient.openProject(path),
+            };
+          } catch (reason) {
+            if (!saved) throw reason;
+            return { kind: "saved", document: saved, error: apiError(reason) };
+          }
         },
-        (next) => applyDocument(next, true),
+        (result) => {
+          applyDocument(result.document, result.kind === "opened");
+          if (result.kind === "saved") setError(result.error);
+        },
       ),
     prepareProjectSamples: (sampleRate: number, channels: number) =>
       run(

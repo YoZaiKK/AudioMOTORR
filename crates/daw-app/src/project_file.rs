@@ -1,5 +1,7 @@
 //! Versioned document I/O. Never call from audio processing.
-pub use crate::project_arrangement_document::{ArrangementDocument, RegionDocument};
+pub use crate::project_arrangement_document::{
+    ArrangementDocument, AudioRegionDocument, RegionDocument,
+};
 pub use crate::project_launcher_document::{
     ClipDocument, LauncherDocument, PlaybackModeDocument, QuantizationDocument, SceneActionDocument,
 };
@@ -23,7 +25,7 @@ pub use crate::project_automation_document::{
 pub use crate::project_piano_document::{PianoDocument, PianoNoteDocument};
 pub type ProjectResult<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 pub const MAX_PROJECT_BYTES: usize = 1024 * 1024;
-pub const PROJECT_VERSION: u32 = 6;
+pub const PROJECT_VERSION: u32 = 7;
 static NEXT_FILE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -370,13 +372,17 @@ pub struct ProjectDocument {
     pub arrangement: ArrangementDocument,
     pub piano_roll: PianoDocument,
     pub automation: AutomationDocument,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_regions:
+        Option<[[Option<AudioRegionDocument>; daw_domain::AUDIO_REGIONS_PER_ROW]; 4]>,
 }
 impl ProjectDocument {
     pub fn from_project(project: &Project) -> Self {
         let base = Version2ProjectDocument::from_project(project);
+        let audio = project.arrangement().has_audio();
         Self {
             format: base.format,
-            version: PROJECT_VERSION,
+            version: if audio { PROJECT_VERSION } else { 6 },
             id: base.id,
             title: base.title,
             bpm: base.bpm,
@@ -391,11 +397,21 @@ impl ProjectDocument {
             piano_roll: PianoDocument::from_piano(project.piano_roll()),
             automation: AutomationDocument::from_automation(project.automation()),
             loop_settings: LoopDocument::from_settings(project.loop_settings()),
+            audio_regions: audio.then(|| {
+                project
+                    .arrangement()
+                    .audio_regions()
+                    .map(|row| row.map(|r| r.map(Into::into)))
+            }),
         }
     }
     pub fn into_project(self) -> ProjectResult<Project> {
-        if self.version != PROJECT_VERSION || self.format != "audiomotorr-project" {
-            return Err("Expected audiomotorr-project v6".into());
+        if !matches!(
+            (self.version, self.audio_regions.is_some()),
+            (6, false) | (PROJECT_VERSION, true)
+        ) || self.format != "audiomotorr-project"
+        {
+            return Err("Expected audiomotorr-project v6 or v7 with audio regions".into());
         }
         let settings = self.loop_settings.into_settings()?;
         let mode = self.playback_mode;
@@ -414,7 +430,17 @@ impl ProjectDocument {
             launcher: self.launcher,
         }
         .into_project()?;
-        project.set_arrangement(self.arrangement.into_arrangement(project.launcher())?)?;
+        let mut arrangement = self.arrangement.into_arrangement(project.launcher())?;
+        if let Some(rows) = self.audio_regions {
+            for (row, regions) in rows.into_iter().enumerate() {
+                for (slot, region) in regions.into_iter().enumerate() {
+                    if let Some(region) = region {
+                        arrangement.set_audio_region(row, slot, Some(region.into()))?;
+                    }
+                }
+            }
+        }
+        project.set_arrangement(arrangement)?;
         project.set_piano_roll(self.piano_roll.into_piano()?);
         project.set_automation(self.automation.into_automation()?);
         project.set_playback_mode(mode.into());
@@ -442,6 +468,9 @@ fn decode_versioned(bytes: &[u8]) -> ProjectResult<(Project, u32)> {
         .get("version")
         .and_then(serde_json::Value::as_u64)
         .ok_or("Missing project version")?;
+    if version == 6 && value.get("audio_regions").is_some() {
+        return Err("Audio regions require project version 7".into());
+    }
     // A strict typed second pass preserves duplicate-field rejection and float round trips.
     let decode: fn(&[u8]) -> ProjectResult<Project> = match version {
         1 => |b| decode_typed(b, LegacyProjectDocument::into_project),
@@ -449,8 +478,8 @@ fn decode_versioned(bytes: &[u8]) -> ProjectResult<(Project, u32)> {
         3 => |b| decode_typed(b, Version3ProjectDocument::into_project),
         4 => |b| decode_typed(b, Version4ProjectDocument::into_project),
         5 => |b| decode_typed(b, Version5ProjectDocument::into_project),
-        6 => |b| decode_typed(b, ProjectDocument::into_project),
-        _ => return Err("Unsupported project version; expected v1 through v6".into()),
+        6 | 7 => |b| decode_typed(b, ProjectDocument::into_project),
+        _ => return Err("Unsupported project version; expected v1 through v7".into()),
     };
     Ok((decode(bytes)?, version as u32))
 }
@@ -514,6 +543,7 @@ pub fn read_project_with_version(path: &Path) -> ProjectResult<(Project, PathBuf
     let (project, version) = decode_versioned(&bytes)?;
     for selection in resolved_assets(&project, Some(&path))? {
         asset_metadata(&selection.path)?;
+        crate::audio_regions::validate_wav_regions(&project, selection.slot, &selection.path)?;
     }
     Ok((project, path, version))
 }
@@ -594,6 +624,12 @@ pub fn save_project(
                 return Err("Asset grew beyond its encoded size limit".into());
             }
             output.sync_all()?;
+            drop(output);
+            crate::audio_regions::validate_wav_regions(
+                project,
+                selection.slot,
+                &parent.join(&relative),
+            )?;
             next.set_asset(selection.slot, Some(relative))?;
         }
     }
@@ -642,7 +678,7 @@ impl Application {
     pub fn project_status(&self) -> ProjectStatus {
         ProjectStatus {
             path: self.project_path.clone(),
-            dirty: self.saved_project.as_ref() != Some(&self.project),
+            dirty: self.project_baseline != self.project,
             document: ProjectDocument::from_project(&self.project),
         }
     }
@@ -667,7 +703,7 @@ impl Application {
                 .map_err(app_error)?;
         self.project = project;
         self.project_path = Some(path);
-        self.saved_project = Some(self.project.clone());
+        self.project_baseline = self.project.clone();
         Ok(self.project_status())
     }
     pub fn open_project(&mut self, path: &Path) -> crate::Result<ProjectStatus> {
@@ -682,7 +718,7 @@ impl Application {
         let (project, path) = read_project(path).map_err(app_error)?;
         self.project = project;
         self.project_path = Some(path);
-        self.saved_project = Some(self.project.clone());
+        self.project_baseline = self.project.clone();
         Ok(self.project_status())
     }
     pub fn prepare_project_samples(
@@ -703,7 +739,7 @@ mod tests {
     #[test]
     fn dirty_status_tracks_all_new_launcher_document_fields() {
         let mut app = Application::new().unwrap();
-        app.saved_project = Some(app.project.clone());
+        assert!(app.project_status().path.is_none());
         assert!(!app.project_status().dirty);
         for edit in 0..5 {
             match edit {
@@ -725,7 +761,7 @@ mod tests {
                 _ => unreachable!(),
             }
             assert!(app.project_status().dirty, "edit {edit}");
-            app.project = app.saved_project.clone().unwrap();
+            app.project = app.project_baseline.clone();
             assert!(!app.project_status().dirty);
         }
     }

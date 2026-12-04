@@ -52,6 +52,22 @@
   background: #416c32;
   border-color: #b4ec78;
 }
+.arrangement-with-wav .arrangement-track {
+  height: 88px;
+}
+.arrangement-track .region-wav {
+  top: 45px;
+  background: #38315c;
+  border-color: #b3a0ee;
+}
+.audio-region-panel {
+  border-top: 1px solid #354352;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+.audio-region-source {
+  overflow-wrap: anywhere;
+}
 .arrangement-playhead {
   position: absolute;
   top: 25px;
@@ -146,6 +162,36 @@
 .project-panel details {
   margin: 16px 0;
 }
+.project-open-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem;
+  color: inherit;
+  background: #1a1f28;
+  border: 1px solid #465368;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.project-open-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+.project-open-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.project-open-dialog h3 {
+  margin: 0;
+}
+.project-open-paths {
+  overflow: auto;
+}
+.project-open-paths > :first-child {
+  margin-top: 0;
+}
+.project-open-dialog input {
+  width: 100%;
+}
 @media (max-width: 600px) {
   .project-fields {
     grid-template-columns: 1fr;
@@ -171,9 +217,188 @@ body {
 }
 
 .workspace {
-  max-width: 900px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 64px 24px;
+}
+
+.workspace-header {
+  z-index: 1;
+  background: #171c24;
+  border-bottom: 1px solid #384554;
+}
+
+.workspace-top,
+.workspace-transport,
+.workspace-tabs {
+  padding: 8px 18px;
+}
+
+.workspace-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.workspace-identity {
+  min-width: 0;
+}
+
+.workspace-brand {
+  color: #86d6b3;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.workspace-identity h1 {
+  margin: 2px 0;
+  overflow: hidden;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-identity [role="status"],
+.workspace-audio,
+.transport-feedback,
+.workspace-mode {
+  font-size: 0.8rem;
+}
+
+.workspace-header button,
+.workspace-header select,
+.workspace-header input {
+  padding: 6px 9px;
+}
+
+.workspace-mode {
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-mode select {
+  margin: 0;
+}
+
+.workspace-file-actions,
+.workspace-audio,
+.transport-controls,
+.transport-actions,
+.transport-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.workspace-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 6px 12px;
+  background: #121820;
+  border-block: 1px solid #303744;
+}
+
+.transport-bar .tempo-form {
+  margin: 0;
+  gap: 6px;
+}
+
+.transport-bar #tempo {
+  width: 5rem;
+}
+
+.transport-feedback {
+  margin-top: 6px;
+  color: #b4bdcb;
+}
+
+.audio-ready {
+  color: #86d6b3;
+}
+
+.workspace-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, max-content));
+  gap: 6px;
+}
+
+.workspace-tabs button {
+  background: #171c24;
+  border-color: transparent;
+}
+
+.workspace-tabs button[aria-selected="true"] {
+  background: #243c3a;
+  border-color: #86d6b3;
+  color: #dcf9ed;
+}
+
+.workspace-content {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 18px 22px;
+  scrollbar-gutter: stable;
+}
+
+.workspace-view .panel,
+.workspace-view .status-panel {
+  margin-top: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .workspace-top,
+  .workspace-transport,
+  .workspace-tabs {
+    padding: 4px 10px;
+  }
+
+  .workspace-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+  }
+
+  .workspace-mode {
+    grid-column: 1 / -1;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .workspace-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .workspace-header button,
+  .workspace-header input,
+  .workspace-header select {
+    font-size: 0.82rem;
+    padding: 5px 7px;
+  }
+
+  .transport-bar #tempo {
+    width: 3.7rem;
+  }
+
+  .transport-bar .tempo-form {
+    font-size: 0.82rem;
+  }
+
+  .workspace-content {
+    padding-inline: 10px;
+  }
+
+  .workspace-view .panel {
+    margin-top: 8px;
+  }
 }
 
 .eyebrow {
@@ -235,9 +460,6 @@ dd {
   border: 1px solid #303744;
   border-radius: 12px;
   background: #1a1f28;
-}
-.workspace {
-  padding-top: 32px;
 }
 h1 small {
   color: #b4bdcb;
@@ -487,9 +709,6 @@ summary {
   }
 }
 @media (max-width: 480px) {
-  .workspace {
-    padding: 24px 14px;
-  }
   .panel {
     padding: 18px;
   }

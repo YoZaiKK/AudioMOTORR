@@ -8,6 +8,9 @@ MIDI file exchange: import with part selection and note previews, and complete-s
 SMF1 export with explicit tempo-rounding review.
 Live MIDI input, reviewed MIDI takes and finite WAV input capture are now
 implemented; hardware-specific acceptance limits are recorded below.
+The desktop workspace keeps transport visible and opens the editor for the
+project's mode. The arrangement supports portable, trimmed WAV regions alongside
+clips, with playback and full-song export.
 
 ## Current capabilities
 
@@ -26,20 +29,25 @@ implemented; hardware-specific acceptance limits are recorded below.
 | Piano roll       | Four tracks × 64 notes, pitch/velocity/duration editing, 1–64 bars, 16 sine voices, observed position and complete-song export.                            |
 | Automation       | Four-channel volume trim/pan curves, 32 points per lane, linear/hold segments, exact observed phase and shared live/offline evaluation.                    |
 | Navigation       | Piano/arrangement song cursor, settled stopped/paused seeks, exact audition loops with fades and aligned automation. Full-song exports remain one pass.    |
-| Projects         | Portable JSON v6 with loops/automation/piano/arrangement/clips/scenes, relative assets and explicit v1–v5 migration. Opening does not start playback.      |
+| Projects         | Portable JSON v6 and v7 with relative assets. V7 stores WAV regions. The reader migrates v1–v5, and opening a project keeps audio closed.                  |
 | Export           | Float32 WAV of pattern, initial scene, full arrangement or piano song, cut/finish tails and exclusive destinations; CLI scene override remains available.  |
 | Diagnostics      | Release-only piano/arrangement loop/seek and automation diagnostics; independent PCM/event/phase references, explicit output and processing-memory checks. |
 
 Editing a running clip changes the document; launch it again to use the new content.
 Saved initial scenes determine export and remain separate from live launch history.
-This is a groovebox/launcher foundation with input/recording paths; plugin hosting,
-audio timeline editing, resampling and time stretching remain future work. The
-arrangement now has a four-track editor, saved regions, observed playback and
-full-song WAV export; see the [contract](docs/arrangement-contract.md) and
+The arrangement has a four-track editor, WAV trims, observed playback and
+full-song WAV export. See the [WAV region contract](docs/wav-regions.md) and
 [walkthrough](howToRunThis/13-arreglos.md).
 See the [clip/scene walkthrough](howToRunThis/10-clips-escenas.md).
 
 ## App screenshots
+
+The persistent transport stays above the arrangement. A clip and a trimmed WAV
+occupy separate lanes at the same bar in the synthetic example below.
+[WAV verification and relocation](progress/etapa-3-regiones-wav.md) ·
+[Desktop workspace and four editing modes](progress/etapa-2-reorganizacion-ui.md).
+
+![Persistent transport above the arrangement with clip and WAV lanes](docs/screenshots/wav-regions-stage3/arreglo-wav-1000.png)
 
 Actual input/recording controls in compiled Windows WebView2. MIDI discovery
 found no ports, so opening/recording MIDI stays gated. The Realtek microphone
@@ -183,8 +191,8 @@ The three milestones after MIDI file exchange are implemented and delivered:
 Software acceptance is consolidated in the [closure report](progress/cierre-19-21.md).
 Physical keyboard/microphone tests remain outside the agreed acceptance scope.
 Detailed phases and completion criteria are in the [current execution plan](progress/plan-siguientes-pasos.md).
-Audio tracks/editing, effects, tempo maps, plugin hosting and time stretching
-follow later contract decisions. Historical listening requirements remain tracked
+Further work includes effects, tempo maps, plugin hosting and time stretching.
+Historical listening requirements remain tracked
 in their own reports; publishing this increment does not close them.
 
 ## Earlier increments

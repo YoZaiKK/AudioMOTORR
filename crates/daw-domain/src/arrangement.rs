@@ -4,6 +4,8 @@ use crate::{CLIPS_PER_ROW, Clip, ClipLauncher, PATTERN_ROWS, PATTERN_STEPS};
 
 pub const REGIONS_PER_ROW: usize = 32;
 pub const ARRANGEMENT_MAX_BARS: usize = 4096;
+pub const AUDIO_REGIONS_PER_ROW: usize = 8;
+pub const MAX_REGION_SOURCE_FRAMES: u32 = 1 << 20;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ArrangementError {
@@ -13,6 +15,10 @@ pub enum ArrangementError {
     InvalidRange,
     Overlap,
     MissingClip,
+    InvalidAudioRegion,
+    InvalidAudioRegionSlot,
+    IncompatibleAudioRates,
+    MissingAudioAsset,
 }
 
 impl fmt::Display for ArrangementError {
@@ -24,11 +30,48 @@ impl fmt::Display for ArrangementError {
             Self::InvalidRange => "region must have positive length within 4096 bars",
             Self::Overlap => "regions in the same row must not overlap",
             Self::MissingClip => "arrangement region references an empty clip slot",
+            Self::InvalidAudioRegion => "audio region requires a valid sample slot, bar range, rate and a nonempty bounded source range",
+            Self::InvalidAudioRegionSlot => "WAV region slot must be between zero and seven",
+            Self::IncompatibleAudioRates => "all WAV regions in the arrangement must share one sample rate",
+            Self::MissingAudioAsset => "audio region references an empty sample slot",
         })
     }
 }
 
 impl std::error::Error for ArrangementError {}
+
+/// PCM is read at its native rate within a half-open, bar-aligned window.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AudioRegion {
+    pub sample_slot: u8,
+    pub start_bar: u16,
+    pub length_bars: u16,
+    pub source_start: u32,
+    pub frame_count: u32,
+    pub sample_rate: u32,
+}
+
+impl AudioRegion {
+    pub fn validate(self) -> Result<(), ArrangementError> {
+        if self.sample_slot as usize >= CLIPS_PER_ROW
+            || self.length_bars == 0
+            || self.end_bar() > ARRANGEMENT_MAX_BARS
+            || !(100..=192_000).contains(&self.sample_rate)
+            || self.frame_count == 0
+            || self
+                .source_start
+                .checked_add(self.frame_count)
+                .is_none_or(|end| end > MAX_REGION_SOURCE_FRAMES)
+        {
+            return Err(ArrangementError::InvalidAudioRegion);
+        }
+        Ok(())
+    }
+
+    pub const fn end_bar(self) -> usize {
+        self.start_bar as usize + self.length_bars as usize
+    }
+}
 
 /// Half-open bar interval referencing a clip in the region's own row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,21 +133,74 @@ impl ClipRegion {
 }
 
 /// Editable fixed-capacity timeline. Slot identity is independent of time order.
-/// This standalone document is not yet part of Project or its file format.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Arrangement {
     rows: [[Option<ClipRegion>; REGIONS_PER_ROW]; PATTERN_ROWS],
+    audio: [[Option<AudioRegion>; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS],
 }
 
 impl Default for Arrangement {
     fn default() -> Self {
         Self {
             rows: [[None; REGIONS_PER_ROW]; PATTERN_ROWS],
+            audio: [[None; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS],
         }
     }
 }
 
 impl Arrangement {
+    pub const fn audio_regions(
+        &self,
+    ) -> &[[Option<AudioRegion>; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS] {
+        &self.audio
+    }
+
+    pub fn set_audio_region(
+        &mut self,
+        row: usize,
+        slot: usize,
+        region: Option<AudioRegion>,
+    ) -> Result<(), ArrangementError> {
+        let track = self.audio.get(row).ok_or(ArrangementError::InvalidRow)?;
+        if slot >= AUDIO_REGIONS_PER_ROW {
+            return Err(ArrangementError::InvalidAudioRegionSlot);
+        }
+        if let Some(region) = region {
+            region.validate()?;
+            if track.iter().enumerate().any(|(index, other)| {
+                index != slot
+                    && other.is_some_and(|other| {
+                        (region.start_bar as usize) < other.end_bar()
+                            && (other.start_bar as usize) < region.end_bar()
+                    })
+            }) {
+                return Err(ArrangementError::Overlap);
+            }
+            if self.audio.iter().enumerate().any(|(r, entries)| {
+                entries.iter().enumerate().any(|(s, other)| {
+                    (r, s) != (row, slot)
+                        && other.is_some_and(|other| other.sample_rate != region.sample_rate)
+                })
+            }) {
+                return Err(ArrangementError::IncompatibleAudioRates);
+            }
+        }
+        self.audio[row][slot] = region;
+        Ok(())
+    }
+
+    pub fn has_audio(&self) -> bool {
+        self.audio.iter().flatten().any(Option::is_some)
+    }
+
+    pub fn uses_audio_sample(&self, slot: usize) -> bool {
+        self.audio
+            .iter()
+            .flatten()
+            .flatten()
+            .any(|region| usize::from(region.sample_slot) == slot)
+    }
+
     pub fn region(&self, row: usize, slot: usize) -> Result<Option<&ClipRegion>, ArrangementError> {
         check_cell(row, slot)?;
         Ok(self.rows[row][slot].as_ref())
@@ -152,6 +248,13 @@ impl Arrangement {
             .flatten()
             .flatten()
             .map(ClipRegion::end_bar)
+            .chain(
+                self.audio
+                    .iter()
+                    .flatten()
+                    .flatten()
+                    .map(|region| region.end_bar()),
+            )
             .max()
             .unwrap_or(0)
     }
@@ -164,6 +267,7 @@ impl Arrangement {
     ) -> Result<ResolvedArrangement, ArrangementError> {
         let mut resolved = ResolvedArrangement {
             rows: [[None; REGIONS_PER_ROW]; PATTERN_ROWS],
+            audio: self.audio,
             duration_steps: self.duration_bars() as u64 * PATTERN_STEPS as u64,
         };
         for (row, regions) in self.rows.iter().enumerate() {
@@ -208,10 +312,16 @@ impl ResolvedRegion {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ResolvedArrangement {
     rows: [[Option<ResolvedRegion>; REGIONS_PER_ROW]; PATTERN_ROWS],
+    audio: [[Option<AudioRegion>; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS],
     duration_steps: u64,
 }
 
 impl ResolvedArrangement {
+    pub const fn audio_regions(
+        &self,
+    ) -> &[[Option<AudioRegion>; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS] {
+        &self.audio
+    }
     pub const fn duration_steps(&self) -> u64 {
         self.duration_steps
     }

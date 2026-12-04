@@ -18,6 +18,7 @@ pub struct ProjectDocumentDto {
     pub assets: [Option<String>; 16],
     pub launcher: LauncherSettingsDto,
     pub arrangement: [[Option<super::dto::RegionDto>; 32]; 4],
+    pub audio_regions: Option<[[Option<super::dto::AudioRegionDto>; 8]; 4]>,
 }
 impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
     fn from(value: daw_app::project_file::ProjectStatus) -> Self {
@@ -63,6 +64,9 @@ impl From<daw_app::project_file::ProjectStatus> for ProjectDocumentDto {
                 routes: doc.mixer.routes,
             },
             assets: doc.assets,
+            audio_regions: doc
+                .audio_regions
+                .map(|rows| rows.map(|row| row.map(|r| r.map(Into::into)))),
             launcher,
             arrangement: doc.arrangement.rows.map(|row| {
                 row.map(|r| {

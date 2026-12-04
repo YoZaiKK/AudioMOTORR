@@ -39,7 +39,7 @@ fn project_commands_roundtrip_real_files_prepare_explicitly_and_export_without_p
         .map(|response| response.deserialize::<Value>().unwrap())
     };
     let original = invoke("get_project_document", json!({})).unwrap();
-    assert_eq!(original["dirty"], true);
+    assert_eq!(original["dirty"], false);
     assert_eq!(original["assets"].as_array().unwrap().len(), 16);
     let input = files.write(
         "input.wav",

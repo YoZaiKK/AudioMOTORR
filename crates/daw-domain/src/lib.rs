@@ -32,8 +32,8 @@ pub use clips::{
 
 mod arrangement;
 pub use arrangement::{
-    ARRANGEMENT_MAX_BARS, Arrangement, ArrangementError, ClipRegion, REGIONS_PER_ROW,
-    ResolvedArrangement, ResolvedRegion,
+    ARRANGEMENT_MAX_BARS, AUDIO_REGIONS_PER_ROW, Arrangement, ArrangementError, AudioRegion,
+    ClipRegion, MAX_REGION_SOURCE_FRAMES, REGIONS_PER_ROW, ResolvedArrangement, ResolvedRegion,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -195,6 +195,7 @@ impl Project {
     /// Working references may be absolute; the persistence adapter relocates them.
     pub fn set_asset(&mut self, slot: usize, path: Option<String>) -> Result<(), DomainError> {
         if slot >= SAMPLE_SLOTS
+            || (path.is_none() && self.arrangement.uses_audio_sample(slot))
             || path
                 .as_ref()
                 .is_some_and(|p| p.is_empty() || p.len() > 32_768 || p.contains('\0'))
@@ -252,6 +253,15 @@ impl Project {
     }
     pub fn set_arrangement(&mut self, arrangement: Arrangement) -> Result<(), ArrangementError> {
         arrangement.resolve(&self.launcher)?;
+        if arrangement
+            .audio_regions()
+            .iter()
+            .flatten()
+            .flatten()
+            .any(|region| self.assets[usize::from(region.sample_slot)].is_none())
+        {
+            return Err(ArrangementError::MissingAudioAsset);
+        }
         self.arrangement = arrangement;
         Ok(())
     }

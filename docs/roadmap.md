@@ -1,27 +1,30 @@
 # Roadmap after the silence foundation
 
-**Stages 19–21 implemented locally:** timestamped MIDI input, reviewed piano takes
+**Stages 19–21 delivered:** timestamped MIDI input, reviewed piano takes
 and finite WAV input capture. [Contract](recording-contract.md),
 [guide](../howToRunThis/19-entradas-y-grabacion.md) and
 [verification/physical limits](../progress/etapas-19-21-entradas-grabacion.md).
 No MIDI ports were inventoried; physical keyboard and microphone/loopback acceptance
 remain separate from the deterministic input/recording tests.
+The consolidation `71aad86` passed the Linux headless and Windows desktop jobs.
+[CI run](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46250351221).
 
 **Piano MIDI export:** shared application/CLI/desktop SMF1 exchange, full song
 duration, explicit tempo rounding and silent-row preservation. [Contract](midi-export-contract.md),
 [delivery and verification](../progress/exportacion-midi.md).
 
 **Execution order:** 19 live MIDI input, 20 transport-aligned MIDI recording,
-then 21 finite WAV audio capture, now implemented locally. The
+then 21 finite WAV audio capture. The
 [current execution plan](../progress/plan-siguientes-pasos.md) defines their
-phases, bounds and acceptance criteria. Audio timeline editing, effects/routing,
-tempo maps, plugin hosting and time stretching follow later scope decisions.
+phases, bounds and acceptance criteria. It prioritizes protecting unsaved edits and
+reorganizing the desktop workspace before adding audio timeline regions.
 
 **MIDI import 18.1–18.4:** [bounded SMF contract](midi-import-contract.md),
 [walkthrough](../howToRunThis/17-importacion-midi.md) and
 [implementation/verification/publication report](../progress/etapas-18.1-18.4.md).
 Track/channel selection, note previews and atomic conversion into the existing
-v6 piano song. MIDI hardware, recording and variable tempo/meter remain future work.
+v6 piano song. Stages 19–21 add MIDI input and recording. Variable tempo and meter
+remain future work.
 
 **Navigation 17.5.a–d locally verified:** [dedicated diagnostics](navigation-diagnostics.md),
 [physical matrix and portable acceptance](../progress/etapa-17.5-navegacion.md).

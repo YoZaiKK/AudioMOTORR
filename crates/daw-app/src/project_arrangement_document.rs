@@ -1,5 +1,5 @@
 use crate::project_file::ProjectResult;
-use daw_domain::{Arrangement, ClipLauncher, ClipRegion};
+use daw_domain::{Arrangement, AudioRegion, ClipLauncher, ClipRegion};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -8,6 +8,43 @@ pub struct RegionDocument {
     pub clip_slot: u8,
     pub start_bar: u16,
     pub length_bars: u16,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct AudioRegionDocument {
+    pub sample_slot: u8,
+    pub start_bar: u16,
+    pub length_bars: u16,
+    pub source_start: u32,
+    pub frame_count: u32,
+    pub sample_rate: u32,
+}
+
+impl From<AudioRegion> for AudioRegionDocument {
+    fn from(r: AudioRegion) -> Self {
+        Self {
+            sample_slot: r.sample_slot,
+            start_bar: r.start_bar,
+            length_bars: r.length_bars,
+            source_start: r.source_start,
+            frame_count: r.frame_count,
+            sample_rate: r.sample_rate,
+        }
+    }
+}
+
+impl From<AudioRegionDocument> for AudioRegion {
+    fn from(r: AudioRegionDocument) -> Self {
+        Self {
+            sample_slot: r.sample_slot,
+            start_bar: r.start_bar,
+            length_bars: r.length_bars,
+            source_start: r.source_start,
+            frame_count: r.frame_count,
+            sample_rate: r.sample_rate,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

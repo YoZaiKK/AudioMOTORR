@@ -1,6 +1,41 @@
 # Plan de ejecución — Estado actual y siguientes etapas
 
-Actualización: 2026-11-29. Importación MIDI 18.1–18.4 entregada en `560d965`;
+## Plan de trabajo tras las etapas 19–21
+
+| Orden | Entrega                                                                   | Criterio de aceptación                                                                                                                                                                                                |
+| ----- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Protección de cambios al abrir otro proyecto.                             | Guardar, descartar y cancelar son decisiones explícitas. Los fallos conservan el proyecto actual y el estado real de guardado.                                                                                        |
+| 2     | Barra de proyecto y transporte, editor del modo activo y vistas de apoyo. | Abrir un proyecto deja visibles su editor y el transporte, con navegación por teclado a 1000 × 700 y 360 px. [Prompt de implementación](prompt-etapa-2-reorganizacion-ui.md).                                         |
+| 3     | Contrato y primer flujo de regiones de audio.                             | Colocar, mover o recortar un WAV sintético, guardar, reabrir y exportar. La posición y duración se verifican tras mover el proyecto junto con su asset. [Prompt de implementación](prompt-etapa-3-regiones-audio.md). |
+
+La numeración de este plan continúa el trabajo posterior a 19–21. Las fases
+históricas del proyecto conservan sus números y reportes.
+
+**Etapa 1 implementada y verificada localmente.** Se consulta el documento
+vigente antes de abrir y se protege también el título que sigue en el formulario.
+Guardar y abrir usa la ruta del proyecto actual o pide una ruta para el primer
+guardado. Un fallo de apertura conserva el documento actual con el estado de
+guardado que corresponda.
+
+`npm run check` pasó con 127 pruebas frontend y nueve escenarios CLI. El build
+debug de Windows y siete escenarios en WebView2 con proyectos temporales pasaron.
+El caso de 120 a 121 BPM conservó la edición al cancelar con Escape y devolvió
+el foco a Abrir proyecto. A 360 × 400, las tres decisiones quedaron visibles
+y las rutas largas se pudieron consultar en el área desplazable del diálogo.
+El audio permaneció cerrado. Estos resultados corresponden al cambio local
+sobre `71aad86`.
+
+**Etapa 2 implementada y verificada localmente.** La ventana tiene una barra
+con proyecto, modo y transporte, editores según el modo y vistas secundarias.
+Pasaron 132 pruebas frontend, el check completo y el build de Windows. En
+WebView2 se comprobaron los cuatro modos en 1000 × 700 y 360 × 400, el teclado
+y la protección de cambios. [Resultados y capturas](etapa-2-reorganizacion-ui.md).
+La [etapa 3](etapa-3-regiones-wav.md) añade el flujo de regiones WAV en Arreglo,
+desde la importación y el recorte hasta la reapertura portable y la exportación.
+
+## Contexto de la entrega 19–21
+
+Importación MIDI 18.1–18.4 entregada en `560d965`;
 exportación SMF1 del piano implementada y verificada localmente, junto con CLI,
 IPC/panel y reimportación de pistas vacías. El usuario solicitó actualizar la
 documentación con imágenes y consolidar los cambios mediante commit y push.
@@ -14,8 +49,8 @@ La aceptación de 19–21 queda acotada por la confirmación del usuario:
 **sin controlador, solo pruebas sintéticas y enumeración**. Las comprobaciones
 físicas se conservan como trabajo posterior, fuera de esta entrega acordada.
 El usuario confirmó completar y consolidar 19–21; el [cierre](cierre-19-21.md)
-registra los tres ajustes y su verificación. El próximo incremento de producto
-requiere definir pistas de audio y edición de regiones.
+registra los tres ajustes. La consolidación `71aad86` pasó ambos jobs en el
+[run 46250351221](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46250351221).
 
 ## Entrega vigente — Etapas 19–21
 
@@ -26,6 +61,7 @@ requiere definir pistas de audio y edición de regiones.
 - [x] Pruebas dedicadas de notas/PCM, fallos y memoria de callback.
 - [x] Publicación `99c92e2` y CI Linux/Windows del SHA exacto correcta.
 - [x] Consolidación: errores MIDI sin asignaciones, espera de confirmación de toma y limpieza WAV observable.
+- [x] CI Linux headless y Windows desktop de `71aad86` completada correctamente.
 - [ ] Aceptación física MIDI: no se inventariaron puertos/controladores.
 - [ ] Captura física/loopback de audio: no ejecutada en la aceptación automatizada.
 

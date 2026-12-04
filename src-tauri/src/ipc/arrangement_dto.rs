@@ -10,6 +10,39 @@ pub struct RegionDto {
     pub length_bars: u16,
 }
 
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct AudioRegionDto {
+    pub sample_slot: u8,
+    pub start_bar: u16,
+    pub length_bars: u16,
+    pub source_start: u32,
+    pub frame_count: u32,
+    pub sample_rate: u32,
+}
+
+impl From<daw_app::project_file::AudioRegionDocument> for AudioRegionDto {
+    fn from(r: daw_app::project_file::AudioRegionDocument) -> Self {
+        Self {
+            sample_slot: r.sample_slot,
+            start_bar: r.start_bar,
+            length_bars: r.length_bars,
+            source_start: r.source_start,
+            frame_count: r.frame_count,
+            sample_rate: r.sample_rate,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct AudioRegionTrimDto {
+    pub start_bar: u16,
+    pub length_bars: u16,
+    pub source_start: u32,
+    pub frame_count: u32,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(tag = "edit", rename_all = "camelCase", deny_unknown_fields)]
 pub enum ArrangementEditDto {
@@ -19,6 +52,21 @@ pub enum ArrangementEditDto {
         region: RegionDto,
     },
     Remove {
+        row: u8,
+        slot: u8,
+    },
+    ImportWav {
+        row: u8,
+        slot: u8,
+        path: String,
+        start: u16,
+    },
+    SetWav {
+        row: u8,
+        slot: u8,
+        trim: AudioRegionTrimDto,
+    },
+    RemoveWav {
         row: u8,
         slot: u8,
     },
@@ -52,6 +100,32 @@ impl ArrangementEditDto {
             Self::Remove { row, slot } => document
                 .remove_region(row as usize, slot as usize)
                 .map_err(|e| invalid(&e))?,
+            Self::ImportWav {
+                row,
+                slot,
+                path,
+                start,
+            } => {
+                app.import_wav_region(row.into(), slot.into(), std::path::Path::new(&path), start)?;
+                return Ok(app.project_status());
+            }
+            Self::SetWav { row, slot, trim } => {
+                app.edit_wav_region(
+                    row.into(),
+                    slot.into(),
+                    Some((
+                        trim.start_bar,
+                        trim.length_bars,
+                        trim.source_start,
+                        trim.frame_count,
+                    )),
+                )?;
+                return Ok(app.project_status());
+            }
+            Self::RemoveWav { row, slot } => {
+                app.edit_wav_region(row.into(), slot.into(), None)?;
+                return Ok(app.project_status());
+            }
         }
         app.set_arrangement(document)?;
         Ok(app.project_status())

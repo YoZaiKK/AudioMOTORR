@@ -1,6 +1,7 @@
 //! Application use cases shared by desktop and CLI, independent of Tauri.
 
 mod arrangement;
+mod audio_regions;
 mod automation;
 pub mod midi;
 mod navigation;
@@ -22,9 +23,9 @@ pub mod sample_loading;
 pub mod sampler_session;
 mod sequencer;
 pub use daw_domain::{
-    Arrangement, Automation, AutomationError, AutomationPoint, Clip, ClipLauncher, ClipRegion,
-    Curve, LaunchQuantization, MixerChannel, MixerSettings, Pattern, PianoError, PianoNote,
-    PianoRoll, PlaybackMode, Scene, SceneAction, Tempo,
+    Arrangement, AudioRegion, Automation, AutomationError, AutomationPoint, Clip, ClipLauncher,
+    ClipRegion, Curve, LaunchQuantization, MixerChannel, MixerSettings, Pattern, PianoError,
+    PianoNote, PianoRoll, PlaybackMode, Scene, SceneAction, Tempo,
 };
 pub use launcher::{
     LauncherLaunch, LauncherProgress, LauncherSettings, LauncherStatus, LauncherTarget, TempoEdit,
@@ -59,23 +60,24 @@ pub struct Application {
     capture: daw_audio::capture::AudioCapture,
     samples: sampler_session::SamplePreparation,
     project_path: Option<std::path::PathBuf>,
-    saved_project: Option<Project>,
+    project_baseline: Project,
     launcher_intent: std::cell::Cell<Option<LauncherLaunch>>,
     arrangement_installation: std::cell::Cell<Option<ArrangementInstallation>>,
 }
 
 impl Application {
     pub fn new() -> Result<Self> {
+        let project = Project::default();
         Ok(Self {
             capture: Default::default(),
             pending_midi_take: None,
             midi_preview: None,
             next_midi_preview: 0,
-            project: Project::default(),
+            project_baseline: project.clone(),
+            project,
             audio: daw_audio::AudioService::new()?,
             samples: sampler_session::SamplePreparation::default(),
             project_path: None,
-            saved_project: None,
             launcher_intent: std::cell::Cell::new(None),
             arrangement_installation: std::cell::Cell::new(None),
         })
@@ -155,6 +157,14 @@ impl Application {
     /// The editable document changes only after the service accepts the command.
     /// Playback confirmation still comes from last_applied_command in snapshots.
     pub fn transport_set_tempo(&mut self, bpm: f64) -> Result<CommandAccepted> {
+        if self.project.arrangement().has_audio()
+            && self.get_engine_snapshot()?.arrangement.is_some()
+        {
+            return Err(AudioError::new(
+                ErrorCode::Busy,
+                "Close audio before changing the tempo of an arrangement with WAV regions",
+            ));
+        }
         let tempo = Tempo::new(bpm)
             .map_err(|e| AudioError::new(ErrorCode::InvalidArgument, e.to_string()))?;
         let accepted = self

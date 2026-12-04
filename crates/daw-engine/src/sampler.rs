@@ -180,7 +180,7 @@ impl Sampler {
         &mut self,
         output: &mut [f32],
         routes: &[usize; SAMPLER_VOICES],
-        mut mix: impl FnMut(&mut [f32], [[f32; 2]; daw_domain::MIXER_CHANNELS]),
+        mut mix: impl FnMut(&mut [f32], [[f32; 2]; daw_domain::MIXER_CHANNELS], &SampleBank),
     ) -> Result<(), RenderError> {
         output.fill(0.0);
         let next_frames = self.next_rendered_frames(output.len())?;
@@ -190,7 +190,7 @@ impl Sampler {
             self.sum_frame(channels, |voice, channel, value| {
                 sums[routes[voice]][channel] += value
             });
-            mix(frame, sums);
+            mix(frame, sums, &self.bank);
         }
         self.rendered_frames = next_frames;
         Ok(())

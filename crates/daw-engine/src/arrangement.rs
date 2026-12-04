@@ -1,5 +1,6 @@
 use daw_domain::{
-    PATTERN_ROWS, PATTERN_STEPS, Pattern, REGIONS_PER_ROW, ResolvedArrangement, ResolvedRegion,
+    AUDIO_REGIONS_PER_ROW, AudioRegion, PATTERN_ROWS, PATTERN_STEPS, Pattern, REGIONS_PER_ROW,
+    ResolvedArrangement, ResolvedRegion,
 };
 
 use crate::sequencer::Sequencer;
@@ -52,6 +53,7 @@ struct ScheduledRegion {
 pub(super) struct ArrangementPlayer {
     pub clock: Sequencer,
     regions: [[Option<ScheduledRegion>; REGIONS_PER_ROW]; PATTERN_ROWS],
+    audio: Option<[[Option<AudioRegion>; AUDIO_REGIONS_PER_ROW]; PATTERN_ROWS]>,
     cursors: [usize; PATTERN_ROWS],
     duration: u64,
     completed: bool,
@@ -80,12 +82,40 @@ impl ArrangementPlayer {
         Self {
             clock: Sequencer::new(rate, Pattern::default()),
             regions,
+            audio: document
+                .audio_regions()
+                .iter()
+                .flatten()
+                .any(Option::is_some)
+                .then(|| *document.audio_regions()),
             cursors: [0; PATTERN_ROWS],
             duration: document.duration_steps(),
             completed: false,
             active: [None; PATTERN_ROWS],
             last_event: None,
         }
+    }
+
+    pub fn audio_at_phase(
+        &self,
+        tempo: Tempo,
+    ) -> Option<[Option<(AudioRegion, usize)>; PATTERN_ROWS]> {
+        let rows = self.audio.as_ref()?;
+        let state = self.snapshot();
+        let bar = state.whole_steps / PATTERN_STEPS as u64;
+        Some(std::array::from_fn(|row| {
+            if self.completed {
+                return None;
+            }
+            let region = *rows[row].iter().flatten().find(|region| {
+                (u64::from(region.start_bar)..region.end_bar() as u64).contains(&bar)
+            })?;
+            let start_step = u64::from(region.start_bar) * PATTERN_STEPS as u64;
+            let phase = u128::from(state.whole_steps - start_step) * state.phase_denominator
+                + state.phase_numerator;
+            let offset = usize::try_from(phase / Sequencer::increment(tempo)).ok()?;
+            (offset < region.frame_count as usize).then_some((region, offset))
+        }))
     }
 
     pub fn snapshot(&self) -> ArrangementSnapshot {

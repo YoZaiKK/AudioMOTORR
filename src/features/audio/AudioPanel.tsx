@@ -84,16 +84,6 @@ export function AudioPanel({ session }: { session: DawSession }) {
         >
           Inicializar audio
         </button>
-        <button
-          onClick={() => void session.shutdown()}
-          disabled={
-            disabled ||
-            !session.connected ||
-            session.snapshot?.state === "uninitialized"
-          }
-        >
-          Cerrar audio
-        </button>
       </div>
       <p className="muted">
         Inicializar abre el dispositivo. Play y Stop controlan el transporte.

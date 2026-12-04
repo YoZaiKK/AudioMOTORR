@@ -231,6 +231,9 @@ impl BeatRender {
             None,
             &AtomicBool::new(false),
         )?;
+        if let Some(content) = &arrangement {
+            crate::audio_regions::validate_wav_bank(content, prepared.bank())?;
+        }
         let maximum_tail = (0..16)
             .filter_map(|slot| prepared.bank().get(slot))
             .map(|s| s.frames() as u64)

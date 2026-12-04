@@ -38,24 +38,6 @@ export function LauncherPanel({ session }: { session: DawSession }) {
       <h2 id="launcher-heading">Clips y escenas</h2>
       <div className="project-fields">
         <label>
-          Modo del proyecto
-          <select
-            value={selected?.mode ?? "pattern"}
-            disabled={unavailable || !closed}
-            onChange={(e) =>
-              void session.setPlaybackMode(
-                e.target.value as
-                  "pattern" | "launcher" | "arrangement" | "pianoRoll",
-              )
-            }
-          >
-            <option value="pattern">Patrón</option>
-            <option value="pianoRoll">Piano roll</option>
-            <option value="arrangement">Arreglo</option>
-            <option value="launcher">Clips y escenas</option>
-          </select>
-        </label>
-        <label>
           Cuantización de próximos lanzamientos
           <select
             value={selected?.quantization ?? "bar"}
@@ -74,8 +56,7 @@ export function LauncherPanel({ session }: { session: DawSession }) {
         </label>
       </div>
       <p className="muted">
-        Cambia de modo con el audio cerrado. Editar conserva el contenido que ya
-        fue lanzado; vuelve a lanzarlo para escuchar los cambios.
+        Vuelve a lanzar un clip para escuchar sus cambios en la sesión activa.
       </p>
       <div
         className="launcher-grid-scroll"

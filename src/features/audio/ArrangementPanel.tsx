@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { DawSession } from "./useDawSession";
 import type { RegionDto } from "../../shared/api/generated/api";
+import { AudioRegionPanel, type AudioRegionCell } from "./AudioRegionPanel";
 
 export function ArrangementPanel({ session }: { session: DawSession }) {
   const initial = session.document?.arrangement?.[0]?.[0];
@@ -9,7 +10,9 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
   const [clip, setClip] = useState(initial?.clipSlot ?? 0);
   const [start, setStart] = useState((initial?.startBar ?? 0) + 1);
   const [length, setLength] = useState(initial?.lengthBars ?? 1);
+  const [wavCell, setWavCell] = useState<AudioRegionCell>({ row: 0, slot: 0 });
   const rows = session.document?.arrangement;
+  const audio = session.document?.audioRegions;
   const observed =
     session.snapshot?.state === "ready" ? session.snapshot.arrangement : null;
   const editable =
@@ -26,6 +29,11 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
         region ? [region.startBar + region.lengthBars] : [],
       ),
     ) ?? []),
+    ...(audio
+      ?.flat()
+      .flatMap((region) =>
+        region ? [region.startBar + region.lengthBars] : [],
+      ) ?? []),
   );
   const visibleBars = Math.max(8, duration);
   const region: RegionDto = {
@@ -84,13 +92,11 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
       className="panel arrangement-panel"
       aria-labelledby="arrangement-heading"
     >
-      <span className="eyebrow">
-        4 pistas · 128 regiones · hasta 4096 compases
-      </span>
+      <span className="eyebrow">4 pistas · hasta 4096 compases</span>
       <h2 id="arrangement-heading">Línea de tiempo</h2>
       <p>
-        Coloca clips por compases. Edita con el audio cerrado y elige el modo
-        Arreglo para reproducir o exportar la canción.
+        Coloca clips y WAV por compases. Edita con el audio cerrado y elige el
+        modo Arreglo para reproducir o exportar la canción.
       </p>
       <p role="status" data-testid="arrangement-status">
         {duration} compases en el documento ·{" "}
@@ -106,7 +112,7 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
         aria-label="Línea de tiempo con desplazamiento horizontal"
       >
         <div
-          className="arrangement-timeline"
+          className={`arrangement-timeline${audio ? " arrangement-with-wav" : ""}`}
           style={{ width: visibleBars * 44 }}
         >
           <div className="arrangement-ruler">
@@ -151,6 +157,30 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
                     </button>
                   ),
               )}
+              {audio?.[r].map(
+                (region, slot) =>
+                  region && (
+                    <button
+                      key={`wav-${slot}`}
+                      type="button"
+                      className="region region-wav"
+                      aria-label={`WAV pista ${r + 1}, región ${slot + 1}, compás ${region.startBar + 1}, ${region.frameCount} frames`}
+                      aria-pressed={r === wavCell.row && slot === wavCell.slot}
+                      style={{
+                        left: region.startBar * 44,
+                        width: region.lengthBars * 44 - 3,
+                      }}
+                      onClick={() => {
+                        setWavCell({ row: r, slot });
+                        document
+                          .getElementById("audio-region-heading")
+                          ?.focus();
+                      }}
+                    >
+                      WAV {slot + 1}
+                    </button>
+                  ),
+              )}
             </div>
           ))}
           {observed && (
@@ -162,6 +192,12 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
           )}
         </div>
       </div>
+      <button
+        type="button"
+        onClick={() => document.getElementById("audio-region-heading")?.focus()}
+      >
+        Ir a regiones WAV
+      </button>
       <div className="project-fields">
         <label>
           Fila del arreglo
@@ -268,6 +304,12 @@ export function ArrangementPanel({ session }: { session: DawSession }) {
         redimensionarla. Los huecos no disparan notas; las colas de samples
         terminan naturalmente.
       </p>
+      <AudioRegionPanel
+        session={session}
+        cell={wavCell}
+        select={setWavCell}
+        editable={editable && session.launcherSettings?.mode === "arrangement"}
+      />
     </section>
   );
 }

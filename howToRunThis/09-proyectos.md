@@ -32,10 +32,18 @@ borradores de título/ruta. El indicador distingue cambios pendientes y guardado
 
 ## Abrir y volver a reproducir
 
+La barra superior ofrece **Abrir…** y **Guardar…**. Llevan a **Archivos** y
+colocan el foco en la ruta de proyecto o en el título, respectivamente. Al abrir
+un proyecto, **Editor** muestra el modo guardado en el archivo.
+
 1. Cierra audio y cancela/descarta cualquier preparación pendiente.
 2. Indica la ruta del JSON y pulsa **Abrir proyecto**. Se valida todo antes de
    sustituir el documento. Versiones desconocidas, archivos inválidos y samples
    ausentes muestran un error y conservan la selección anterior.
+   Si hay cambios sin guardar, puedes **Guardar y abrir**, **Descartar y abrir**
+   o **Cancelar**. Guardar usa la ruta del proyecto actual o pide un archivo
+   nuevo para el primer guardado. Si guardar falla, sigues en el proyecto actual
+   con las ediciones disponibles para corregir o volver a intentar.
 3. Revisa los samples en el desplegable del proyecto. Elige frecuencia y canales
    compatibles con sus WAV y pulsa **Preparar samples del proyecto**.
 4. Cuando el banco esté listo, selecciona **Inicializar secuenciador** en el

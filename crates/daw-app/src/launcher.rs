@@ -340,6 +340,12 @@ impl Application {
         enqueue: impl FnOnce(&daw_audio::AudioHandle, Tempo) -> Result<CommandAccepted>,
     ) -> Result<TempoEdit> {
         let snapshot = self.get_engine_snapshot()?;
+        if self.project.arrangement().has_audio() && snapshot.arrangement.is_some() {
+            return Err(AudioError::new(
+                ErrorCode::Busy,
+                "Close audio before changing the tempo of an arrangement with WAV regions",
+            ));
+        }
         if let Some(error) = snapshot.error {
             return Err(error);
         }

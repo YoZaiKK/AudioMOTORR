@@ -230,7 +230,7 @@ fn u16_at(bytes: &[u8], at: usize) -> u16 {
 fn u32_at(bytes: &[u8], at: usize) -> u32 {
     u32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]])
 }
-fn parse_format(bytes: &[u8], target: EngineConfig) -> Result<Format, LoadError> {
+fn parse_format(bytes: &[u8], target: Option<EngineConfig>) -> Result<Format, LoadError> {
     if ![16, 18, 40].contains(&bytes.len()) {
         return Err(malformed(WavProblem::FormatSize));
     }
@@ -243,10 +243,10 @@ fn parse_format(bytes: &[u8], target: EngineConfig) -> Result<Format, LoadError>
     if rate == 0 {
         return Err(malformed(WavProblem::SampleRate));
     }
-    if rate != target.sample_rate() {
+    if target.is_some_and(|target| rate != target.sample_rate()) {
         return Err(LoadError::SampleRateMismatch);
     }
-    if channels == 2 && target.channels() == 1 {
+    if channels == 2 && target.is_some_and(|target| target.channels() == 1) {
         return Err(LoadError::StereoToMono);
     }
     let bits = u16_at(bytes, 14);
@@ -305,7 +305,7 @@ fn parse_format(bytes: &[u8], target: EngineConfig) -> Result<Format, LoadError>
 }
 fn preflight<R: Read + Seek>(
     input: &mut Input<'_, R>,
-    target: EngineConfig,
+    target: Option<EngineConfig>,
 ) -> Result<Metadata, LoadError> {
     let mut header = [0; 12];
     input.read_exact(&mut header)?;
@@ -420,7 +420,7 @@ fn decode_with_reservation<R: Read + Seek>(
         return Err(LoadError::UnsupportedOutputChannels);
     }
     let mut input = Input::new(reader, cancel)?;
-    let metadata = preflight(&mut input, target)?;
+    let metadata = preflight(&mut input, Some(target))?;
     input.unchanged_length()?;
     input.seek_to(metadata.data_offset)?;
     cancelled(cancel)?;
@@ -475,6 +475,22 @@ pub fn load_wav_file(
     cancel: &AtomicBool,
 ) -> Result<SampleBuffer, LoadError> {
     load_wav_file_with_reservation(path, target, cancel, reserve_pcm)
+}
+
+pub(crate) fn inspect_wav(path: &Path) -> Result<(EngineConfig, usize), LoadError> {
+    let file = File::open(path).map_err(|e| io_error(IoOperation::Open, e))?;
+    if !file
+        .metadata()
+        .map_err(|e| io_error(IoOperation::Metadata, e))?
+        .is_file()
+    {
+        return Err(LoadError::NotRegularFile);
+    }
+    let cancel = AtomicBool::new(false);
+    let mut input = Input::new(file, &cancel)?;
+    let metadata = preflight(&mut input, None)?;
+    input.unchanged_length()?;
+    Ok((metadata.format.config, metadata.frames))
 }
 
 fn load_wav_file_with_reservation(

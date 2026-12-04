@@ -292,8 +292,49 @@ impl Mixer {
         master: &mut GainRamp,
     ) -> Result<(), RenderError> {
         let routes = self.voice_channels;
-        sampler.render_routed(output, &routes, |frame, sums| {
+        sampler.render_routed(output, &routes, |frame, sums, _| {
             self.mix_frame(frame, sums, master);
+        })
+    }
+
+    pub fn render_audio_regions(
+        &mut self,
+        sampler: &mut Sampler,
+        output: &mut [f32],
+        master: &mut GainRamp,
+        regions: [Option<(daw_domain::AudioRegion, usize)>; MIXER_CHANNELS],
+        advance: bool,
+    ) -> Result<(), RenderError> {
+        let routes = self.voice_channels;
+        let mut offset = 0;
+        sampler.render_routed(output, &routes, |frame, mut sums, bank| {
+            for (row, region) in regions.iter().enumerate() {
+                let Some((region, start)) = region else {
+                    continue;
+                };
+                let index = start + offset;
+                if index >= region.frame_count as usize {
+                    continue;
+                }
+                let Some(sample) = bank.get(usize::from(region.sample_slot)) else {
+                    continue;
+                };
+                if sample.config().sample_rate() != region.sample_rate {
+                    continue;
+                }
+                let channels = usize::from(sample.config().channels());
+                let start = (region.source_start as usize + index) * channels;
+                if let Some(source) = sample.samples().get(start..start + channels) {
+                    sums[row][0] += source[0];
+                    sums[row][1] += source[channels - 1];
+                }
+            }
+            // Reserve four additional voices of headroom in projects with WAV regions.
+            for sample in sums.iter_mut().flatten() {
+                *sample *= 0.8;
+            }
+            self.mix_frame(frame, sums, master);
+            offset += usize::from(advance);
         })
     }
 }

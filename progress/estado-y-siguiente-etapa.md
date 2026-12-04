@@ -1,5 +1,22 @@
 # Estado verificado, objetivos y siguiente etapa
 
+**Paso 3 de la entrega posterior a 19–21.** El arreglo admite regiones WAV junto
+a los clips. Se pueden colocar, mover y recortar, guardar como proyecto v7 y
+exportar tras reubicar el JSON con sus assets. [Contrato](../docs/wav-regions.md) ·
+[Resultados y capturas](etapa-3-regiones-wav.md).
+
+**Paso 2 del plan de interfaz implementado y verificado localmente.** Barra
+persistente, editor según modo y vistas navegables por teclado. Pasaron 132
+pruebas frontend, el check completo y el build Windows. WebView2 comprobó ocho
+combinaciones de modo y tamaño con audio cerrado. [Resultados y capturas](etapa-2-reorganizacion-ui.md).
+El flujo de regiones de audio se registra arriba.
+
+**Paso 1 del plan de interfaz implementado y verificado localmente.** La apertura
+protege cambios del documento y borradores del título. Pasaron el check completo,
+el build Windows y la verificación en WebView2 con proyectos temporales y audio
+cerrado. La [reorganización de la interfaz](etapa-2-reorganizacion-ui.md)
+conserva esa protección.
+
 **19–21 — Entrada MIDI y grabación:** tres flujos publicados en `99c92e2`,
 con colas/buffers acotados, tomas explícitas, CLI y desktop.
 [Reporte y límites de aceptación](etapas-19-21-entradas-grabacion.md).
@@ -8,7 +25,10 @@ CI Linux/Windows de esa revisión correcta. El usuario confirmó consolidar esta
 etapas con pruebas sintéticas y enumeración. [Cierre y ajustes](cierre-19-21.md):
 callback MIDI sin asignaciones al fallar, espera explícita del inicio de toma y
 cancelación WAV con errores de limpieza observables. La aceptación física queda
-fuera del alcance acordado; sigue definir el contrato de pistas de audio/edición.
+fuera del alcance acordado. La consolidación `71aad86` pasó Linux headless y
+Windows desktop en el [run 46250351221](https://github.com/YoZaiKK/AudioMOTORR/actions/runs/46250351221).
+El [plan actualizado](plan-siguientes-pasos.md) organiza el trabajo en protección
+de ediciones, reorganización de la interfaz y regiones de audio.
 
 **Exportación MIDI del piano implementada y verificada localmente:** SMF1,
 CLI/IPC/panel, reimportación con pistas vacías y ZIP extraído comprobado.
@@ -24,7 +44,7 @@ de entrada MIDI (19), grabación MIDI (20) y captura de audio (21), registrada a
 **18.1–18.4 — Importación de archivos MIDI:** [reporte](etapas-18.1-18.4.md), [plan](plan-etapa-18.md).
 SMF 0/1 PPQN, selección de partes pista/canal, vista previa, importación atómica
 y persistencia v6 con el instrumento existente. El reporte registra comprobaciones,
-paquete y publicación. Grabación, puertos MIDI y mapas de tempo siguen pendientes.
+paquete y publicación. Los puertos y la grabación llegaron en 19–21. Los mapas de tempo siguen pendientes.
 
 **17.5.a–d implementadas y verificadas localmente:** [diagnósticos y entrega de navegación](etapa-17.5-navegacion.md).
 144 casos offline, 18 casos físicos y 18 reaperturas Realtek/WASAPI con piano/arreglo,
@@ -158,7 +178,7 @@ implementaron en 10 y 11. Mono/estéreo describe los canales PCM de entrada/sali
 | PCM y voces          | [sample.rs](../crates/daw-engine/src/sample.rs), [sampler.rs](../crates/daw-engine/src/sampler.rs), suites de recursos/kernel/memoria. | Kernel completado: muestras desde memoria, sumas deterministas y recursos retenidos.                                                                       |
 | AudioEngine/servicio | [audio](../crates/daw-audio/src/service.rs) y [reporte 9.4.b](etapa-9-sesiones-sampler.md).                                            | Sesiones manual/CPAL y FIFO/outcomes implementados con pruebas de adaptador sin hardware. UI/DTOs exponen sampler desde 9.4.c, con pruebas mock.           |
 | IPC/UI               | [comandos](../src-tauri/src/ipc/command_names.rs) y [panel](../src/features/audio/AudioPanel.tsx).                                     | Sampler, mezcla, secuenciador, launcher, arreglo, piano y automatización con UI/IPC; selección/recibo/estado aplicado diferenciados.                       |
-| Documento            | [daw-domain](../crates/daw-domain/src/lib.rs).                                                                                         | Project contiene patrón, mezcla, assets, clips/escenas, arreglo, piano y automatización en JSON v5; lectura/migración explícita v1–v4.                     |
+| Documento            | [daw-domain](../crates/daw-domain/src/lib.rs) y [formato](../docs/project-format.md).                                                  | El proyecto conserva patrones, mezcla, assets, clips, piano, automatización y bucles en v6. V7 agrega regiones WAV y el lector migra v1–v5.                |
 | WAV                  | [export.rs](../crates/daw-cli/src/export.rs) y OfflineRender.                                                                          | Exporta senoide, patrón, escena inicial, arreglo y piano completos; aplica curvas desde un motor independiente de la sesión en vivo.                       |
 | Carga WAV y banco    | [sample_loading.rs](../crates/daw-app/src/sample_loading.rs) y [cierre 9.3](cierre-preparacion-9.3.md).                                | Preparación cerrada localmente, con evidencia/manifiesto. Entrega a holder; Application 9.4.c mueve luego el banco a la sesión, sin I/O en controlador/RT. |
 | Verificación previa  | [Reporte 9.2](etapa-9-voces.md), código 7acc1db y jobs enlazados.                                                                      | 59 tests headless, 64 workspace, 15 audio instrumentados, 13 frontend y nueve escenarios CLI; suites solapadas. Build y focales release registrados.       |

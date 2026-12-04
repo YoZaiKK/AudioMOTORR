@@ -6,6 +6,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
@@ -219,6 +220,10 @@ function emit(value: ServiceSnapshotDto) {
     for (const listener of listeners) listener(value);
   });
 }
+function visit(name: string) {
+  fireEvent.click(screen.getByRole("tab", { name }));
+}
+
 async function connected() {
   await waitFor(() => expect(client.devices).toHaveBeenCalled());
 }
@@ -237,7 +242,7 @@ beforeEach(() => {
   client.document.mockResolvedValue({
     launcher: launcherFixture(),
     path: null,
-    dirty: true,
+    dirty: false,
     summary: { id: "1", title: "Proyecto sin título", tempo: 120 },
     pattern: emptyPattern(),
     mixer: mixerSettings,
@@ -337,6 +342,7 @@ it("records through the session hook, polls the take and only applies after expl
     return applied;
   });
   render(<App />);
+  visit("Entradas");
   await connected();
   fireEvent.click(screen.getByText("Actualizar entradas MIDI y audio"));
   await screen.findByText("Keyboard");
@@ -352,6 +358,10 @@ it("records through the session hook, polls the take and only applies after expl
     ),
   );
   expect(client.applyMidiTake).not.toHaveBeenCalled();
+  visit("Mezclador");
+  expect(
+    screen.queryByRole("heading", { name: "Entradas y grabación" }),
+  ).toBeNull();
   r.midi.take.state = "ready";
   r.midi.take.notes = [{ pitch: 60, velocity: 100, start: 0, length: 96 }];
   await waitFor(() =>
@@ -359,6 +369,11 @@ it("records through the session hook, polls the take and only applies after expl
       "Toma MIDI lista",
     ),
   );
+  visit("Entradas");
+  expect(
+    (screen.getByLabelText("Puerto MIDI de entrada") as HTMLSelectElement)
+      .value,
+  ).toBe("keys");
   expect(
     (screen.getByText("Aceptar toma MIDI en su pista") as HTMLButtonElement)
       .disabled,
@@ -541,6 +556,7 @@ it("does not attribute a delayed seek receipt to a closed session", async () => 
 
 function documentFixture(): ProjectDocumentDto {
   return {
+    audioRegions: null,
     loopSettings: { enabled: false, startTick: 0, endTick: 384 },
     automation: {
       enabled: false,
@@ -559,13 +575,86 @@ function documentFixture(): ProjectDocumentDto {
     ) as ProjectDocumentDto["arrangement"],
     launcher: launcherFixture(),
     path: null,
-    dirty: true,
+    dirty: false,
     summary: { id: "1", title: "Proyecto sin título", tempo: 120 },
     pattern: emptyPattern(),
     mixer: structuredClone(mixerSettings),
     assets: Array(16).fill(null) as ProjectDocumentDto["assets"],
   };
 }
+
+describe("desktop workspace", () => {
+  it.each([
+    ["pattern", "Patrón · 16 pasos"],
+    ["launcher", "Clips y escenas"],
+    ["arrangement", "Línea de tiempo"],
+    ["pianoRoll", "Piano roll"],
+  ] as const)(
+    "opens %s in its editor without starting audio",
+    async (mode, heading) => {
+      const opened = documentFixture();
+      opened.path = `${mode}.json`;
+      opened.launcher.mode = mode;
+      client.openProject.mockResolvedValue(opened);
+      render(<App />);
+      await connected();
+      fireEvent.click(screen.getByRole("button", { name: "Abrir…" }));
+      const path = screen.getByLabelText("Archivo de proyecto");
+      expect(document.activeElement).toBe(path);
+      fireEvent.change(path, { target: { value: opened.path } });
+      fireEvent.click(screen.getByRole("button", { name: "Abrir proyecto" }));
+      await waitFor(() =>
+        expect(
+          screen
+            .getByRole("tab", { name: "Editor" })
+            .getAttribute("aria-selected"),
+        ).toBe("true"),
+      );
+      expect(document.activeElement).toBe(
+        screen.getByRole("tab", { name: "Editor" }),
+      );
+      expect(
+        within(screen.getByRole("tabpanel", { name: "Editor" })).getByRole(
+          "heading",
+          { name: heading },
+        ),
+      ).toBeTruthy();
+      expect(screen.getByText("Audio cerrado")).toBeTruthy();
+      expect(client.initialize).not.toHaveBeenCalled();
+      expect(client.play).not.toHaveBeenCalled();
+    },
+  );
+
+  it("moves keyboard focus between views and preserves the project draft and mode", async () => {
+    render(<App />);
+    await connected();
+    fireEvent.click(screen.getByRole("button", { name: "Guardar…" }));
+    const title = screen.getByLabelText("Título del proyecto");
+    expect(document.activeElement).toBe(title);
+    fireEvent.change(title, { target: { value: "Nuevo título" } });
+    const files = screen.getByRole("tab", { name: "Archivos" });
+    fireEvent.keyDown(files, { key: "End" });
+    const diagnostics = screen.getByRole("tab", { name: "Diagnóstico" });
+    expect(document.activeElement).toBe(diagnostics);
+    expect(screen.getByRole("tabpanel", { name: "Diagnóstico" })).toBeTruthy();
+    expect(screen.getByTestId("project-file-state").textContent).toBe(
+      "Cambios sin guardar",
+    );
+    fireEvent.keyDown(diagnostics, { key: "Home" });
+    const editor = screen.getByRole("tab", { name: "Editor" });
+    expect(document.activeElement).toBe(editor);
+    fireEvent.keyDown(editor, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(files);
+    expect(
+      (screen.getByLabelText("Título del proyecto") as HTMLInputElement).value,
+    ).toBe("Nuevo título");
+    expect(
+      (screen.getByLabelText("Modo del proyecto") as HTMLSelectElement).value,
+    ).toBe("pattern");
+    expect(client.playbackMode).not.toHaveBeenCalled();
+    expect(client.initialize).not.toHaveBeenCalled();
+  });
+});
 
 function launcherFixture(): LauncherSettingsDto {
   return {
@@ -728,6 +817,7 @@ describe("automation curves", () => {
 describe("piano roll", () => {
   it("loads notes, edits pitch/velocity/timing and rejects invalid duration", async () => {
     const doc = documentFixture();
+    doc.launcher.mode = "pianoRoll";
     doc.pianoRoll.rows[0][0] = {
       pitch: 57,
       velocity: 80,
@@ -825,11 +915,7 @@ describe("piano roll", () => {
     client.initializePiano.mockResolvedValue(running);
     render(<App />);
     await connected();
-    expect(
-      screen.getByText(
-        "Crea notas e inicializa el instrumento del piano roll para comenzar",
-      ),
-    ).toBeTruthy();
+    expect(screen.getByText("Audio cerrado")).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", { name: "Inicializar instrumento de piano" }),
     );
@@ -841,11 +927,7 @@ describe("piano roll", () => {
         "Pulso observado 2",
       ),
     );
-    expect(
-      screen.getByText(
-        "Piano roll · instrumento de senoide · 16 voces · cuatro pistas",
-      ),
-    ).toBeTruthy();
+    expect(screen.getByText("Audio listo")).toBeTruthy();
     expect(
       (
         screen.getByRole("button", {
@@ -880,17 +962,13 @@ describe("piano roll", () => {
     client.available.mockReturnValue(false);
     render(<App />);
     expect(
-      (
-        screen.getByRole("button", {
-          name: "Guardar nota",
-        }) as HTMLButtonElement
-      ).disabled,
+      (screen.getByText("Guardar nota") as HTMLButtonElement).disabled,
     ).toBe(true);
     expect(
       (
-        screen.getByRole("button", {
-          name: "Inicializar instrumento de piano",
-        }) as HTMLButtonElement
+        screen.getByText(
+          "Inicializar instrumento de piano",
+        ) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
     expect(client.pianoEdit).not.toHaveBeenCalled();
@@ -899,8 +977,86 @@ describe("piano roll", () => {
 });
 
 describe("arrangement timeline", () => {
+  it("imports a WAV, edits its trim and position, and proposes the source rate for WAV export", async () => {
+    const doc = documentFixture();
+    doc.launcher.mode = "arrangement";
+    const imported = structuredClone(doc);
+    const region = {
+      sampleSlot: 0,
+      startBar: 0,
+      lengthBars: 1,
+      sourceStart: 0,
+      frameCount: 500,
+      sampleRate: 8000,
+    };
+    imported.audioRegions = [
+      [region, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null],
+    ];
+    imported.assets[0] = "markers.wav";
+    const edited = structuredClone(imported);
+    edited.audioRegions![0][0] = {
+      ...region,
+      startBar: 2,
+      sourceStart: 10,
+      frameCount: 125,
+    };
+    client.document.mockResolvedValue(doc);
+    client.arrangementEdit
+      .mockResolvedValueOnce(imported)
+      .mockResolvedValueOnce(edited);
+    render(<App />);
+    await connected();
+    fireEvent.change(screen.getByLabelText("Ruta del WAV para el arreglo"), {
+      target: { value: "markers.wav" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Importar y colocar WAV" }),
+    );
+    await screen.findByRole("button", {
+      name: "WAV pista 1, región 1, compás 1, 500 frames",
+    });
+    expect(client.arrangementEdit).toHaveBeenCalledWith({
+      edit: "importWav",
+      row: 0,
+      slot: 0,
+      path: "markers.wav",
+      start: 0,
+    });
+    fireEvent.change(screen.getByLabelText("Compás inicial WAV"), {
+      target: { value: "3" },
+    });
+    fireEvent.change(screen.getByLabelText("Inicio del recorte (frames)"), {
+      target: { value: "10" },
+    });
+    fireEvent.change(screen.getByLabelText("Duración del recorte (frames)"), {
+      target: { value: "125" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Guardar región WAV" }));
+    await screen.findByRole("button", {
+      name: "WAV pista 1, región 1, compás 3, 125 frames",
+    });
+    expect(client.arrangementEdit).toHaveBeenLastCalledWith({
+      edit: "setWav",
+      row: 0,
+      slot: 0,
+      trim: { startBar: 2, lengthBars: 1, sourceStart: 10, frameCount: 125 },
+    });
+    visit("Archivos");
+    expect(
+      (
+        screen.getByLabelText(
+          "Frecuencia para preparar/exportar (Hz)",
+        ) as HTMLInputElement
+      ).value,
+    ).toBe("8000");
+    expect(client.initializeProjectSampler).not.toHaveBeenCalled();
+  });
   it("loads the selected region values on open and when changing tracks", async () => {
     const doc = documentFixture();
+    doc.launcher.mode = "arrangement";
     doc.arrangement[0][0] = { clipSlot: 15, startBar: 2, lengthBars: 3 };
     doc.arrangement[1][0] = { clipSlot: 7, startBar: 1, lengthBars: 2 };
     client.document.mockResolvedValue(doc);
@@ -1031,11 +1187,7 @@ describe("arrangement timeline", () => {
     client.available.mockReturnValue(false);
     render(<App />);
     expect(
-      (
-        screen.getByRole("button", {
-          name: "Guardar región",
-        }) as HTMLButtonElement
-      ).disabled,
+      (screen.getByText("Guardar región") as HTMLButtonElement).disabled,
     ).toBe(true);
     expect(client.arrangementEdit).not.toHaveBeenCalled();
   });
@@ -1101,13 +1253,7 @@ describe("clips and scenes", () => {
         ) as HTMLSelectElement
       ).value,
     ).toBe("7");
-    expect(
-      (
-        screen.getByRole("button", {
-          name: "Fila 1, paso 1",
-        }) as HTMLButtonElement
-      ).disabled,
-    ).toBe(true);
+    expect(screen.queryByRole("button", { name: "Fila 1, paso 1" })).toBeNull();
   });
   it("separates a late acceptance, exact processing report, queued transition and active content", async () => {
     const selected = launcherFixture();
@@ -1242,6 +1388,7 @@ describe("clips and scenes", () => {
     ).toBe("bar");
     expect(client.launcherLaunch).not.toHaveBeenCalled();
     emit({ ...empty, sequence: "2" });
+    visit("Sampler");
     await waitFor(() =>
       expect(
         (
@@ -1327,6 +1474,7 @@ describe("integrated launcher acceptance", () => {
       },
     });
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Abrir proyecto" }));
     await waitFor(() =>
@@ -1334,12 +1482,15 @@ describe("integrated launcher acceptance", () => {
         (screen.getByLabelText("Modo del proyecto") as HTMLSelectElement).value,
       ).toBe("launcher"),
     );
+    await screen.findByRole("heading", { name: "Clips y escenas" });
     expect(client.prepareProjectSamples).not.toHaveBeenCalled();
     expect(client.initializeProjectSampler).not.toHaveBeenCalled();
     expect(client.launcherLaunch).not.toHaveBeenCalled();
+    visit("Archivos");
     fireEvent.click(
       screen.getByRole("button", { name: "Preparar samples del proyecto" }),
     );
+    visit("Sampler");
     await waitFor(() =>
       expect(
         (
@@ -1355,6 +1506,7 @@ describe("integrated launcher acceptance", () => {
     await waitFor(() =>
       expect(client.initializeProjectSampler).toHaveBeenCalledWith("1", null),
     );
+    visit("Editor");
     await waitFor(() =>
       expect(
         (
@@ -1392,6 +1544,7 @@ describe("integrated launcher acceptance", () => {
         ) as HTMLSelectElement
       ).value,
     ).toBe("7");
+    visit("Archivos");
     fireEvent.change(screen.getByLabelText("Archivo WAV del beat"), {
       target: { value: "C:\\beats\\scene-seven.wav" },
     });
@@ -1574,6 +1727,7 @@ describe("project persistence and beat export", () => {
     };
     client.saveProject.mockResolvedValue(saved);
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.change(screen.getByLabelText("Archivo de proyecto"), {
       target: { value: saved.path },
@@ -1628,6 +1782,7 @@ describe("project persistence and beat export", () => {
     client.openProject.mockResolvedValue(opened);
     client.prepareProjectSamples.mockResolvedValue(prepared);
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.change(screen.getByLabelText("Archivo de proyecto"), {
       target: { value: opened.path },
@@ -1645,6 +1800,7 @@ describe("project persistence and beat export", () => {
     ).toBe("Beat abierto");
     expect(client.prepareProjectSamples).not.toHaveBeenCalled();
     expect(client.play).not.toHaveBeenCalled();
+    visit("Archivos");
     fireEvent.click(
       screen.getByRole("button", { name: "Preparar samples del proyecto" }),
     );
@@ -1681,6 +1837,7 @@ describe("project persistence and beat export", () => {
       },
     });
     render(<App />);
+    visit("Archivos");
     await connected();
     expect(
       screen
@@ -1729,6 +1886,7 @@ describe("project persistence and beat export", () => {
       message: "WAV already exists",
     });
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Guardar proyecto" }));
     await waitFor(() =>
@@ -1772,6 +1930,7 @@ describe("project persistence and beat export", () => {
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Fila 1, paso 1" }));
     await waitFor(() => expect(client.document).toHaveBeenCalledTimes(2));
+    visit("Archivos");
     fireEvent.click(screen.getByRole("button", { name: "Abrir proyecto" }));
     await waitFor(() =>
       expect(
@@ -1789,6 +1948,7 @@ describe("project persistence and beat export", () => {
   });
   it("consulting the document preserves unsaved title and destination drafts", async () => {
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.change(screen.getByLabelText("Título del proyecto"), {
       target: { value: "Unsaved title" },
@@ -1815,6 +1975,7 @@ describe("project persistence and beat export", () => {
   it("disables native project actions in browser mode", async () => {
     client.available.mockReturnValue(false);
     render(<App />);
+    visit("Archivos");
     for (const name of [
       "Guardar proyecto",
       "Abrir proyecto",
@@ -1849,6 +2010,7 @@ describe("project persistence and beat export", () => {
     opened.mixer.channels[0].gain = 0.25;
     client.openProject.mockResolvedValue(opened);
     render(<App />);
+    visit("Archivos");
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Abrir proyecto" }));
     await waitFor(() =>
@@ -1871,6 +2033,204 @@ describe("project persistence and beat export", () => {
       (screen.getByLabelText("Archivo de proyecto") as HTMLInputElement).value,
     ).toBe("opened.json");
   });
+});
+
+describe("opening a project with unsaved changes", () => {
+  const currentPath = "C:\\beats\\current.json";
+  const targetPath = "C:\\beats\\next.json";
+  const saveAsPath = "C:\\beats\\first-save.json";
+
+  beforeEach(() => {
+    // JSDOM lacks the dialog methods. WebView2 verifies the actual modal and focus.
+    HTMLDialogElement.prototype.showModal ??= function () {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close ??= function () {
+      this.open = false;
+    };
+  });
+
+  async function ask() {
+    fireEvent.change(screen.getByLabelText("Archivo de proyecto"), {
+      target: { value: targetPath },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Abrir proyecto" }));
+    return screen.findByRole("dialog", { name: "Cambios sin guardar" });
+  }
+
+  const documentAt = (path: string, dirty = false) => ({
+    ...documentFixture(),
+    path,
+    dirty,
+  });
+
+  it("checks current changes even if the displayed document is still clean, and keeps them on cancel", async () => {
+    const changed = documentAt(currentPath, true);
+    changed.summary.tempo = 121;
+    client.document
+      .mockResolvedValueOnce(documentAt(currentPath))
+      .mockResolvedValue(changed);
+    render(<App />);
+    visit("Archivos");
+    await connected();
+    const dialog = await ask();
+    const cancel = within(dialog).getByRole("button", { name: "Cancelar" });
+    expect(document.activeElement).toBe(cancel);
+    fireEvent.click(cancel);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(client.openProject).not.toHaveBeenCalled();
+    expect(client.saveProject).not.toHaveBeenCalled();
+    expect((screen.getByLabelText("BPM") as HTMLInputElement).value).toBe(
+      "121",
+    );
+    expect(screen.getByTestId("project-file-state").textContent).toBe(
+      "Cambios sin guardar",
+    );
+  });
+
+  it("protects a title draft and discards it only after explicit confirmation", async () => {
+    client.document.mockResolvedValue(documentAt(currentPath));
+    client.openProject.mockResolvedValue(documentAt(targetPath));
+    render(<App />);
+    visit("Archivos");
+    await connected();
+    fireEvent.change(screen.getByLabelText("Título del proyecto"), {
+      target: { value: "Título en borrador" },
+    });
+    const first = within(await ask());
+    fireEvent.click(first.getByRole("button", { name: "Cancelar" }));
+    expect(
+      (screen.getByLabelText("Título del proyecto") as HTMLInputElement).value,
+    ).toBe("Título en borrador");
+    const confirmation = within(await ask());
+    fireEvent.click(
+      confirmation.getByRole("button", { name: "Descartar y abrir" }),
+    );
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(client.openProject).toHaveBeenCalledExactlyOnceWith(targetPath);
+    expect(client.saveProject).not.toHaveBeenCalled();
+    expect(
+      (screen.getByLabelText("Título del proyecto") as HTMLInputElement).value,
+    ).toBe("Proyecto sin título");
+  });
+
+  it("waits for one save at the current path before opening the other path", async () => {
+    const current = documentAt(currentPath, true);
+    const saved = documentAt(currentPath);
+    saved.summary.title = "Título guardado";
+    let completeSave!: (value: ProjectDocumentDto) => void;
+    client.document.mockResolvedValue(current);
+    client.saveProject.mockImplementation(
+      () =>
+        new Promise<ProjectDocumentDto>((resolve) => {
+          completeSave = resolve;
+        }),
+    );
+    client.openProject.mockResolvedValue(documentAt(targetPath));
+    render(<App />);
+    visit("Archivos");
+    await connected();
+    fireEvent.change(screen.getByLabelText("Título del proyecto"), {
+      target: { value: "Título guardado" },
+    });
+    const confirmation = within(await ask());
+    const save = confirmation.getByRole("button", { name: "Guardar y abrir" });
+    fireEvent.click(save);
+    fireEvent.click(save);
+    expect(client.saveProject).toHaveBeenCalledExactlyOnceWith(
+      currentPath,
+      true,
+      "Título guardado",
+    );
+    expect(client.openProject).not.toHaveBeenCalled();
+    await act(async () => completeSave(saved));
+    expect(client.openProject).toHaveBeenCalledExactlyOnceWith(targetPath);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("asks for a new file for the first save and keeps the draft if saving fails", async () => {
+    client.saveProject.mockRejectedValue({
+      code: "invalidArgument",
+      message: "El archivo ya existe",
+    });
+    render(<App />);
+    visit("Archivos");
+    await connected();
+    fireEvent.change(screen.getByLabelText("Título del proyecto"), {
+      target: { value: "Proyecto nuevo editado" },
+    });
+    const confirmation = within(await ask());
+    const save = confirmation.getByRole("button", {
+      name: "Guardar y abrir",
+    }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.change(
+      confirmation.getByLabelText("Archivo para guardar el proyecto actual"),
+      {
+        target: { value: saveAsPath },
+      },
+    );
+    fireEvent.click(save);
+    expect((await confirmation.findByRole("alert")).textContent).toBe(
+      "El archivo ya existe",
+    );
+    expect(client.saveProject).toHaveBeenCalledExactlyOnceWith(
+      saveAsPath,
+      false,
+      "Proyecto nuevo editado",
+    );
+    expect(client.openProject).not.toHaveBeenCalled();
+    fireEvent.click(confirmation.getByRole("button", { name: "Cancelar" }));
+    expect(
+      (screen.getByLabelText("Título del proyecto") as HTMLInputElement).value,
+    ).toBe("Proyecto nuevo editado");
+    expect(
+      (screen.getByLabelText("Archivo de proyecto") as HTMLInputElement).value,
+    ).toBe(targetPath);
+  });
+
+  it.each(["Descartar", "Guardar"])(
+    "preserves the current project when %s y abrir fails to open the target",
+    async (action) => {
+      client.document.mockResolvedValue(documentAt(currentPath, true));
+      client.saveProject.mockResolvedValue(documentAt(currentPath));
+      client.openProject.mockRejectedValue({
+        code: "invalidArgument",
+        message: "Destino inválido",
+      });
+      render(<App />);
+      visit("Archivos");
+      await connected();
+      const confirmation = within(await ask());
+      fireEvent.click(
+        confirmation.getByRole("button", { name: `${action} y abrir` }),
+      );
+      if (action === "Guardar") {
+        expect(
+          await screen.findByText(
+            /El proyecto se guardó, pero el otro archivo no se pudo abrir/,
+          ),
+        ).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
+        expect(screen.getByTestId("project-file-state").textContent).toBe(
+          "Proyecto guardado",
+        );
+        expect(
+          (screen.getByLabelText("Archivo de proyecto") as HTMLInputElement)
+            .value,
+        ).toBe(currentPath);
+      } else {
+        expect((await confirmation.findByRole("alert")).textContent).toBe(
+          "Destino inválido",
+        );
+        expect(screen.getByTestId("project-file-state").textContent).toBe(
+          "Cambios sin guardar",
+        );
+        expect(client.saveProject).not.toHaveBeenCalled();
+      }
+      expect(client.openProject).toHaveBeenCalledExactlyOnceWith(targetPath);
+    },
+  );
 });
 
 describe("sixteen-step sequencer", () => {
@@ -1942,6 +2302,7 @@ describe("sixteen-step sequencer", () => {
     await waitFor(() => expect(step.hasAttribute("disabled")).toBe(false));
     fireEvent.click(step);
     await screen.findByTestId("pattern-outcome");
+    visit("Sampler");
     const initialize = screen.getByRole("button", {
       name: "Inicializar secuenciador",
     });
@@ -2200,6 +2561,7 @@ describe("sixteen-step sequencer", () => {
       await waitFor(() =>
         expect(step.getAttribute("aria-pressed")).toBe("true"),
       );
+      visit("Sampler");
       expect(
         screen
           .getByRole("button", { name: "Inicializar secuenciador" })
@@ -2250,6 +2612,7 @@ describe("sixteen-step sequencer", () => {
     });
     render(<App />);
     await connected();
+    visit("Sampler");
     const initialize = screen.getByRole("button", {
       name: "Inicializar secuenciador",
     });
@@ -2259,6 +2622,7 @@ describe("sixteen-step sequencer", () => {
     fireEvent.click(initialize);
     await screen.findByRole("alert");
     await waitFor(() => expect(initialize.hasAttribute("disabled")).toBe(true));
+    visit("Editor");
     expect(
       screen
         .getByRole("button", { name: "Fila 1, paso 1" })
@@ -2281,6 +2645,7 @@ describe("four-channel mixer", () => {
     refreshed.channels[0].gain = 0.125;
     client.mixer.mockResolvedValueOnce(refreshed);
     render(<App />);
+    visit("Mezclador");
     await connected();
     fireEvent.click(
       screen.getByRole("button", { name: "Consultar ajustes de mezcla" }),
@@ -2318,6 +2683,7 @@ describe("four-channel mixer", () => {
     edited.channels[0].gain = 0.5;
     client.mixerChannel.mockResolvedValue({ settings: edited, accepted: null });
     render(<App />);
+    visit("Mezclador");
     await connected();
     fireEvent.click(
       screen.getByRole("button", { name: "Consultar ajustes de mezcla" }),
@@ -2362,16 +2728,18 @@ describe("four-channel mixer", () => {
     installed.mixer!.channels[0].effectiveGain = 0.25;
     client.initializeMixedSampler.mockResolvedValue(installed);
     render(<App />);
+    visit("Mezclador");
     await connected();
     fireEvent.change(screen.getByLabelText("Ganancia · Canal 1"), {
       target: { value: "0.25" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Aplicar canal 1" }));
     await screen.findByTestId("mixer-outcome");
+    visit("Sampler");
     fireEvent.click(
       screen.getByRole("button", { name: "Inicializar con mezcla" }),
     );
-    await screen.findByText("Sampler · mezcla de cuatro canales · 16 voces");
+    await screen.findByText("Audio listo");
     expect(screen.getByTestId("mixer-outcome").textContent).not.toContain(
       "audio sin inicializar",
     );
@@ -2398,6 +2766,7 @@ describe("four-channel mixer", () => {
       details: null,
     });
     render(<App />);
+    visit("Mezclador");
     await screen.findByRole("alert");
     expect(
       (screen.getByLabelText("Ganancia · Canal 1") as HTMLInputElement)
@@ -2430,6 +2799,7 @@ describe("four-channel mixer", () => {
       accepted: { commandId: "17" },
     });
     render(<App />);
+    visit("Mezclador");
     await connected();
     fireEvent.click(screen.getByText("Rutas de los 16 slots"));
     fireEvent.change(screen.getByLabelText("Ruta · slot 0"), {
@@ -2469,7 +2839,9 @@ describe("four-channel mixer", () => {
       details: null,
     });
     render(<App />);
+    visit("Mezclador");
     await connected();
+    visit("Sampler");
     fireEvent.click(
       screen.getByRole("button", { name: "Inicializar con mezcla" }),
     );
@@ -2495,6 +2867,7 @@ describe("four-channel mixer", () => {
       accepted: null,
     });
     render(<App />);
+    visit("Mezclador");
     await waitFor(() =>
       expect(
         (screen.getByLabelText("Ganancia · Canal 1") as HTMLInputElement)
@@ -2552,6 +2925,7 @@ describe("four-channel mixer", () => {
       accepted: { commandId: "9007199254740993" },
     });
     render(<App />);
+    visit("Mezclador");
     await connected();
     fireEvent.change(screen.getByLabelText("Ganancia · Canal 1"), {
       target: { value: "0.5" },
@@ -2601,6 +2975,7 @@ describe("four-channel mixer", () => {
         details: null,
       });
       render(<App />);
+      visit("Mezclador");
       await connected();
       fireEvent.change(screen.getByLabelText("Pan · Canal 2"), {
         target: { value: "0.5" },
@@ -2636,6 +3011,7 @@ describe("four-channel mixer", () => {
           }),
       );
       render(<App />);
+      visit("Mezclador");
       await connected();
       fireEvent.click(screen.getByText("Rutas de los 16 slots"));
       fireEvent.change(screen.getByLabelText("Ruta · slot 0"), {
@@ -2668,6 +3044,7 @@ describe("four-channel mixer", () => {
   it("shows actual whole-window peaks and omits a nonexistent mono right channel", async () => {
     client.snapshot.mockResolvedValue(mixedReady);
     render(<App />);
+    visit("Mezclador");
     await connected();
     expect(screen.queryByRole("meter")).toBeNull();
     const measured = structuredClone(mixedReady);
@@ -2708,6 +3085,7 @@ describe("four-channel mixer", () => {
   it("disables editing in a legacy session and browser preview", async () => {
     client.snapshot.mockResolvedValue(samplerReady);
     const first = render(<App />);
+    visit("Mezclador");
     await connected();
     expect(
       (screen.getByLabelText("Ganancia · Canal 1") as HTMLInputElement)
@@ -2720,6 +3098,7 @@ describe("four-channel mixer", () => {
     vi.clearAllMocks();
     client.available.mockReturnValue(false);
     render(<App />);
+    visit("Mezclador");
     expect(
       (screen.getByLabelText("Pan · Canal 4") as HTMLInputElement).disabled,
     ).toBe(true);
@@ -2737,11 +3116,13 @@ describe("four-channel mixer", () => {
     });
     client.initializeMixedSampler.mockResolvedValue(mixedReady);
     render(<App />);
+    visit("Mezclador");
     await connected();
+    visit("Sampler");
     fireEvent.click(
       screen.getByRole("button", { name: "Inicializar con mezcla" }),
     );
-    await screen.findByText("Sampler · mezcla de cuatro canales · 16 voces");
+    await screen.findByText("Audio listo");
     expect(client.initializeMixedSampler).toHaveBeenCalledWith("1", null);
     expect(client.initializeSampler).not.toHaveBeenCalled();
     expect(client.play).not.toHaveBeenCalled();
@@ -2765,6 +3146,7 @@ describe("audio interface", () => {
       occupiedSlots: 0,
     });
     render(<App />);
+    visit("Sampler");
     await screen.findByRole("alert");
     await screen.findByText(/Banco listo/);
     fireEvent.click(
@@ -2803,6 +3185,7 @@ describe("audio interface", () => {
         occupiedSlots: 0,
       });
       render(<App />);
+      visit("Sampler");
       await screen.findByText("Cargando WAV…");
       await waitFor(() => expect(client.preparation).toHaveBeenCalledTimes(2));
       fireEvent.click(
@@ -2851,6 +3234,7 @@ describe("audio interface", () => {
       occupiedSlots: 0,
     });
     render(<App />);
+    visit("Sampler");
     await screen.findByText("Sin banco preparado");
     fireEvent.change(screen.getByLabelText("Ruta WAV · slot 0"), {
       target: { value: "C:\\samples\\kick.wav" },
@@ -2875,7 +3259,7 @@ describe("audio interface", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Inicializar sampler" }),
     );
-    await screen.findByText(/Sampler one-shot · 16 voces/);
+    await screen.findByText("Audio listo");
     expect(client.initializeSampler).toHaveBeenCalledWith("1", null);
     expect(client.play).not.toHaveBeenCalled();
     expect(client.triggerSample).not.toHaveBeenCalled();
@@ -2928,6 +3312,7 @@ describe("audio interface", () => {
       occupiedSlots: 0,
     });
     render(<App />);
+    visit("Sampler");
     await screen.findByText(/Banco listo/);
     fireEvent.click(
       screen.getByRole("button", { name: "Cancelar / descartar banco" }),
@@ -2984,6 +3369,7 @@ describe("audio interface", () => {
           }),
       );
       render(<App />);
+      visit("Sampler");
       await connected();
       fireEvent.click(screen.getByRole("button", { name: "Disparar sample" }));
       const id = "9007199254740993";
@@ -3033,6 +3419,7 @@ describe("audio interface", () => {
       details: null,
     });
     render(<App />);
+    visit("Sampler");
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Disparar sample" }));
     await screen.findByRole("alert");
@@ -3060,6 +3447,7 @@ describe("audio interface", () => {
       occupiedSlots: 0,
     });
     const view = render(<App />);
+    visit("Sampler");
     await screen.findByText("Cargando WAV…");
     await waitFor(() => expect(client.preparation).toHaveBeenCalledTimes(2));
     fireEvent.click(
@@ -3088,6 +3476,7 @@ describe("audio interface", () => {
     client.initialize.mockResolvedValue(sineReady);
     client.gain.mockResolvedValue({ commandId: "12" });
     render(<App />);
+    visit("Diagnóstico");
     await connected();
     fireEvent.change(screen.getByLabelText("Señal"), {
       target: { value: "sine" },
@@ -3152,6 +3541,7 @@ describe("audio interface", () => {
       })
       .mockResolvedValueOnce(ready);
     render(<App />);
+    visit("Diagnóstico");
     await connected();
     fireEvent.click(screen.getByRole("button", { name: "Inicializar audio" }));
     await screen.findByRole("alert");
@@ -3178,6 +3568,7 @@ describe("audio interface", () => {
   it("keeps browser mode native-free and does not initialize from an effect", async () => {
     client.available.mockReturnValue(false);
     render(<App />);
+    visit("Diagnóstico");
     expect(
       screen.getByText("Vista de interfaz: requiere Tauri para audio"),
     ).toBeTruthy();
@@ -3200,6 +3591,7 @@ describe("audio interface", () => {
       details: null,
     });
     render(<App />);
+    visit("Diagnóstico");
     await connected();
     expect(client.initialize).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Inicializar audio" }));

@@ -120,6 +120,7 @@ async function capture(name, description) {
 }
 
 try {
+  await evaluate("document.getElementById('tab-diagnostics').click()");
   await until(
     () =>
       evaluate(
@@ -172,7 +173,7 @@ try {
   await until(
     () =>
       evaluate(
-        "document.querySelector('#tempo').form.textContent.includes('Aplicado: 137.5 BPM')",
+        "document.querySelector('.transport-bar').textContent.includes('Aplicado: 137.5 BPM')",
       ),
     "applied BPM in UI",
   );

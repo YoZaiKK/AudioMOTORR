@@ -99,12 +99,29 @@ async function click(name) {
   await evaluate(`${button(name)}.click()`);
 }
 const disabled = () => evaluate(`${button("Guardar MIDI del piano")}.disabled`);
-async function open() {
+const visit = (id) =>
+  evaluate(`document.getElementById(${JSON.stringify(`tab-${id}`)}).click()`);
+async function refreshDocument() {
+  await visit("files");
+  await click("Consultar proyecto");
+  await until(
+    () => evaluate(`!(${button("Consultar proyecto")}).disabled`),
+    "document refreshed",
+  );
+  await visit("editor");
+}
+async function open(discardChanges = false) {
+  await click("Abrir…");
   await change("Archivo de proyecto", fixture);
   await click("Abrir proyecto");
+  if (discardChanges) await click("Descartar y abrir");
   return until(async () => {
     const d = await document();
-    return d.summary.title === "Intercambio MIDI: pistas y silencio" && !d.dirty
+    return d.summary.title === "Intercambio MIDI: pistas y silencio" &&
+      !d.dirty &&
+      (await evaluate(
+        "document.getElementById('tab-editor').getAttribute('aria-selected') === 'true'",
+      ))
       ? d
       : null;
   }, "fixture opened");
@@ -246,12 +263,14 @@ async function capture() {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await evaluate("window.scrollTo(0,0)");
+    await evaluate(
+      "document.querySelector('.workspace-content').scrollTop = 0",
+    );
     await evaluate(
       "new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))",
     );
     const layout = await evaluate(
-      "(()=>{const r=document.querySelector('.midi-export-panel').getBoundingClientRect();return{top:Math.floor(r.top+scrollY-8),height:Math.ceil(r.height+16),width:innerWidth,pageWidth:document.documentElement.scrollWidth};})()",
+      "(()=>{const content=document.querySelector('.workspace-content');const r=document.querySelector('.midi-export-panel').getBoundingClientRect();const header=content.getBoundingClientRect().top;return{top:Math.floor(r.top+content.scrollTop-header-8),height:Math.ceil(header+r.height+16),width:innerWidth,pageWidth:document.documentElement.scrollWidth};})()",
     );
     assert.ok(layout.pageWidth <= width);
     await send("Emulation.setDeviceMetricsOverride", {
@@ -260,15 +279,17 @@ async function capture() {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await evaluate(`window.scrollTo(0,${layout.top})`);
+    await evaluate(
+      `document.querySelector('.workspace-content').scrollTop = ${layout.top}`,
+    );
     await evaluate(
       "new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))",
     );
     const visible = await evaluate(
-      "(()=>{const r=document.querySelector('.midi-export-panel').getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:innerHeight};})()",
+      "(()=>{const r=document.querySelector('.midi-export-panel').getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:innerHeight,header:document.querySelector('.workspace-content').getBoundingClientRect().top};})()",
     );
     assert.ok(
-      visible.top >= 0 && visible.bottom <= visible.height,
+      visible.top >= visible.header && visible.bottom <= visible.height,
       "Clipped export panel",
     );
     const png = Buffer.from(
@@ -367,7 +388,7 @@ try {
     );
     live = { device, playing, after };
   }
-  await click("Consultar proyecto");
+  await refreshDocument();
   await until(
     () =>
       evaluate(
@@ -389,7 +410,7 @@ try {
       note: { pitch: 60, velocity: 100, start: 48, length: 96 },
     },
   });
-  await click("Consultar proyecto");
+  await refreshDocument();
   await review();
   assert.equal(await disabled(), true);
   assert.ok(
@@ -398,15 +419,17 @@ try {
     ),
   );
   await invoke("project_set_playback_mode", { mode: "pattern" });
-  await click("Consultar proyecto");
-  await review();
-  assert.equal(await disabled(), true);
+  await refreshDocument();
   assert.ok(
     await evaluate(
-      "document.querySelector('.midi-export-panel [role=alert]')?.textContent.includes('Piano roll mode')",
+      "!!document.querySelector('.midi-export-panel').closest('[hidden]')",
     ),
   );
-  await open();
+  const unsupported = await invoke("midi_export_preview");
+  assert.ok(
+    unsupported.issues.some((issue) => issue.includes("Piano roll mode")),
+  );
+  await open(true);
   await change("Archivo MIDI", join(root, "piano.mid"));
   await click("Analizar MIDI");
   await until(
@@ -436,6 +459,7 @@ try {
   assert.equal(imported.automation.enabled, false);
   assert.deepEqual(imported.mixer, before.mixer);
   const importedPath = join(root, "roundtrip.json");
+  await click("Guardar…");
   await change("Archivo de proyecto", importedPath);
   await click("Guardar proyecto");
   await until(async () => !(await document()).dirty, "roundtrip saved");

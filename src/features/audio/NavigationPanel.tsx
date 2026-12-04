@@ -17,6 +17,9 @@ export function NavigationPanel({ session }: { session: DawSession }) {
           ...(session.document?.arrangement ?? [])
             .flat()
             .map((r) => (r ? (r.startBar + r.lengthBars) * 384 : 0)),
+          ...(session.document?.audioRegions ?? [])
+            .flat()
+            .map((r) => (r ? (r.startBar + r.lengthBars) * 384 : 0)),
         );
   const engine =
       session.snapshot?.state === "ready" ? session.snapshot.engine : null,

@@ -6,6 +6,12 @@ evidencia histórica de etapa 5; no muestran los nuevos controles de senoide.
 La etapa 9.4.c (2026-11-09) añade carga WAV y controles sampler. Consulta la
 [guía del sampler](06-sampler.md) para ese flujo; las capturas se conservan.
 
+La ventana actual mantiene visible la barra de proyecto y transporte. En
+**Diagnóstico** están la salida de audio, la señal de prueba y el estado técnico
+que usa este recorrido. En las pestañas, usa las flechas izquierda y derecha,
+Inicio o Fin para cambiar de vista. Las capturas de abajo son históricas.
+[Capturas actuales de los cuatro modos](../progress/etapa-2-reorganizacion-ui.md).
+
 ## 1. Navegador y escritorio
 
 ```powershell

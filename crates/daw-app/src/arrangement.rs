@@ -143,6 +143,9 @@ impl Application {
             initial_mixer: *self.project.mixer(),
         };
         let bank = self.take_sample_bank(preparation_id)?;
+        crate::audio_regions::validate_wav_bank(&content, &bank).map_err(|error| {
+            AudioError::new(crate::ErrorCode::InvalidArgument, error.to_string())
+        })?;
         self.arrangement_installation.set(None);
         self.launcher_intent.set(None);
         // A timeout can follow a real installation. Do not fabricate context,

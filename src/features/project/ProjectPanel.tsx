@@ -1,16 +1,35 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DawSession } from "../audio/useDawSession";
 import type { BeatTailDto } from "../../shared/api/generated/api";
 
-export function ProjectPanel({ session }: { session: DawSession }) {
+export function ProjectPanel({
+  session,
+  title,
+  setTitle,
+  onOpened,
+}: {
+  session: DawSession;
+  title: string;
+  setTitle: (title: string) => void;
+  onOpened: () => void;
+}) {
   const doc = session.document;
   const [path, setPath] = useState(doc?.path ?? "beat.json");
-  const [title, setTitle] = useState(
-    doc?.summary.title ?? "Proyecto sin título",
-  );
   const [replace, setReplace] = useState(false);
+  const [openTarget, setOpenTarget] = useState<string | null>(null);
+  const [saveBeforeOpenPath, setSaveBeforeOpenPath] = useState("");
+  const [openErrorAfterSave, setOpenErrorAfterSave] = useState<string | null>(
+    null,
+  );
+  const confirmDialog = useRef<HTMLDialogElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const cancelOpenButton = useRef<HTMLButtonElement>(null);
   const [output, setOutput] = useState("beat.wav");
-  const [rate, setRate] = useState("48000");
+  const [selectedRate, setRate] = useState<string | null>(null);
+  const regionRate = doc?.audioRegions
+    ?.flat()
+    .find((region) => region !== null)?.sampleRate;
+  const rate = selectedRate ?? String(regionRate ?? 48000);
   const [channels, setChannels] = useState("2");
   const [bars, setBars] = useState("1");
   const [tail, setTail] = useState<BeatTailDto>("finish");
@@ -20,6 +39,67 @@ export function ProjectPanel({ session }: { session: DawSession }) {
     ["loading", "cancelling", "ready"].includes(session.preparation.state);
   const canOpen =
     !disabled && session.snapshot?.state === "uninitialized" && !held;
+  const draftTitle =
+    doc && title.trim() !== doc.summary.title ? title : undefined;
+  const savedPath = doc?.path;
+  const saveDestination = savedPath ?? saveBeforeOpenPath.trim();
+
+  useEffect(() => {
+    const dialog = confirmDialog.current;
+    if (!dialog) return;
+    if (openTarget !== null && !dialog.open) {
+      dialog.showModal();
+      cancelOpenButton.current?.focus();
+    } else if (openTarget === null && dialog.open) {
+      dialog.close();
+      openButton.current?.focus();
+    }
+  }, [openTarget]);
+
+  async function requestOpen() {
+    if (!canOpen || openTarget !== null || !path.trim()) return;
+    const target = path.trim();
+    setOpenErrorAfterSave(null);
+    const result = await session.openProject(target, {
+      action: "check",
+      draftTitle,
+    });
+    if (result?.kind === "confirm") {
+      if (draftTitle === undefined) setTitle(result.document.summary.title);
+      setSaveBeforeOpenPath("");
+      setOpenTarget(target);
+    }
+    if (result?.kind === "opened") onOpened();
+  }
+
+  async function confirmOpen(save: boolean) {
+    if (
+      !canOpen ||
+      openTarget === null ||
+      (save && (!saveDestination || !title.trim()))
+    )
+      return;
+    const result = await session.openProject(
+      openTarget,
+      save
+        ? {
+            action: "save",
+            path: saveDestination,
+            overwrite: !!savedPath,
+            title,
+          }
+        : { action: "discard" },
+    );
+    if (result?.kind === "saved") {
+      setPath(result.document.path ?? saveDestination);
+      setTitle(result.document.summary.title);
+      setOpenErrorAfterSave(result.error.message);
+    }
+    if (result?.kind === "opened" || result?.kind === "saved") {
+      setOpenTarget(null);
+    }
+    if (result?.kind === "opened") onOpened();
+  }
   const validRate =
     Number.isInteger(Number(rate)) &&
     Number(rate) >= 100 &&
@@ -53,17 +133,17 @@ export function ProjectPanel({ session }: { session: DawSession }) {
         Guardar copia los samples junto al proyecto para poder moverlo. Abrir
         requiere audio cerrado y ninguna preparación pendiente.
       </p>
-      <p role="status" data-testid="project-file-state">
-        {!doc
-          ? "Proyecto sin consultar"
-          : doc.dirty || title.trim() !== doc.summary.title
-            ? "Cambios sin guardar"
-            : "Proyecto guardado"}
-      </p>
+      {openErrorAfterSave && openErrorAfterSave === session.error?.message && (
+        <p className="error">
+          El proyecto se guardó, pero el otro archivo no se pudo abrir.{" "}
+          {openErrorAfterSave}
+        </p>
+      )}
       <div className="project-fields">
         <label>
           Título del proyecto
           <input
+            id="project-title"
             value={title}
             disabled={disabled}
             onChange={(event) => setTitle(event.target.value)}
@@ -72,6 +152,7 @@ export function ProjectPanel({ session }: { session: DawSession }) {
         <label>
           Archivo de proyecto
           <input
+            id="project-path"
             value={path}
             disabled={disabled}
             onChange={(event) => setPath(event.target.value)}
@@ -98,8 +179,9 @@ export function ProjectPanel({ session }: { session: DawSession }) {
           Guardar proyecto
         </button>
         <button
+          ref={openButton}
           disabled={!canOpen || !path.trim()}
-          onClick={() => void session.openProject(path)}
+          onClick={() => void requestOpen()}
         >
           Abrir proyecto
         </button>
@@ -119,6 +201,76 @@ export function ProjectPanel({ session }: { session: DawSession }) {
           Reemplazar otro archivo existente
         </label>
       </div>
+      <dialog
+        ref={confirmDialog}
+        className="project-open-dialog"
+        aria-labelledby="project-open-heading"
+        aria-describedby="project-open-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!session.busy) setOpenTarget(null);
+        }}
+      >
+        {openTarget !== null && (
+          <>
+            <h3 id="project-open-heading">Cambios sin guardar</h3>
+            <div
+              className="project-open-paths"
+              role="region"
+              aria-label="Archivos de la operación"
+              tabIndex={0}
+            >
+              <p id="project-open-description">
+                Elige qué hacer con el proyecto actual antes de abrir{" "}
+                <strong>{openTarget}</strong>.
+              </p>
+              {savedPath ? (
+                <p>
+                  Guardar el proyecto actual en <strong>{savedPath}</strong>.
+                </p>
+              ) : (
+                <label>
+                  Archivo para guardar el proyecto actual
+                  <input
+                    value={saveBeforeOpenPath}
+                    disabled={disabled}
+                    onChange={(event) =>
+                      setSaveBeforeOpenPath(event.target.value)
+                    }
+                  />
+                </label>
+              )}
+              {session.error && (
+                <p className="error" role="alert">
+                  {session.error.message}
+                </p>
+              )}
+            </div>
+            <div className="actions">
+              <button
+                className="primary"
+                disabled={!canOpen || !saveDestination || !title.trim()}
+                onClick={() => void confirmOpen(true)}
+              >
+                Guardar y abrir
+              </button>
+              <button
+                disabled={!canOpen}
+                onClick={() => void confirmOpen(false)}
+              >
+                Descartar y abrir
+              </button>
+              <button
+                ref={cancelOpenButton}
+                disabled={session.busy}
+                onClick={() => setOpenTarget(null)}
+              >
+                Cancelar
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
       <details>
         <summary>Samples del proyecto ({assets.length})</summary>
         {assets.length === 0 ? (
